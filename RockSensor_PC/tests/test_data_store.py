@@ -1,10 +1,44 @@
 import tempfile
 import unittest
 
-from upper_pc.data_store import SegmentStore, merge_segments
+from upper_pc.data_store import SegmentStore, load_csv_file, merge_segments
+from upper_pc.protocol import SegmentTelemetry
 
 
 class SegmentStoreTests(unittest.TestCase):
+    def test_segment_telemetry_csv_round_trip_and_optional_corruption(self):
+        store = SegmentStore()
+        channels = [[1], [2], [3], [4]]
+        readings = (
+            SegmentTelemetry(1, 2, 21230, 1323, 1, 12345),
+            SegmentTelemetry(1, 2, 0, 0, 0, 12571),
+            None,
+        )
+        with tempfile.TemporaryDirectory() as folder:
+            for reading in readings:
+                with self.subTest(reading=reading):
+                    segment = store.append_packet(
+                        dict(seg_idx=1, wave_id=2, packet_count=1, sample_count=1,
+                             total_points=1, segment_tv=reading),
+                        channels,
+                    )
+                    path = store.save_csv(segment, folder)
+                    content = path.read_text(encoding="utf-8-sig")
+                    loaded = load_csv_file(path)
+                    self.assertEqual(loaded.key, (1, 2))
+                    self.assertEqual(loaded.segment_tv, reading)
+                    self.assertEqual(loaded.channels, channels)
+                    self.assertIn("sample_index,CH1,CH2,CH3,CH4\n0,1,2,3,4\n", content)
+                    if reading is None:
+                        self.assertNotIn("seg_tv_", content)
+                    else:
+                        corrupt = content.replace(f"seg_tv_attempt_ms,{reading.attempt_ms}",
+                                                  "seg_tv_attempt_ms,42")
+                        path.write_text(corrupt, encoding="utf-8-sig")
+                        loaded = load_csv_file(path)
+                        self.assertIsNone(loaded.segment_tv)
+                        self.assertEqual(loaded.channels, channels)
+
     def test_append_packets_and_complete_segment(self):
         store = SegmentStore()
         meta0 = {

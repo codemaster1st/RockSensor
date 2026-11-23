@@ -39,6 +39,42 @@ extern void SEND_DATA_PACKET(const Uint16 *pdata,
                              Uint16 data_crc);
 extern void AppSendHex32(Uint32 v);
 
+static char *AppendPlaybackHexField(char *out, const char *tag,
+                                    Uint32 value, Uint16 digits)
+{
+  static const char hex[] = "0123456789ABCDEF";
+
+  while(*tag != '\0')
+  {
+    *out++ = *tag++;
+  }
+  while(digits != 0U)
+  {
+    digits--;
+    *out++ = hex[(Uint16)((value >> (digits * 4U)) & 0x0FUL)];
+  }
+  return out;
+}
+
+/* 波形首包前发送带段标识和校验的历史温压，段结束仍直接进入停止窗口。 */
+static void SendSegmentTemVol(const segment_meta_t *meta)
+{
+  char line[70];  /* SEGTV 固定 69 个字符（含 CRLF），再存字符串结束符。 */
+  char *out;
+
+  out = AppendPlaybackHexField(line, "SEGTV S=", meta->seg_idx, 8U);
+  out = AppendPlaybackHexField(out, " W=", meta->wave_id, 8U);
+  out = AppendPlaybackHexField(out, " V=", (Uint32)meta->tv.battery_mv, 4U);
+  out = AppendPlaybackHexField(out, " T=", (Uint32)meta->tv.temperature_raw, 4U);
+  out = AppendPlaybackHexField(out, " F=", (Uint32)meta->tv.flags, 4U);
+  out = AppendPlaybackHexField(out, " MS=", meta->tv.sampled_ms, 8U);
+  out = AppendPlaybackHexField(out, " C=", (Uint32)meta->tv.crc, 4U);
+  *out++ = '\r';
+  *out++ = '\n';
+  *out = '\0';
+  AppSendStringRs485(line);
+}
+
 Uint16 VerifyTxPacketWords(const Uint16 *packet, const volatile Uint16 *expected, Uint16 word_count)
 {
 #if NAND_STRICT_VERIFY_ENABLE
@@ -215,6 +251,10 @@ int Send_capture_from_Nand(Uint32 total_words, Uint8 channel_offset)
         }
 
         samples_this_packet = (Uint16)(packet_fill / ADS1278_FRAME_WORDS);
+        if((packet_count == 0UL) && (meta.tv_present != 0U))
+        {
+          SendSegmentTemVol(&meta);
+        }
         SEND_DATA_PACKET(ADS1278_TxPacket,
                          samples_this_packet,
                          seg_idx,

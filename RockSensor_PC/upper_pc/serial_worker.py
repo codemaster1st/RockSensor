@@ -5,7 +5,7 @@ from time import monotonic
 
 from PySide6.QtCore import QThread, Signal
 
-from .protocol import StreamParser
+from .protocol import SegmentTelemetry, StreamParser
 from .download_control import DownloadControl
 
 
@@ -33,6 +33,7 @@ class SerialWorker(QThread):
         self._serial_lock = Lock()
         self._parser = StreamParser()
         self._download = DownloadControl(baudrate)
+        self._pending_segment_tv: SegmentTelemetry | None = None
         self._published_download_state = "idle"
 
     def _publish_download_state(self) -> None:
@@ -101,6 +102,7 @@ class SerialWorker(QThread):
         finally:
             with self._serial_lock:
                 self._serial = None
+                self._pending_segment_tv = None
                 self._download.finish("disconnected")
             try:
                 ser.close()
@@ -118,12 +120,22 @@ class SerialWorker(QThread):
         for index, event in enumerate(events):
             if event.kind == "text":
                 with self._serial_lock:
+                    self._pending_segment_tv = None
                     self._download.observe_text(event.text)
                 self._publish_download_state()
                 self.text_received.emit(event.text)
-            elif event.kind == "wave":
+            elif event.kind in ("segment_tv", "segment_tv_error"):
                 with self._serial_lock:
-                    complete = self._download.observe_wave(event.meta or {}, event.channels or [])
+                    self._pending_segment_tv = event.segment_tv if self._download.active else None
+                if event.kind == "segment_tv_error":
+                    self.error.emit(event.text)
+            elif event.kind == "wave":
+                meta = event.meta or {}
+                channels = event.channels or []
+                with self._serial_lock:
+                    reading = self._pending_segment_tv
+                    self._pending_segment_tv = None
+                    complete = self._download.observe_wave(meta, channels)
                     ser = self._serial
                     # Subsequent events, partial next input, queued serial bytes,
                     # or slow local processing mean this boundary is already old.
@@ -133,14 +145,19 @@ class SerialWorker(QThread):
                              ser.is_open and ser.in_waiting == 0)
                     if complete and fresh and self._download.take_stop_at_boundary():
                         self._write_locked(ser, b"PSTP")
+                if (reading is not None and meta.get("packet_index") == 0
+                        and reading.key == (meta.get("seg_idx"), meta.get("wave_id"))):
+                    meta = dict(meta, segment_tv=reading)
                 self._publish_download_state()
-                self.wave_received.emit(event.meta or {}, event.channels or [])
+                self.wave_received.emit(meta, channels)
             elif event.kind == "error":
                 with self._serial_lock:
+                    self._pending_segment_tv = None
                     self._download.invalidate_segment()
                 self.error.emit(event.text)
             elif event.kind == "unknown":
                 with self._serial_lock:
+                    self._pending_segment_tv = None
                     self._download.invalidate_segment()
                 frame_type = (event.meta or {}).get("frame_type", -1)
                 self.error.emit(f"Unknown frame type: 0x{frame_type:02X}")
@@ -163,6 +180,7 @@ class SerialWorker(QThread):
         self._running = False
         with self._serial_lock:
             ser = self._serial
+            self._pending_segment_tv = None
             self._download.finish("disconnected")
         self._publish_download_state()
         if ser is not None:
@@ -189,6 +207,7 @@ class SerialWorker(QThread):
                 self.error.emit("当前没有活动下载，停止指令未发送")
             else:
                 if data == b"PLAY":
+                    self._pending_segment_tv = None
                     self._download.start()
                 if not self._write_locked(ser, data) and data == b"PLAY":
                     self._download.finish("failed")

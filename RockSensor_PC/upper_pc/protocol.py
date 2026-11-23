@@ -16,6 +16,11 @@ WAVE_SAMPLE_BYTES = 3
 DEFAULT_MAX_PAYLOAD_LEN = 4096
 CAPTURE_WAIT_MIN_MS = 100
 CAPTURE_WAIT_MAX_MS = 0xFFFFFFFF
+_SEGMENT_TV_TAG = 0x5456
+_SEGMENT_TV_PATTERN = re.compile(
+    r"SEGTV S=([0-9A-F]{8}) W=([0-9A-F]{8}) V=([0-9A-F]{4}) "
+    r"T=([0-9A-F]{4}) F=([0-9A-F]{4}) MS=([0-9A-F]{8}) C=([0-9A-F]{4})"
+)
 
 
 def build_capture_command(wait_ms: int) -> bytes:
@@ -36,6 +41,7 @@ class ParseEvent:
     meta: dict[str, int] | None = None
     channels: list[list[int]] | None = None
     payload: bytes | None = None
+    segment_tv: SegmentTelemetry | None = None
 
 
 def crc16_ccitt(data: bytes, init: int = 0xFFFF) -> int:
@@ -48,6 +54,59 @@ def crc16_ccitt(data: bytes, init: int = 0xFFFF) -> int:
             else:
                 crc = (crc << 1) & 0xFFFF
     return crc
+
+
+@dataclass(frozen=True)
+class SegmentTelemetry:
+    seg_idx: int
+    wave_id: int
+    battery_mv: int
+    temperature_raw: int
+    flags: int
+    attempt_ms: int
+
+    def __post_init__(self) -> None:
+        if not (
+            0 <= self.seg_idx <= 0xFFFFFFFF
+            and 0 <= self.wave_id <= 0xFFFFFFFF
+            and 0 <= self.battery_mv <= 0xFFFF
+            and 0 <= self.temperature_raw <= 4095
+            and self.flags in (0, 1)
+            and 0 <= self.attempt_ms <= 0xFFFFFFFF
+            and (self.valid or (self.battery_mv == 0 and self.temperature_raw == 0))
+        ):
+            raise ValueError("Invalid segment telemetry fields")
+
+    @property
+    def valid(self) -> bool:
+        return self.flags == 1
+
+    @property
+    def key(self) -> tuple[int, int]:
+        return self.seg_idx, self.wave_id
+
+    @property
+    def crc(self) -> int:
+        words = struct.pack(
+            ">10H",
+            self.seg_idx & 0xFFFF, self.seg_idx >> 16,
+            self.wave_id & 0xFFFF, self.wave_id >> 16,
+            _SEGMENT_TV_TAG, self.battery_mv, self.temperature_raw, self.flags,
+            self.attempt_ms & 0xFFFF, self.attempt_ms >> 16,
+        )
+        return crc16_ccitt(words)
+
+
+def parse_segment_tv_line(line: str) -> SegmentTelemetry | None:
+    match = _SEGMENT_TV_PATTERN.fullmatch(line)
+    if match is None:
+        return None
+    *fields, received_crc = (int(value, 16) for value in match.groups())
+    try:
+        reading = SegmentTelemetry(*fields)
+    except ValueError:
+        return None
+    return reading if reading.crc == received_crc else None
 
 
 def signed24_be(b0: int, b1: int, b2: int) -> int:
@@ -308,5 +367,14 @@ def _text_events(data: bytes) -> list[ParseEvent]:
     text = data.decode("utf-8", errors="replace")
     text = text.replace("\r\n", "\n").replace("\r", "\n")
     parts = text.split("\n")
-    events = [ParseEvent("text", text=part) for part in parts if part]
+    events = []
+    for index, part in enumerate(parts):
+        if part == "SEGTV" or part.startswith("SEGTV "):
+            reading = parse_segment_tv_line(part) if index < len(parts) - 1 else None
+            if reading is None:
+                events.append(ParseEvent("segment_tv_error", text="段温压报文格式或校验无效"))
+            else:
+                events.append(ParseEvent("segment_tv", segment_tv=reading))
+        elif part:
+            events.append(ParseEvent("text", text=part))
     return events

@@ -31,7 +31,7 @@ def _temperature_config_path() -> Path:
 class MainWindow(QMainWindow):
     def __init__(self, *, temperature_config_path: Path | None = None) -> None:
         super().__init__()
-        self.setWindowTitle("F28335 岩石传感器 · MF5804温度＋电压 · 20261029")
+        self.setWindowTitle("F28335 岩石传感器 · NAND 温压 · 20261123")
         self.resize(1280, 820)
         self.setMinimumSize(980, 680)
 
@@ -52,8 +52,8 @@ class MainWindow(QMainWindow):
         )
         self.segment_store = SegmentStore()
         self.capture_page = CapturePage()
-        self.download_page = DownloadPage(self.segment_store)
-        self.playback_page = PlaybackPage()
+        self.download_page = DownloadPage(self.segment_store, temperature_config=temperature_config)
+        self.playback_page = PlaybackPage(temperature_config=temperature_config)
 
         tabs = QTabWidget()
         tabs.addTab(self.capture_page, "\u4e32\u53e3\u901a\u4fe1")

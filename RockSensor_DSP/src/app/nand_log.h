@@ -62,9 +62,22 @@
 #define SEG_A_COMMIT_OFFSET        SEG_TAIL_WORDS
 #define SEG_B_TAIL_OFFSET          (SEG_A_COMMIT_OFFSET + SEG_COMMIT_RECORD_WORDS)
 #define SEG_B_COMMIT_OFFSET        (SEG_B_TAIL_OFFSET + SEG_TAIL_WORDS)
-#if ((SEG_B_COMMIT_OFFSET + SEG_COMMIT_RECORD_WORDS) > NAND_PAGE_MAIN_WORDS)
-#error "Packed pair tail page does not fit (seg B commit exceeds page boundary)"
+#define SEG_TV_RECORD_WORDS        7UL
+#define SEG_TV_VALID_FLAG         0x0001U
+#define SEG_A_TV_OFFSET            (SEG_B_COMMIT_OFFSET + SEG_COMMIT_RECORD_WORDS)
+#define SEG_B_TV_OFFSET            (SEG_A_TV_OFFSET + SEG_TV_RECORD_WORDS)
+#if ((SEG_B_TV_OFFSET + SEG_TV_RECORD_WORDS) > NAND_PAGE_MAIN_WORDS)
+#error "Packed pair tail page does not fit (seg B TV record exceeds page boundary)"
 #endif
+
+typedef struct
+{
+  Uint16 battery_mv;
+  Uint16 temperature_raw;
+  Uint16 flags;             /* 1表示本次采样成功，0表示本次失败。 */
+  Uint16 crc;               /* 从NAND读取时返回记录中的CRC。 */
+  Uint32 sampled_ms;
+} segment_tv_t;
 
 typedef struct
 {
@@ -78,6 +91,8 @@ typedef struct
   Uint32 packet_count;
   Uint32 interval_ms;
   Uint16 data_crc;
+  Uint16 tv_present;        /* 1表示有完整且CRC正确的温压记录。 */
+  segment_tv_t tv;
 } segment_meta_t;
 
 #define LOG_CLEAR_FAIL_NONE        0U
@@ -167,9 +182,10 @@ void SkipFailedWriteSegment(void);
  * 页级严格读回另受NAND_STRICT_VERIFY_ENABLE控制；下载另检查数据CRC。 */
 Uint16 VerifySegmentData(Uint32 seg_idx, const Uint16 *pdata, Uint32 total_words);
 /* 采样已停止后前台保存完整SEG_WORDS字，1接受成功、0失败。
+ * tv指向本段温压快照，快照的CRC由保存层计算。
  * A段尾部暂存在RAM，B段保存时一并提交；1不总表示成对尾页已落盘。 */
 int Save_capture_to_Nand(const Uint16 *pbuf, Uint32 total_words,
-                         Uint32 interval_ms);
+                         Uint32 interval_ms, const segment_tv_t *tv);
 /* 维护前台操作，会阻塞；1完成、0失败，详细过程/原因写入result。 */
 Uint16 Log_ClearStorage(log_clear_result_t *result);
 /* 前台遍历日志区坏块标记，会阻塞；1已生成统计、0参数/范围错误。

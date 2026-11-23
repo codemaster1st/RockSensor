@@ -10,6 +10,7 @@
 #include "app_status.h"
 #include "ads1278_capture.h"
 #include "nand_log.h"
+#include "tem_vol_detec.h"
 #include "rs485_wave.h"
 #include "../bsp/board.h"
 #include "../bsp/board_time.h"
@@ -172,14 +173,28 @@ void ServiceCaptureState(void)
     return;
   }
 
-  if(actual_words >= SEG_WORDS) 
+  if(actual_words >= SEG_WORDS)
   {
+    segment_tv_t tv = {0};
+    const TemVolSample *sample;
 
-    actual_words = SEG_WORDS; 
-    saved_seg_idx = g_next_seg_idx; 
+    actual_words = SEG_WORDS;
+    saved_seg_idx = g_next_seg_idx;
+    /* 采样已经停止；读取失败时只保留本次尝试的时间。 */
+    tv.sampled_ms = CpuTimer0.Count;
+    if(TemVol_Read() != 0U)
+    {
+      sample = TemVol_GetSample();
+      tv.battery_mv = sample->battery_mv;
+      tv.temperature_raw = sample->temperature_raw;
+      tv.flags = SEG_TV_VALID_FLAG;
+      tv.sampled_ms = sample->updated_ms;
+    }
+
     FlagWrRdOK = Save_capture_to_Nand((const Uint16 *)ADS1278_WrPage,
                                      actual_words,
-                                     g_capture_wait_ms); 
+                                     g_capture_wait_ms,
+                                     &tv);
     AppReportSaveRecovery();
     if(FlagWrRdOK == 0) 
     {

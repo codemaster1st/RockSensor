@@ -5,11 +5,13 @@ from upper_pc.protocol import (
     CAPTURE_WAIT_MAX_MS,
     HEADER_LEN,
     MAGIC,
+    SegmentTelemetry,
     StreamParser,
     build_capture_command,
     crc16_ccitt,
     parse_frame,
     parse_hex_bytes,
+    parse_segment_tv_line,
     signed24_be,
 )
 
@@ -99,6 +101,31 @@ class ProtocolTests(unittest.TestCase):
         events = StreamParser().feed(bytes(bad) + good)
         self.assertEqual(events[0].kind, "error")
         self.assertEqual(events[1].kind, "wave")
+
+    def test_segment_tv_uses_low_word_first_and_big_endian_crc(self):
+        line = "SEGTV S=12345678 W=9ABCDEF0 V=52EE T=052B F=0001 MS=10203039 C=B431"
+        reading = parse_segment_tv_line(line)
+        self.assertEqual(
+            reading, SegmentTelemetry(0x12345678, 0x9ABCDEF0, 21230, 1323, 1, 0x10203039)
+        )
+        self.assertTrue(reading.valid)
+        for invalid in (
+            line.replace("B431", "B430"),
+            line.replace("52EE", "52ee"),
+            line.replace("S=12345678", "S=345678"),
+            line.replace("W=9ABCDEF0", "W=9ABCDEF1"),
+            line + " ",
+        ):
+            with self.subTest(invalid=invalid):
+                self.assertIsNone(parse_segment_tv_line(invalid))
+
+    def test_segment_tv_malformed_text_keeps_following_wave_parseable(self):
+        frame = _build_wave_frame([[1, 2, 3, 4]])
+        line = b"SEGTV S=12345678 W=9ABCDEF0 V=52EE T=052B F=0001 MS=10203039 C=B431"
+        for invalid in (line, line.replace(b"B431", b"0000") + b"\r\n"):
+            with self.subTest(invalid=invalid):
+                events = StreamParser().feed(invalid + frame)
+                self.assertEqual([e.kind for e in events], ["segment_tv_error", "wave"])
 
     def test_parse_hex_bytes(self):
         self.assertEqual(parse_hex_bytes("43 41 50 53"), b"CAPS")

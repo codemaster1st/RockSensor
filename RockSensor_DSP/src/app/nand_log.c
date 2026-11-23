@@ -3,6 +3,14 @@
 
 typedef unsigned char Uint8;
 
+#define SEG_TV_MAGIC               0x5456U
+#define SEG_TV_MAGIC_INDEX         0U
+#define SEG_TV_BATTERY_INDEX       1U
+#define SEG_TV_TEMPERATURE_INDEX   2U
+#define SEG_TV_FLAGS_INDEX         3U
+#define SEG_TV_SAMPLED_MS_INDEX    4U
+#define SEG_TV_CRC_INDEX           6U
+
 extern struct parameter_page_t device_info;
 extern volatile int FlagWrRdOK;
 extern volatile Uint16 NandWritePages;
@@ -39,7 +47,11 @@ static Uint16 Log_RegisterRuntimeBad(Uint32 physical_block);
 static Uint16 Log_ProgramAndVerifyBadMarker(nand_addr_t addr);
 static Uint16 Log_PersistBadMarker(nand_addr_t addr);
 static void Log_SaveRecoveryInit(log_save_recovery_t *result);
+static void BuildSegmentTVRecord(Uint16 *record, Uint32 seg_idx, Uint32 wave_id,
+                                 const segment_tv_t *tv);
 
+/* 与A段尾数据一起暂存，只在配对状态和A段序号均匹配时使用。 */
+static Uint16 g_pair_tv_a[SEG_TV_RECORD_WORDS];
 static Uint16 g_runtime_bad_bitmap[LOG_RUNTIME_BAD_BITMAP_WORDS];
 static log_save_recovery_t g_last_save_recovery;
 static Uint32 g_map_cache_logical_block = 0xFFFFFFFFUL;
@@ -706,7 +718,7 @@ static Uint16 Log_MapLogicalBlockToPhysical(Uint32 logical_block,
 }
 
 int Save_capture_to_Nand(const Uint16 *pbuf, Uint32 total_words,
-                         Uint32 interval_ms)
+                         Uint32 interval_ms, const segment_tv_t *tv)
 {
   Uint32 max_segments;
   Uint32 pairs_per_block;
@@ -804,6 +816,7 @@ int Save_capture_to_Nand(const Uint16 *pbuf, Uint32 total_words,
     BuildCommitRecord((Uint16 *)&g_pair_tail_a[SEG_TAIL_WORDS],
                       g_next_seg_idx, g_next_wave_id,
                       total_words, interval_ms, data_crc);
+    BuildSegmentTVRecord(g_pair_tv_a, g_next_seg_idx, g_next_wave_id, tv);
 
     g_pair_seg_a_idx = g_next_seg_idx;
     g_pair_seg_a_wave_id = g_next_wave_id;
@@ -850,6 +863,12 @@ int Save_capture_to_Nand(const Uint16 *pbuf, Uint32 total_words,
     BuildCommitRecord(&NAND_PageBuf[SEG_B_COMMIT_OFFSET],
                       g_next_seg_idx, g_next_wave_id,
                       total_words, interval_ms, data_crc);
+    for(i = 0UL; i < SEG_TV_RECORD_WORDS; i++)
+    {
+      NAND_PageBuf[SEG_A_TV_OFFSET + i] = g_pair_tv_a[i];
+    }
+    BuildSegmentTVRecord(&NAND_PageBuf[SEG_B_TV_OFFSET],
+                         g_next_seg_idx, g_next_wave_id, tv);
 
     if(Log_ProgramPage(g_next_seg_idx, PAIR_TAIL_PAGE_INDEX, NAND_PageBuf) == 0U)
     {
@@ -1112,6 +1131,52 @@ Uint32 Commit_GetU32(const Uint16 *page, Uint16 index)
   return value;
 }
 
+/* 温压CRC先计入段序号和波形ID，再计入记录前六字。 */
+static Uint16 SegmentTVRecordCRC(const Uint16 *record, Uint32 seg_idx,
+                                 Uint32 wave_id)
+{
+  Uint16 identity[4];
+  Uint16 crc;
+
+  Commit_SetU32(identity, 0U, seg_idx);
+  Commit_SetU32(identity, 2U, wave_id);
+  crc = CRC16_Words(identity, 4UL);
+  return CRC16_WordsUpdate(crc, record, SEG_TV_CRC_INDEX);
+}
+
+static void BuildSegmentTVRecord(Uint16 *record, Uint32 seg_idx, Uint32 wave_id,
+                                 const segment_tv_t *tv)
+{
+  record[SEG_TV_MAGIC_INDEX] = SEG_TV_MAGIC;
+  record[SEG_TV_BATTERY_INDEX] = tv->battery_mv;
+  record[SEG_TV_TEMPERATURE_INDEX] = tv->temperature_raw;
+  record[SEG_TV_FLAGS_INDEX] = tv->flags;
+  Commit_SetU32(record, SEG_TV_SAMPLED_MS_INDEX, tv->sampled_ms);
+  record[SEG_TV_CRC_INDEX] = SegmentTVRecordCRC(record, seg_idx, wave_id);
+}
+
+static void ReadSegmentTVRecord(const Uint16 *record, segment_meta_t *meta)
+{
+  Uint16 flags = record[SEG_TV_FLAGS_INDEX];
+
+  if((record[SEG_TV_MAGIC_INDEX] != SEG_TV_MAGIC) ||
+     ((flags != 0U) && (flags != SEG_TV_VALID_FLAG)) ||
+     ((flags == 0U) && ((record[SEG_TV_BATTERY_INDEX] != 0U) ||
+                        (record[SEG_TV_TEMPERATURE_INDEX] != 0U))) ||
+     (record[SEG_TV_CRC_INDEX] !=
+        SegmentTVRecordCRC(record, meta->seg_idx, meta->wave_id)))
+  {
+    return;
+  }
+
+  meta->tv.battery_mv = record[SEG_TV_BATTERY_INDEX];
+  meta->tv.temperature_raw = record[SEG_TV_TEMPERATURE_INDEX];
+  meta->tv.flags = flags;
+  meta->tv.sampled_ms = Commit_GetU32(record, SEG_TV_SAMPLED_MS_INDEX);
+  meta->tv.crc = record[SEG_TV_CRC_INDEX];
+  meta->tv_present = 1U;
+}
+
 void BuildCommitRecord(Uint16 *record, Uint32 seg_idx, Uint32 wave_id,
                        Uint32 total_words, Uint32 interval_ms,
                        Uint16 data_crc)
@@ -1244,15 +1309,30 @@ Uint32 Log_GetScanLastHoleSegment(void)
 Uint16 ReadSegmentMeta(Uint32 seg_idx, segment_meta_t *meta)
 {
   Uint32 commit_offset;
+  Uint32 tv_offset;
 
   if(Log_ReadPage(seg_idx, PAIR_TAIL_PAGE_INDEX, NAND_PageBuf) == 0U)
   {
     return 0U;
   }
 
-  commit_offset = ((seg_idx & 1UL) != 0UL) ? SEG_B_COMMIT_OFFSET
-                                           : SEG_A_COMMIT_OFFSET;
-  return ReadSegmentMetaFromPage(&NAND_PageBuf[commit_offset], seg_idx, meta);
+  if((seg_idx & 1UL) != 0UL)
+  {
+    commit_offset = SEG_B_COMMIT_OFFSET;
+    tv_offset = SEG_B_TV_OFFSET;
+  }
+  else
+  {
+    commit_offset = SEG_A_COMMIT_OFFSET;
+    tv_offset = SEG_A_TV_OFFSET;
+  }
+  if(ReadSegmentMetaFromPage(&NAND_PageBuf[commit_offset], seg_idx, meta) == 0U)
+  {
+    return 0U;
+  }
+
+  ReadSegmentTVRecord(&NAND_PageBuf[tv_offset], meta);
+  return 1U;
 }
 
 int Scan_next_segment(void)

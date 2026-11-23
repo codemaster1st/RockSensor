@@ -3,8 +3,25 @@ from __future__ import annotations
 import time
 from collections.abc import Callable
 
-from .protocol import TemperatureVoltageReading
+from .protocol import SegmentTelemetry, TemperatureVoltageReading
 from .temperature import ThermistorConfig, convert_temperature
+
+
+def historical_measurements(
+    reading: SegmentTelemetry | None,
+    temperature_config: ThermistorConfig | None,
+) -> tuple[float | None, float | None]:
+    """Convert a segment's stored raw values using the active calibration."""
+    if reading is None or not reading.valid:
+        return None, None
+    temperature = (
+        convert_temperature(reading.temperature_raw, temperature_config)
+        if temperature_config is not None else None
+    )
+    return (
+        reading.battery_mv / 1000,
+        temperature.temperature_c if temperature is not None and temperature.valid else None,
+    )
 
 
 class TelemetryState:

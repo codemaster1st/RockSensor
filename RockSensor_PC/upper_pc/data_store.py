@@ -6,6 +6,8 @@ from collections import OrderedDict
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .protocol import SegmentTelemetry
+
 
 SegmentKey = tuple[int, int]
 
@@ -24,6 +26,7 @@ class WaveSegment:
     )
     received_packets: set[int] = field(default_factory=set)
     last_packet_index: int = -1
+    segment_tv: SegmentTelemetry | None = None
 
     @property
     def key(self) -> SegmentKey:
@@ -94,9 +97,11 @@ class SegmentStore:
         packet_index = int(meta.get("packet_index", 0))
         key = (seg_idx, wave_id)
 
-        if key not in self._segments or (
-            packet_index == 0 and self._segments[key].received_packets
-        ):
+        if key not in self._segments or packet_index == 0:
+            reading = meta.get("segment_tv")
+            if not (packet_index == 0 and isinstance(reading, SegmentTelemetry)
+                    and reading.key == key):
+                reading = None
             self._segments[key] = WaveSegment(
                 seg_idx=seg_idx,
                 wave_id=wave_id,
@@ -104,6 +109,7 @@ class SegmentStore:
                 total_words=int(meta.get("total_words", 0)),
                 total_points=int(meta.get("total_points", 0)),
                 data_crc=int(meta.get("data_crc", 0)),
+                segment_tv=reading,
             )
 
         segment = self._segments[key]
@@ -129,6 +135,13 @@ class SegmentStore:
             writer.writerow(["total_points", segment.total_points])
             writer.writerow(["saved_points", segment.point_count])
             writer.writerow(["data_crc", f"0x{segment.data_crc:04X}"])
+            reading = segment.segment_tv
+            if reading is not None and reading.key == segment.key:
+                writer.writerow(["seg_tv_battery_mv", reading.battery_mv])
+                writer.writerow(["seg_tv_temperature_raw", reading.temperature_raw])
+                writer.writerow(["seg_tv_flags", reading.flags])
+                writer.writerow(["seg_tv_attempt_ms", reading.attempt_ms])
+                writer.writerow(["seg_tv_crc", f"0x{reading.crc:04X}"])
             writer.writerow([])
             writer.writerow(["sample_index", "CH1", "CH2", "CH3", "CH4"])
             for row_index, sample_index in enumerate(segment.x_values):
@@ -163,6 +176,21 @@ def merge_segments(segments: list[WaveSegment]) -> tuple[list[int], list[list[in
 def _segment_filename(segment: WaveSegment) -> str:
     name = f"seg_{segment.seg_idx:08d}_wave_{segment.wave_id:08d}.csv"
     return re.sub(r"[^A-Za-z0-9_.-]", "_", name)
+
+
+def _load_segment_tv(meta: dict[str, str], key: SegmentKey) -> SegmentTelemetry | None:
+    try:
+        reading = SegmentTelemetry(
+            *key,
+            int(meta["seg_tv_battery_mv"]),
+            int(meta["seg_tv_temperature_raw"]),
+            int(meta["seg_tv_flags"]),
+            int(meta["seg_tv_attempt_ms"]),
+        )
+        expected_crc = int(meta["seg_tv_crc"], 16)
+    except (KeyError, ValueError):
+        return None
+    return reading if reading.crc == expected_crc else None
 
 
 def load_csv_file(path: Path) -> WaveSegment:
@@ -210,6 +238,7 @@ def load_csv_file(path: Path) -> WaveSegment:
         data_crc=data_crc,
         x_values=x_values,
         channels=channels,
+        segment_tv=_load_segment_tv(meta, (seg_idx, wave_id)),
     )
     for i in range(packet_count):
         segment.received_packets.add(i)

@@ -21,6 +21,8 @@ from PySide6.QtWidgets import (
 
 from .data_store import SegmentKey, SegmentStore, WaveSegment
 from .plot_window import PLOT_WINDOW_POINTS, select_plot_window
+from .telemetry import historical_measurements
+from .temperature import ThermistorConfig
 from .waveform_buffer import WaveformBuffer
 
 try:
@@ -29,14 +31,26 @@ except ImportError:  # pragma: no cover - runtime dependency path
     pg = None
 
 
+_PWR_COLUMN = 7
+_TEMPERATURE_COLUMN = 8
+_SAVED_FILE_COLUMN = 9
+
+
 class DownloadPage(QWidget):
     start_download_requested = Signal()
     stop_download_requested = Signal()
     segments_changed = Signal()
 
-    def __init__(self, store: SegmentStore, parent=None) -> None:
+    def __init__(
+        self,
+        store: SegmentStore,
+        parent=None,
+        *,
+        temperature_config: ThermistorConfig | None = ThermistorConfig(),
+    ) -> None:
         super().__init__(parent)
         self.store = store
+        self._temperature_config = temperature_config
         self.start_button = QPushButton("\u5f00\u59cb\u4e0b\u8f7d")
         self.stop_button = QPushButton("\u505c\u6b62\u4e0b\u8f7d")
         self.clear_status_button = QPushButton("\u6e05\u7a7a\u72b6\u6001")
@@ -53,7 +67,7 @@ class DownloadPage(QWidget):
         self.save_selected_button = QPushButton("\u4fdd\u5b58\u9009\u4e2d\u6bb5")
         self.save_all_button = QPushButton("\u4fdd\u5b58\u5168\u90e8\u6bb5")
 
-        self.segment_table = QTableWidget(0, 8)
+        self.segment_table = QTableWidget(0, 10)
         self.segment_table.setHorizontalHeaderLabels(
             [
                 "SEG",
@@ -63,6 +77,8 @@ class DownloadPage(QWidget):
                 "\u603b\u70b9\u6570",
                 "CRC",
                 "\u72b6\u6001",
+                "PWR 电压",
+                "温度",
                 "\u4fdd\u5b58\u6587\u4ef6",
             ]
         )
@@ -327,6 +343,8 @@ class DownloadPage(QWidget):
             self.segment_table.insertRow(row)
             self._segment_rows[segment.key] = row
 
+        voltage, temperature, tooltip = self._segment_tv_display(segment)
+        saved_file = self.segment_table.item(row, _SAVED_FILE_COLUMN)
         values = [
             str(segment.seg_idx),
             str(segment.wave_id),
@@ -335,17 +353,39 @@ class DownloadPage(QWidget):
             str(segment.total_points),
             f"0x{segment.data_crc:04X}",
             segment.status_text,
-            self.segment_table.item(row, 7).text()
-            if self.segment_table.item(row, 7)
-            else "-",
+            voltage,
+            temperature,
+            saved_file.text() if saved_file is not None else "-",
         ]
         for col, value in enumerate(values):
             item = QTableWidgetItem(value)
             item.setTextAlignment(Qt.AlignCenter)
             if col == 0:
                 item.setData(Qt.UserRole, segment.key)
+            if col in (_PWR_COLUMN, _TEMPERATURE_COLUMN):
+                item.setToolTip(tooltip)
             self.segment_table.setItem(row, col, item)
         self.segment_table.resizeColumnsToContents()
+
+    def _segment_tv_display(self, segment: WaveSegment) -> tuple[str, str, str]:
+        reading = segment.segment_tv
+        if reading is None:
+            return "无记录", "无记录", "该段无温压记录"
+        attempt = f"采样尝试时间 {reading.attempt_ms} ms"
+        if not reading.valid:
+            return "读取失败", "读取失败", attempt
+        voltage, temperature = historical_measurements(reading, self._temperature_config)
+        if self._temperature_config is None:
+            temperature_text = "配置错误"
+        elif temperature is None:
+            temperature_text = "换算无效"
+        else:
+            temperature_text = f"{temperature:.1f} ℃"
+        return (
+            f"{voltage:.2f} V",
+            temperature_text,
+            f"{attempt} · PWR {reading.battery_mv} mV · 温度原码 {reading.temperature_raw}",
+        )
 
     def _set_saved_path(self, key: SegmentKey, path: Path) -> None:
         row = self._segment_rows.get(key)
@@ -353,7 +393,7 @@ class DownloadPage(QWidget):
             return
         item = QTableWidgetItem(str(path))
         item.setTextAlignment(Qt.AlignLeft | Qt.AlignVCenter)
-        self.segment_table.setItem(row, 7, item)
+        self.segment_table.setItem(row, _SAVED_FILE_COLUMN, item)
         self.segment_table.resizeColumnsToContents()
 
     def _refresh_live_plot(self) -> None:

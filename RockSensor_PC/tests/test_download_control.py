@@ -223,6 +223,53 @@ class SerialStopTests(unittest.TestCase):
         self.assertEqual(self.serial.writes, [b"PLAY", b"PSTP"])
         self.assertEqual(observed[-1][1][-1], b"PSTP")
 
+    def test_segment_telemetry_binds_only_once_before_its_first_packet(self):
+        observed = []
+        self.worker.wave_received.connect(lambda meta, _: observed.append(meta))
+        first_line = b"SEGTV S=00000012 W=00000013 V=52EE T=052B F=0001 MS=00003039 C=7C80\r\n"
+        failed_line = b"SEGTV S=00000013 W=00000014 V=0000 T=0000 F=0000 MS=0000311B C=8FCA\r\n"
+        packets = segment_packets(18, 32)
+        self.worker._process_received(first_line[:23])
+        self.worker._process_received(first_line[23:-1])
+        self.worker._process_received(first_line[-1:] + packets[0][2])
+        self.assertEqual(observed[0]["segment_tv"].attempt_ms, 12345)
+        self.assertTrue(observed[0]["segment_tv"].valid)
+
+        self.worker.send_bytes(b"PSTP")
+        self.worker._process_received(packets[1][2] + failed_line)
+        self.assertNotIn("segment_tv", observed[1])
+        self.assertEqual(self.serial.writes, [b"PLAY"])
+
+        second = segment_packets(19, 32)
+        self.worker._process_received(second[0][2])
+        self.assertFalse(observed[2]["segment_tv"].valid)
+        self.assertEqual(observed[2]["segment_tv"].attempt_ms, 12571)
+        self.assertEqual(self.serial.writes, [b"PLAY"])
+        self.worker._process_received(second[1][2])
+        self.assertEqual(self.serial.writes, [b"PLAY", b"PSTP"])
+
+    def test_unpaired_segment_telemetry_does_not_follow_other_waves_or_downloads(self):
+        observed = []
+        self.worker.wave_received.connect(lambda meta, _: observed.append(meta))
+        reading = b"SEGTV S=00000012 W=00000013 V=52EE T=052B F=0001 MS=00003039 C=7C80\r\n"
+        packet = segment_packets(18, 1)[0][2]
+        self.worker._process_received(reading + segment_packets(19, 1)[0][2] + packet)
+        self.worker._process_received(reading + b"ACK PLAY DONE\r\n")
+        self.worker._process_received(reading)  # Idle between downloads.
+        self.worker.send_bytes(b"PLAY")
+        self.worker._process_received(packet)
+        self.assertEqual(len(observed), 3)
+        self.assertTrue(all("segment_tv" not in meta for meta in observed))
+
+    def test_bad_optional_telemetry_crc_does_not_block_stop(self):
+        observed = []
+        self.worker.wave_received.connect(lambda meta, _: observed.append(meta))
+        bad_line = b"SEGTV S=00000012 W=00000013 V=52EE T=052B F=0001 MS=00003039 C=0000\r\n"
+        self.worker.send_bytes(b"PSTP")
+        self.worker._process_received(bad_line + segment_packets(18, 1)[0][2])
+        self.assertNotIn("segment_tv", observed[0])
+        self.assertEqual(self.serial.writes, [b"PLAY", b"PSTP"])
+
     def test_coalesced_next_frame_or_partial_frame_defers_to_next_boundary(self):
         next_packets = segment_packets(1)
         for prefix_length in (1, 7, len(next_packets[0][2])):
@@ -365,6 +412,35 @@ class DownloadUiTests(unittest.TestCase):
         self.worker._process_received(b"TV V=21350 T=1780 F=03\r\n")
         self.assertIn("21.35 V", self.window.telemetry_label.text())
         self.assertEqual(before, self.window.download_page.status_log.toPlainText())
+
+    def test_threaded_download_shows_segment_values_without_changing_live_telemetry(self):
+        self.worker.wave_received.connect(self.window._on_wave_received)
+        self.window._on_text_received("TV V=21350 T=1342 F=03")
+        live_before = self.window.telemetry_label.text()
+        self.window.send_command("PLAY")
+        recorded = b"SEGTV S=00000012 W=00000013 V=52EE T=052B F=0001 MS=00003039 C=7C80\r\n"
+        failed = b"SEGTV S=00000013 W=00000014 V=0000 T=0000 F=0000 MS=0000311B C=8FCA\r\n"
+        stream = (
+            recorded + segment_packets(18, 1)[0][2]
+            + failed + segment_packets(19, 1)[0][2]
+            + segment_packets(20, 1)[0][2] + b"ACK PLAY DONE\r\n"
+        )
+        fake = FakeSerial(stream)
+        fake.worker = self.worker
+        with patch("serial.Serial", return_value=fake):
+            self.worker.start()
+            self.assertTrue(self.worker.wait(2000))
+        self.app.processEvents()
+
+        table = self.window.download_page.segment_table
+        self.assertEqual(table.rowCount(), 3)
+        self.assertEqual(table.item(0, 7).text(), "21.23 V")
+        self.assertRegex(table.item(0, 8).text(), r"^-?\d+\.\d ℃$")
+        self.assertEqual(table.item(1, 7).text(), "读取失败")
+        self.assertEqual(table.item(1, 8).text(), "读取失败")
+        self.assertEqual(table.item(2, 7).text(), "无记录")
+        self.assertEqual(table.item(2, 8).text(), "无记录")
+        self.assertEqual(self.window.telemetry_label.text(), live_before)
 
     def test_manual_ascii_hex_and_stop_command_share_deferred_path(self):
         self.window.send_command("PLAY")
