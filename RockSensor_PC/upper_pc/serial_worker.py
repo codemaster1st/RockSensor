@@ -1,0 +1,199 @@
+from __future__ import annotations
+
+from threading import Lock
+from time import monotonic
+
+from PySide6.QtCore import QThread, Signal
+
+from .protocol import StreamParser
+from .download_control import DownloadControl
+
+
+class SerialWorker(QThread):
+    connected = Signal(str)
+    disconnected = Signal()
+    text_received = Signal(str)
+    wave_received = Signal(dict, object)
+    error = Signal(str)
+    bytes_received = Signal(int)
+    bytes_sent = Signal(int)
+    download_state_changed = Signal(str)
+
+    def __init__(
+        self,
+        port: str,
+        baudrate: int = 115200,
+        parent=None,
+    ) -> None:
+        super().__init__(parent)
+        self._port = port
+        self._baudrate = baudrate
+        self._running = False
+        self._serial = None
+        self._serial_lock = Lock()
+        self._parser = StreamParser()
+        self._download = DownloadControl(baudrate)
+        self._published_download_state = "idle"
+
+    def _publish_download_state(self) -> None:
+        # Publish in mutation order: a GUI-thread request must not post an old
+        # pending state after the communication thread has already confirmed it.
+        with self._serial_lock:
+            state = self._download.state
+            if state != self._published_download_state:
+                self._published_download_state = state
+                self.download_state_changed.emit(state)
+
+    def run(self) -> None:
+        try:
+            import serial
+        except ImportError as exc:
+            self.error.emit(f"pyserial is not installed: {exc}")
+            return
+
+        self._running = True
+        try:
+            ser = serial.Serial(
+                port=self._port,
+                baudrate=self._baudrate,
+                bytesize=serial.EIGHTBITS,
+                parity=serial.PARITY_NONE,
+                stopbits=serial.STOPBITS_ONE,
+                timeout=0.01,
+                write_timeout=1.0,
+            )
+        except serial.SerialException as exc:
+            self.error.emit(f"Open serial port failed: {exc}")
+            self._running = False
+            return
+
+        with self._serial_lock:
+            self._serial = ser
+
+        self.connected.emit(f"{self._port} @ {self._baudrate}")
+        try:
+            while self._running:
+                try:
+                    # Wait for one byte, then drain only bytes already available.
+                    # A short tail packet must not wait for a 512-byte batch.
+                    data = ser.read(1)
+                    received_at = monotonic()
+                    if data:
+                        available = min(ser.in_waiting, 4096)
+                        if available:
+                            data += ser.read(available)
+                except serial.SerialException as exc:
+                    self.error.emit(f"Serial read failed: {exc}")
+                    break
+
+                if data:
+                    self.bytes_received.emit(len(data))
+                    try:
+                        self._process_received(data, received_at)
+                    except (serial.SerialException, OSError) as exc:
+                        self.error.emit(f"Serial receive status failed: {exc}")
+                        break
+                with self._serial_lock:
+                    timeout_error = self._download.poll()
+                self._publish_download_state()
+                if timeout_error:
+                    self.error.emit(timeout_error)
+        finally:
+            with self._serial_lock:
+                self._serial = None
+                self._download.finish("disconnected")
+            try:
+                ser.close()
+            except Exception:
+                pass
+            self._running = False
+            self._publish_download_state()
+            self.disconnected.emit()
+
+    def _process_received(self, data: bytes, received_at: float | None = None) -> None:
+        """Run in the communication thread, before posting waveform work to Qt."""
+        if received_at is None:
+            received_at = monotonic()
+        events = self._parser.feed(data)
+        for index, event in enumerate(events):
+            if event.kind == "text":
+                with self._serial_lock:
+                    self._download.observe_text(event.text)
+                self._publish_download_state()
+                self.text_received.emit(event.text)
+            elif event.kind == "wave":
+                with self._serial_lock:
+                    complete = self._download.observe_wave(event.meta or {}, event.channels or [])
+                    ser = self._serial
+                    # Subsequent events, partial next input, queued serial bytes,
+                    # or slow local processing mean this boundary is already old.
+                    fresh = (complete and self._download.state == "stop_pending" and
+                             index == len(events) - 1 and self._parser.buffered_bytes == 0 and
+                             monotonic() - received_at < 0.010 and ser is not None and
+                             ser.is_open and ser.in_waiting == 0)
+                    if complete and fresh and self._download.take_stop_at_boundary():
+                        self._write_locked(ser, b"PSTP")
+                self._publish_download_state()
+                self.wave_received.emit(event.meta or {}, event.channels or [])
+            elif event.kind == "error":
+                with self._serial_lock:
+                    self._download.invalidate_segment()
+                self.error.emit(event.text)
+            elif event.kind == "unknown":
+                with self._serial_lock:
+                    self._download.invalidate_segment()
+                frame_type = (event.meta or {}).get("frame_type", -1)
+                self.error.emit(f"Unknown frame type: 0x{frame_type:02X}")
+
+    def _write_locked(self, ser, data: bytes) -> bool:
+        try:
+            written = ser.write(data)
+            ser.flush()
+            if written != len(data):
+                raise OSError(f"partial serial write: {written}/{len(data)} bytes")
+        except Exception as exc:
+            if self._download.active:
+                self._download.send_failed()
+            self.error.emit(f"Serial write failed: {exc}")
+            return False
+        self.bytes_sent.emit(written)
+        return True
+
+    def stop(self) -> None:
+        self._running = False
+        with self._serial_lock:
+            ser = self._serial
+            self._download.finish("disconnected")
+        self._publish_download_state()
+        if ser is not None:
+            try:
+                ser.cancel_read()
+            except Exception:
+                pass
+
+    def send_bytes(self, data: bytes) -> None:
+        if not data:
+            return
+
+        with self._serial_lock:
+            ser = self._serial
+            if ser is None or not ser.is_open:
+                self.error.emit("Serial port is not open")
+                return
+            if self._download.active:
+                if data in (b"PSTP", b"STOP"):
+                    self._download.request_stop()
+                else:
+                    self.error.emit("下载期间仅允许请求停止；指令未发送")
+            elif data == b"PSTP":
+                self.error.emit("当前没有活动下载，停止指令未发送")
+            else:
+                if data == b"PLAY":
+                    self._download.start()
+                if not self._write_locked(ser, data) and data == b"PLAY":
+                    self._download.finish("failed")
+        self._publish_download_state()
+
+    def send_command(self, command: str) -> None:
+        self.send_bytes(command.encode("ascii"))
+

@@ -1,0 +1,11 @@
+/artifacts/
+/RockSensor_PC/venv/
+/RockSensor_PC/downloads/
+/RockSensor_PC/build/
+/RockSensor_PC/dist/
+__pycache__/
+*.pyc
+*.draft
+*.log
+.codexignore
+/RockSensor_DSP/tools/make_context_pack.py

@@ -1,0 +1,91 @@
+{
+  "revision": "20261030_main_flow1",
+  "parent_revision": "20261030_structure_notes1",
+  "date": "2026-10-30",
+  "project_root": "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026",
+  "main_lines": 58,
+  "initialization_order": [
+    "App_InitSystem",
+    "App_InitPeripherals",
+    "App_EnableInterrupts",
+    "AppTelemetry_Init",
+    "AppStorage_Init"
+  ],
+  "changed_source_files": [
+    "main.c",
+    "src/app/app.c",
+    "src/app/app.h"
+  ],
+  "guide_updated": true,
+  "removed_entrypoints": [
+    "App_Init",
+    "App_RunOnce"
+  ],
+  "expanded_initialization_tokens_identical": true,
+  "dispatch_body_tokens_identical": true,
+  "playback_cleanup_body_tokens_identical": true,
+  "other_source_files_byte_unchanged": 39,
+  "project_configuration_unchanged": true,
+  "native_dispatch_scenarios_each_phase": 8,
+  "CCS_compatible_C89_without_project_root_include": [
+    "main.c",
+    "src/app/app.c"
+  ],
+  "gpio_audit_configured_pins": 33,
+  "gpio_audit_passed": true,
+  "builds": {
+    "RAM": {
+      "output": "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026\\build\\board_RAM\\firmware.out",
+      "sha256": "ed1a621cc4032971f4b5db25455b8c180636edfb2e83c14ab7d5797630c7df68",
+      "compiled_sources": 28,
+      "warnings": 0,
+      "errors": 0,
+      "data_layout_unchanged": true,
+      "data_sections": {
+        "ADCDATA": {
+          "origin": 49152,
+          "size_16bit_words": 12080
+        },
+        ".ebss": {
+          "origin": 61232,
+          "size_16bit_words": 868
+        }
+      },
+      "linked_spi_isr_equivalent_cases": 3010
+    },
+    "Flash": {
+      "output": "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026\\build\\board_Flash\\firmware.out",
+      "sha256": "b3bbbc0736915d04e44d08ff6e1045c8d45f678dad32f352491db18c3631cad3",
+      "compiled_sources": 28,
+      "warnings": 0,
+      "errors": 0,
+      "data_layout_unchanged": true,
+      "data_sections": {
+        "ADCDATA": {
+          "origin": 36864,
+          "size_16bit_words": 12080
+        },
+        ".ebss": {
+          "origin": 48944,
+          "size_16bit_words": 868
+        }
+      },
+      "linked_spi_isr_equivalent_cases": 3010
+    }
+  },
+  "debug_output": "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026\\Debug\\F28335_ADS1278.out",
+  "backup": "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026\\build\\main_flow_20261030\\before",
+  "validation_directory": "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026\\build\\main_flow_20261030",
+  "guide": "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026\\MODULE_GUIDE.md",
+  "guide_sha256": "a5f727caabfe0468eb5cc1be0700166a7a06042991ba2f54d06e0bc726948b7e",
+  "source_sha256": {
+    "main.c": "fe3e5403e1a9c6883fe8fb4c32f77fea15d7c410d7773768a1a76be78139e26f",
+    "src/app/app.c": "6f47b16f23eb5e1beaf57c71cd57a832a46f219d80ae36b73ec19525ca853972",
+    "src/app/app.h": "ec689eac6bcc076ee61a4597f725218bc5b6f2fac74f9d90e2c1453b1ad85bc5"
+  },
+  "host_modified": false,
+  "hardware_tested": false,
+  "serial_ports_opened": false,
+  "flashed": false,
+  "limits": "Software checks do not replace physical acquisition timing and board regression testing."
+}

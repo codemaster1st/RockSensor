@@ -1,0 +1,2017 @@
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Device and Array Organization
+
+Device and Array Organization
+Figure 11: Device Organization for Single-Die Package (TSOP/BGA)
+
+Async
+
+Sync
+
+CE#
+
+CE#
+
+CLE
+
+CLE
+
+ALE
+
+ALE
+
+WE#
+
+CLK
+
+RE#
+
+W/R#
+
+Package
+Target 1
+LUN 1
+
+R/B#
+
+DQ[7:0] DQ[7:0]
+N/A
+
+DQS
+
+WP#
+
+WP#
+
+Note:
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+1. TSOP devices do not support the synchronous interface.
+
+20
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Device and Array Organization
+Figure 12: Device Organization for Two-Die Package (TSOP)
+Async
+
+Sync
+
+CE#
+
+CE#
+
+CLE
+
+CLE
+
+ALE
+
+ALE
+
+WE#
+
+CLK
+
+RE#
+
+W/R#
+
+DQ[7:0]
+
+DQ[7:0]
+
+N/A
+
+DQS
+
+WP#
+
+WP#
+
+CE2#
+
+CE2#
+
+CLE
+
+CLE
+
+ALE
+
+ALE
+
+WE#
+
+CLK
+
+RE#
+
+W/R#
+
+DQ[7:0]
+
+DQ[7:0]
+
+N/A
+
+DQS
+
+WP#
+
+WP#
+
+Note:
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+Package
+Target 1
+LUN 1
+
+R/B#
+
+Target 2
+LUN 1
+
+R/B2#
+
+1. TSOP devices do not support the synchronous interface.
+
+21
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Device and Array Organization
+Figure 13: Device Organization for Two-Die Package (BGA)
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+Async
+
+Sync
+
+CE#
+
+CE#
+
+CLE-1
+
+CLE-1
+
+ALE-1
+
+ALE-1
+
+WE#-1
+
+CLK-1
+
+RE#-1
+
+W/R#-1
+
+DQ[7:0]-1
+
+DQ[7:0]-1
+
+N/A
+
+DQS-1
+
+WP#-1
+
+WP#-1
+
+CE2#
+
+CE2#
+
+CLE-2
+
+CLE-2
+
+ALE-2
+
+ALE-2
+
+WE#-2
+
+CLK-2
+
+RE#-2
+
+W/R#-2
+
+DQ[7:0]-2
+
+DQ[7:0]-2
+
+N/A
+
+DQS-2
+
+WP#-2
+
+WP#-2
+
+Package
+Target 1
+LUN 1
+
+R/B#
+
+Target 2
+LUN 1
+
+R/B2#
+
+22
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Device and Array Organization
+Figure 14: Device Organization for Four-Die Package (TSOP)
+Async
+
+Sync
+
+CE#
+
+CE#
+
+CLE
+
+CLE
+
+ALE
+
+ALE
+
+WE#
+
+CLK
+
+RE#
+
+W/R#
+
+DQ[7:0]
+
+DQ[7:0]
+
+N/A
+
+DQS
+
+WP#
+
+WP#
+
+CE2#
+
+CE2#
+
+CLE
+
+CLE
+
+ALE
+
+ALE
+
+WE#
+
+CLK
+
+RE#
+
+W/R#
+
+DQ[7:0]
+
+DQ[7:0]
+
+N/A
+
+DQS
+
+WP#
+
+WP#
+
+Note:
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+Package
+Target 1
+LUN 1
+
+LUN 2
+
+R/B#
+
+Target 2
+LUN 1
+
+LUN 2
+
+R/B2#
+
+1. TSOP devices do not support the synchronous interface.
+
+23
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Device and Array Organization
+Figure 15: Device Organization for Four-Die Package with CE# and CE2# (BGA/LGA)
+
+Async
+CE#
+
+Sync
+CE#
+
+CLE-1
+
+CLE-1
+
+ALE-1
+
+ALE-1
+
+WE#-1
+
+CLK-1
+
+RE#-1
+
+W/R#-1
+
+DQ[7:0]-1
+
+DQ[7:0]-1
+
+N/A
+
+DQS-1
+
+WP#-1
+
+WP#-1
+
+CE2#
+
+CE2#
+
+CLE-2
+
+CLE-2
+
+ALE-2
+
+ALE-2
+
+WE#-2
+
+CLK-2
+
+RE#-2
+
+W/R#-2
+
+DQ[7:0]-2
+
+DQ[7:0]-2
+
+N/A
+
+DQS-2
+
+WP#-2
+
+WP#-2
+
+Note:
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+Package
+Target 1
+LUN 1
+
+LUN 2
+
+R/B#
+
+Target 2
+LUN 1
+
+LUN 2
+
+R/B2#
+
+1. LGA devices do not support the synchronous interface.
+
+24
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Device and Array Organization
+
+Figure 16: Device Organization for Four-Die Package with CE#, CE2#, CE3#, and CE4# (BGA/LGA)
+
+Async
+
+Sync
+
+CE#
+
+CE#
+
+CLE-1
+
+CLE-1
+
+ALE-1
+
+ALE-1
+
+WE#-1
+
+CLK-1
+
+RE#-1
+
+W/R#-1
+
+Package
+Target 1
+LUN 1
+
+R/B#
+
+DQ[7:0]-1 DQ[7:0]-1
+N/A
+
+DQS-1
+
+WP#-1
+
+WP#-1
+
+CE2#
+
+CE2#
+
+CLE-2
+
+CLE-2
+
+ALE-2
+
+ALE-2
+
+WE#-2
+
+CLK-2
+
+RE#-2
+
+W/R#-2
+
+Target 2
+LUN 1
+
+R/B2#
+
+DQ[7:0]-2 DQ[7:0]-2
+N/A
+
+DQS-2
+
+WP#-2
+
+WP#-2
+
+CE3#
+
+CE3#
+
+CLE-1
+
+CLE-1
+
+ALE-1
+
+ALE-1
+
+WE#-1
+
+CLK-1
+
+RE#-1
+
+W/R#-1
+
+Target 3
+LUN 1
+
+R/B3#
+
+DQ[7:0]-1 DQ[7:0]-1
+N/A
+
+DQS-1
+
+WP#-1
+
+WP#-1
+
+CE4#
+
+CE4#
+
+CLE-2
+
+CLE-2
+
+ALE-2
+
+ALE-2
+
+WE#-2
+
+CLK-2
+
+RE#-2
+
+W/R#-2
+
+Target 4
+LUN 1
+
+R/B4#
+
+DQ[7:0]-2 DQ[7:0]-2
+N/A
+
+DQS-2
+
+WP#-2
+
+WP#-2
+
+Note:
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+1. LGA devices do not support the synchronous interface.
+
+25
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Device and Array Organization
+Figure 17: Device Organization for Eight-Die Package (BGA/LGA)
+
+Async
+
+Sync
+
+CE#
+
+CE#
+
+CLE-1
+
+CLE-1
+
+ALE-1
+
+ALE-1
+
+WE#-1
+
+CLK-1
+
+RE#-1
+
+W/R#-1
+
+Package
+Target 1
+LUN 1
+
+LUN 2
+
+R/B#
+
+DQ[7:0]-1 DQ[7:0]-1
+N/A
+
+DQS-1
+
+WP#-1
+
+WP#-1
+
+CE2#
+
+CE2#
+
+CLE-2
+
+CLE-2
+
+ALE-2
+
+ALE-2
+
+WE#-2
+
+CLK-2
+
+RE#-2
+
+W/R#-2
+
+Target 2
+LUN 1
+
+LUN 2
+
+R/B2#
+
+DQ[7:0]-2 DQ[7:0]-2
+N/A
+
+DQS-2
+
+WP#-2
+
+WP#-2
+
+CE3#
+
+CE3#
+
+CLE-1
+
+CLE-1
+
+ALE-1
+
+ALE-1
+
+WE#-1
+
+CLK-1
+
+RE#-1
+
+W/R#-1
+
+Target 3
+LUN 1
+
+LUN 2
+
+R/B3#
+
+DQ[7:0]-1 DQ[7:0]-1
+N/A
+
+DQS-1
+
+WP#-1
+
+WP#-1
+
+CE4#
+
+CE4#
+
+CLE-2
+
+CLE-2
+
+ALE-2
+
+ALE-2
+
+WE#-2
+
+CLK-2
+
+RE#-2
+
+W/R#-2
+
+Target 4
+LUN 1
+
+LUN 2
+
+R/B4#
+
+DQ[7:0]-2 DQ[7:0]-2
+N/A
+
+DQS-2
+
+WP#-2
+
+WP#-2
+
+Note:
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+1. LGA devices do not support the synchronous interface.
+
+26
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Device and Array Organization
+Figure 18: Array Organization per Logical Unit (LUN)
+Logical Unit (LUN)
+4320 bytes
+
+4320 bytes
+DQ7
+
+Cache Registers
+
+4096
+
+224
+
+4096
+
+224
+
+Data Registers
+
+4096
+
+224
+
+4096
+
+224
+
+DQ0
+
+1 page = (4K + 224 bytes)
+1 block = (4K + 224) bytes x 128 pages
+= (512K + 28K) bytes
+
+2048 blocks per plane
+
+1 Block
+
+4096 blocks per LUN
+
+1 Block
+
+1 Block
+
+1 plane = (512K + 28K) bytes x 2048 blocks
+= 8640Mb
+1 LUN = 8640Mb x 2 planes
+= 17,280Mb
+
+Plane 0
+(0, 2, 4, ..., 4094)
+
+Plane 1
+(1, 3, 5, ..., 4095)
+
+Table 2: Array Addressing for Logical Unit (LUN)
+Cycle
+
+DQ7
+
+DQ6
+
+DQ5
+
+DQ4
+
+DQ3
+
+DQ2
+
+DQ1
+
+DQ0
+
+First
+
+CA7
+
+CA6
+
+CA5
+
+CA4
+
+CA3
+
+CA2
+
+CA1
+
+CA02
+
+Second
+
+LOW
+
+LOW
+
+LOW
+
+CA123
+
+CA11
+
+CA10
+
+CA9
+
+CA8
+
+Third
+
+BA74
+
+PA6
+
+PA5
+
+PA4
+
+PA3
+
+PA2
+
+PA1
+
+PA0
+
+Fourth
+
+BA15
+
+BA14
+
+BA13
+
+BA12
+
+BA11
+
+BA10
+
+BA9
+
+BA8
+
+LOW
+
+LA05
+
+BA18
+
+BA17
+
+BA16
+
+Fifth
+
+LOW
+Notes:
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+LOW
+
+LOW
+
+1. CAx = column address, PAx = page address, BAx = block address, LAx = LUN address; the
+page address, block address, and LUN address are collectively called the row address.
+2. When using the synchronous interface, CA0 is forced to 0 internally; one data cycle always returns one even byte and one odd byte.
+3. Column addresses 4320 (10E0h) through 8191 (1FFFh) are invalid, out of bounds, do not
+exist in the device, and cannot be addressed.
+4. BA[7] is the plane-select bit:
+Plane 0: BA[7] = 0
+Plane 1: BA[7] = 1
+5. LA0 is the LUN-select bit. It is present only when two LUNs are shared on the target;
+otherwise, it should be held LOW.
+LUN 0: LA0 = 0
+LUN 1: LA0 = 1
+
+27
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Bus Operation – Asynchronous Interface
+
+Bus Operation – Asynchronous Interface
+The asynchronous interface is active when the NAND Flash device powers on. The I/O
+bus, DQ[7:0], is multiplexed sharing data I/O, addresses, and commands. The DQS signal, if present, is tri-stated when the asynchronous interface is active.
+Asynchronous interface bus modes are summarized below.
+Table 3: Asynchronous Interface Mode Selection
+Mode
+
+CE#
+
+Standby
+
+H
+
+Bus idle
+Command input
+
+CLE
+
+ALE
+
+WE#
+
+RE#
+
+DQS
+
+DQx
+
+X
+
+X
+
+X
+
+X
+
+L
+
+X
+
+X
+
+H
+
+H
+
+X
+
+X
+
+X
+
+L
+
+H
+
+L
+
+H
+
+X
+
+input
+
+H
+
+Address input
+
+L
+
+L
+
+H
+
+H
+
+X
+
+input
+
+H
+
+Data input
+
+L
+
+L
+
+L
+
+H
+
+X
+
+input
+
+H
+
+Data output
+
+L
+
+L
+
+L
+
+H
+
+X
+
+output
+
+X
+
+Write protect
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+L
+
+Notes:
+
+Notes
+2
+
+X
+
+X
+
+X
+
+WP#
+0V/VCCQ
+
+2
+
+1. DQS is tri-stated when the asynchronous interface is active.
+2. WP# should be biased to CMOS LOW or HIGH for standby.
+3. Mode selection settings for this table: H = Logic level HIGH; L = Logic level LOW; X = VIH
+or VIL.
+
+Asynchronous Enable/Standby
+A chip enable (CE#) signal is used to enable or disable a target. When CE# is driven
+LOW, all of the signals for that target are enabled. With CE# LOW, the target can accept
+commands, addresses, and data I/O. There may be more than one target in a NAND
+Flash package. Each target is controlled by its own chip enable; the first target (Target 0)
+is controlled by CE#; the second target (if present) is controlled by CE2#, etc.
+A target is disabled when CE# is driven HIGH, even when the target is busy. When disabled, all of the target's signals are disabled except CE#, WP#, and R/B#. This functionality is also known as CE# "Don't Care". While the target is disabled, other devices can
+utilize the disabled NAND signals that are shared with the NAND Flash.
+A target enters low-power standby when it is disabled and is not busy. If the target is
+busy when it is disabled, the target enters standby after all of the die (LUNs) complete
+their operations. Standby helps reduce power consumption.
+
+Asynchronous Bus Idle
+A target's bus is idle when CE# is LOW, WE# is HIGH, and RE# is HIGH.
+During bus idle, all of the signals are enabled except DQS, which is not used when the
+asynchronous interface is active. No commands, addresses, and data are latched into
+the target; no data is output.
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+28
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Bus Operation – Asynchronous Interface
+Asynchronous Commands
+An asynchronous command is written from DQ[7:0] to the command register on the
+rising edge of WE# when CE# is LOW, ALE is LOW, CLE is HIGH, and RE# is HIGH.
+Commands are typically ignored by die (LUNs) that are busy (RDY = 0); however, some
+commands, including READ STATUS (70h) and READ STATUS ENHANCED (78h), are
+accepted by die (LUNs) even when they are busy.
+Figure 19: Asynchronous Command Latch Cycle
+
+CLE
+tCLS
+tCS
+
+tCLH
+tCH
+
+CE#
+tWP
+
+WE#
+tALS
+
+tALH
+
+tDS
+
+tDH
+
+ALE
+
+DQx
+
+COMMAND
+
+Don’t Care
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+29
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Bus Operation – Asynchronous Interface
+Asynchronous Addresses
+An asynchronous address is written from DQ[7:0] to the address register on the rising
+edge of WE# when CE# is LOW, ALE is HIGH, CLE is LOW, and RE# is HIGH.
+Bits that are not part of the address space must be LOW (see Device and Array Organization). The number of cycles required for each command varies. Refer to the command
+descriptions to determine addressing requirements (see Command Definitions).
+Addresses are typically ignored by die (LUNs) that are busy (RDY = 0); however, some
+addresses are accepted by die (LUNs) even when they are busy; for example, address
+cycles that follow the READ STATUS ENHANCED (78h) command.
+Figure 20: Asynchronous Address Latch Cycle
+CLE
+
+tCLS
+tCS
+CE#
+
+tWP
+
+tWC
+
+tWH
+
+WE#
+
+tALS
+
+tALH
+
+ALE
+
+tDS tDH
+DQx
+
+Col
+add 1
+
+Col
+add 2
+
+Row
+add 1
+
+Row
+add 2
+Don’t Care
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+30
+
+Row
+add 3
+Undefined
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Bus Operation – Asynchronous Interface
+Asynchronous Data Input
+Data is written from DQ[7:0] to the cache register of the selected die (LUN) on the rising
+edge of WE# when CE# is LOW, ALE is LOW, CLE is LOW, and RE# is HIGH.
+Data input is ignored by die (LUNs) that are not selected or are busy (RDY = 0).
+Figure 21: Asynchronous Data Input Cycles
+
+CLE
+tCLH
+
+CE#
+tALS
+
+tCH
+
+ALE
+tWP
+
+tWC
+
+tWP
+
+tWP
+
+WE#
+tWH
+
+DQx
+
+tDS tDH
+
+tDS tDH
+
+tDS tDH
+
+Din M
+
+Din M+1
+
+Din N
+
+Don’t Care
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+31
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Bus Operation – Asynchronous Interface
+Asynchronous Data Output
+Data can be output from a die (LUN) if it is in a READY state. Data output is supported
+following a READ operation from the NAND Flash array. Data is output from the cache
+register of the selected die (LUN) to DQ[7:0] on the falling edge of RE# when CE# is
+LOW, ALE is LOW, CLE is LOW, and WE# is HIGH.
+If the host controller is using a tRC of 30ns or greater, the host can latch the data on the
+rising edge of RE# (see Figure 22 for proper timing). If the host controller is using a tRC
+of less than 30ns, the host can latch the data on the next falling edge of RE# (see Figure 23 (page 33) for extended data output (EDO) timing).
+Using the READ STATUS ENHANCED (78h) command prevents data contention following an interleaved die (multi-LUN) operation. After issuing the READ STATUS ENHANCED (78h) command, to enable data output, issue the READ MODE (00h) command.
+Data output requests are typically ignored by a die (LUN) that is busy (RDY = 0); however, it is possible to output data from the status register even when a die (LUN) is busy by
+first issuing the READ STATUS (70h) or READ STATUS ENHANCED (78h) command.
+Figure 22: Asynchronous Data Output Cycles
+tCEA
+
+CE#
+tREA
+
+tREA
+tRP
+
+tCHZ
+
+tREA
+
+tREH
+
+tCOH
+
+RE#
+tRHZ
+
+tRHZ
+tRHOH
+
+Dout
+
+DQx
+tRR
+
+Dout
+
+Dout
+
+tRC
+
+RDY
+Don’t Care
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+32
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Bus Operation – Asynchronous Interface
+Figure 23: Asynchronous Data Output Cycles (EDO Mode)
+
+CE#
+tRC
+tRP
+
+tCHZ
+
+tREH
+
+tCOH
+
+RE#
+tREA
+tCEA
+DQx
+
+tREA
+
+tRHZ
+
+tRLOH
+
+tRHOH
+
+Dout
+
+Dout
+
+Dout
+
+tRR
+RDY
+Don’t Care
+
+Write Protect
+The write protect# (WP#) signal enables or disables PROGRAM and ERASE operations
+to a target. When WP# is LOW, PROGRAM and ERASE operations are disabled. When
+WP# is HIGH, PROGRAM and ERASE operations are enabled.
+It is recommended that the host drive WP# LOW during power-on until Vcc and Vccq
+are stable to prevent inadvertent PROGRAM and ERASE operations (see Device Initialization (page 46) for additional details).
+WP# must be transitioned only when the target is not busy and prior to beginning a
+command sequence. After a command sequence is complete and the target is ready,
+WP# can be transitioned. After WP# is transitioned, the host must wait tWW before issuing a new command.
+The WP# signal is always an active input, even when CE# is HIGH. This signal should
+not be multiplexed with other signals.
+
+Ready/Busy#
+The ready/busy# (R/B#) signal provides a hardware method of indicating whether a target is ready or busy. A target is busy when one or more of its die (LUNs) are busy
+(RDY = 0). A target is ready when all of its die (LUNs) are ready (RDY = 1). Because each
+die (LUN) contains a status register, it is possible to determine the independent status
+of each die (LUN) by polling its status register instead of using the R/B# signal (see Status Operations (page 71) for details regarding die (LUN) status).
+This signal requires a pull-up resistor, Rp, for proper operation. R/B# is HIGH when the
+target is ready, and transitions LOW when the target is busy. The signal's open-drain
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+33
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Bus Operation – Asynchronous Interface
+driver enables multiple R/B# outputs to be OR-tied. Typically, R/B# is connected to an
+interrupt pin on the system controller (see Figure 24 (page 34)).
+The combination of Rp and capacitive loading of the R/B# circuit determines the rise
+time of the R/B# signal. The actual value used for Rp depends on the system timing requirements. Large values of Rp cause R/B# to be delayed significantly. Between the 10to 90-percent points on the R/B# waveform, the rise time is approximately two time
+constants (TC).
+TC = R × C
+Where R = Rp (resistance of pull-up resistor), and C = total capacitive load.
+
+The fall time of the R/B# signal is determined mainly by the output impedance of the
+R/B# signal and the total load capacitance. Approximate Rp values using a circuit load
+of 100pF are provided in Figure 29 (page 37).
+The minimum value for Rp is determined by the output drive capability of the R/B#
+signal, the output voltage swing, and Vccq.
+
+Vcc (MAX) - Vol (MAX)
+IOL + Σil
+Where Σil is the sum of the input currents of all devices tied to the R/B# pin.
+Rp =
+
+Figure 24: READ/BUSY# Open Drain
+Vccq
+
+Rp
+
+Vcc
+
+To controller
+R/B#
+Open drain output
+
+IOL
+
+Vss
+Device
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+34
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Bus Operation – Asynchronous Interface
+Figure 25: tFall and tRise (VCCQ = 2.7-3.6V)
+3.50
+3.00
+2.50
+V
+
+tFall tRise
+
+2.00
+1.50
+1.00
+0.50
+0.00
+–1
+
+0
+
+2
+
+4
+
+0
+
+2
+
+4
+
+TC
+Notes:
+
+6
+Vccq 3.3V
+
+1. tFALL is VOH(DC) to VOL(AC) and tRISE is VOL(DC) to VOH(AC).
+2. tRise dependent on external capacitance and resistive loading and output transistor impedance.
+3. tRise primarily dependent on external pull-up resistor and external capacitive loading.
+4. tFall = 10ns at 3.3V
+5. See TC values in Figure 29 (page 37) for approximate Rp value and TC.
+
+Figure 26: tFall and tRise (VCCQ = 1.7-1.95V)
+3.50
+3.00
+2.50
+V
+
+tFall
+
+2.00
+
+tRise
+
+1.50
+1.00
+0.50
+0.00
+-1
+
+0
+
+2
+
+4
+
+0
+TC
+
+Notes:
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+2
+
+4
+
+6
+Vccq 1.8V
+
+1. tFALL is VOH(DC) to VOL(AC) and tRISE is VOL(DC) to VOH(AC).
+2. tRise is primarily dependent on external pull-up resistor and external capacitive loading.
+3. tFall ≈ 7ns at 1.8V.
+4. See TC values in Figure 29 (page 37) for TC and approximate Rp value.
+
+35
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Bus Operation – Asynchronous Interface
+Figure 27: IOL vs Rp (VCCQ = 2.7-3.6V)
+3.50
+3.00
+2.50
+2.00
+I (mA)
+
+1.50
+1.00
+0.50
+0.00
+0
+
+2000
+
+400 0
+
+6000
+
+8000
+
+10,000
+
+12,000
+
+Rp (Ω)
+IOL at Vccq (MAX)
+
+Figure 28: IOL vs Rp (VCCQ = 1.7-1.95V)
+3.50
+3.00
+2.50
+2.00
+
+I (mA)
+
+1.50
+1.00
+0.50
+0.00
+0
+
+2000
+
+4000
+
+6000
+
+8000
+
+10,000
+
+12,000
+
+Rp (Ω)
+IOL at Vccq (MAX)
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+36
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Bus Operation – Asynchronous Interface
+Figure 29: TC vs Rp
+
+1200
+1000
+800
+
+T(ns)
+
+600
+400
+200
+0
+0
+
+2000
+
+4000
+
+6000
+
+8000
+
+Rp (Ω)
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+37
+
+10,000
+
+12,000
+
+Iol at Vccq (MAX)
+RC = TC
+C = 100pF
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Bus Operation – Synchronous Interface
+
+Bus Operation – Synchronous Interface
+These NAND Flash devices have two interfaces—a synchronous interface for fast data
+I/O transfer and an asynchronous interface that is backward compatible with existing
+NAND Flash devices.
+The NAND Flash command protocol for both the asynchronous and synchronous interfaces is identical. However, there are some differences betweeen the asynchronous and
+synchronous interfaces when issuing command, address, and data I/O cycles using the
+NAND Flash signals.
+When the synchronous interface is activated on a target (see Activating Interfaces
+(page 47)), the target is capable of high-speed DDR data transfers. Existing signals are
+redefined for high-speed DDR I/O. The WE# signal becomes CLK. DQS is enabled. The
+RE# signal becomes W/R#. CLK provides a clock reference to the NAND Flash device.
+DQS is a bidirectional data strobe. During data output, DQS is driven by the NAND
+Flash device. During data input, DQS is controlled by the host controller while inputting data on DQ[7:0].
+The direction of DQS and DQ[7:0] is controlled by the W/R# signal. When the W/R# signal is latched HIGH, the controller is driving the DQ bus and DQS. When the W/R# is
+latched LOW, the NAND Flash is driving the DQ bus and DQS.
+The synchronous interface bus modes are summarized below.
+Table 4: Synchronous Interface Mode Selection
+Mode
+
+CE#
+
+CLE
+
+ALE
+
+CLK
+
+W/R#
+
+DQS
+
+DQ[7:0]
+
+WP#
+
+Notes
+
+Standby
+
+H
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+0V/VCCQ
+
+1, 2
+
+Bus idle
+
+L
+
+L
+
+L
+
+H
+
+X
+
+X
+
+X
+
+Bus driving
+
+L
+
+L
+
+L
+
+L
+
+output
+
+output
+
+X
+
+Command
+input
+
+L
+
+H
+
+L
+
+H
+
+X
+
+input
+
+H
+
+3
+
+Address
+input
+
+L
+
+L
+
+H
+
+H
+
+X
+
+input
+
+H
+
+3
+
+Data input
+
+L
+
+H
+
+H
+
+H
+
+input
+
+H
+
+4
+
+Data output
+
+L
+
+H
+
+H
+
+L
+
+See Note 5
+
+output
+
+X
+
+5
+
+Write protect
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+L
+
+Undefined
+
+L
+
+L
+
+H
+
+L
+
+output
+
+output
+
+X
+
+Undefined
+
+L
+
+H
+
+L
+
+L
+
+output
+
+output
+
+X
+
+Notes:
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+X
+
+1. CLK can be stopped when the target is disabled, even when R/B# is LOW.
+2. WP# should be biased to CMOS LOW or HIGH for standby.
+3. Commands and addresses are latched on the rising edge of CLK.
+4. During data input to the device, DQS is the “clock” that latches the data in the cache
+register.
+
+38
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Bus Operation – Synchronous Interface
+5. During data output from the NAND Flash device, DQS is an output generated from CLK
+after tDQSCK delay.
+6. Mode selection settings for this table: H = Logic level HIGH; L = Logic level LOW; X = VIH
+or VIL.
+
+Synchronous Enable/Standby
+In addition to the description in the section Asynchronous Enable/Standby (page 28),
+the following requirements also apply when the synchronous interface is active.
+Before enabling a target, CLK must be running and ALE and CLE must be LOW. When
+CE# is driven LOW, all of the signals for the selected target are enabled. The target is not
+enabled until tCS completes; the target's bus is then idle.
+Prior to disabling a target, the target's bus must be idle. A target is disabled when CE# is
+driven HIGH, even when it is busy. All of the target's signals are disabled except CE#,
+WP#, and R/B#. After the target is disabled, CLK can be stopped.
+A target enters low-power standby when it is disabled and is not busy. If the target is
+busy when it is disabled, the target enters standby after all of the die (LUNs) complete
+their operations.
+
+Synchronous Bus Idle/Driving
+A target's bus is idle or driving when CLK is running, CE# is LOW, ALE is LOW, and CLE
+is LOW.
+The bus is idle when W/R# transitions HIGH and is latched by CLK. During the bus idle
+mode, all signals are enabled; DQS and DQ[7:0] are inputs. No commands, addresses,
+or data are latched into the target; no data is output. When entering the bus idle mode,
+the host must wait a minimum of tCAD before changing the bus mode. In the bus idle
+mode, the only valid bus modes supported are: bus driving, command, address, and
+DDR data input.
+The bus is driving when W/R# transitions LOW and is latched by CLK. During the bus
+driving mode, all signals are enabled; DQS is LOW and DQ[7:0] is driven LOW or HIGH,
+but no valid data is output. Following the bus driving mode, the only valid bus modes
+supported are bus idle and DDR data output.
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+39
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Bus Operation – Synchronous Interface
+Figure 30: Synchronous Bus Idle/Driving Behavior
+CE#
+
+CLE
+
+ALE
+
+CLK
+tCALS
+
+tCALS
+
+W/R#
+tDQSD
+
+tDQSHZ
+
+DQS
+
+DQ[7:0]
+
+Bus idle
+
+Bus driving
+
+Bus idle
+Undefined (driven by NAND)
+
+Note:
+
+1. Only the selected die (LUN) drives DQS and DQ[7:0]. During an interleaved die (multiLUN) operation, the host must use the READ STATUS ENHANCED (78h) to prevent data
+output contention.
+
+Synchronous Commands
+A command is written from DQ[7:0] to the command register on the rising edge of CLK
+when CE# is LOW, ALE is LOW, CLE is HIGH, and W/R# is HIGH.
+After a command is latched—and prior to issuing the next command, address, or
+data I/O—the bus must go to bus idle mode on the next rising edge of CLK, except
+when the clock period, tCK, is greater than tCAD.
+Commands are typically ignored by die (LUNs) that are busy (RDY = 0); however, some
+commands, such as READ STATUS (70h) and READ STATUS ENHANCED (78h), are accepted by die (LUNs), even when they are busy.
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+40
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+

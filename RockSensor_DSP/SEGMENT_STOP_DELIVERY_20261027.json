@@ -1,0 +1,211 @@
+{
+  "revision": "20261027_segment_stop1",
+  "date": "2026-10-27",
+  "firmware_root": "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026",
+  "host_root": "E:\\岩石传感器\\Rock_Sensor_1_0917_battery_20261026",
+  "firmware": {
+    "changed_sources": [
+      "main.c",
+      "src/app/playback.c"
+    ],
+    "source_hashes": {
+      "main.c": "630b229b9bec4a73b9b93c34c86032cc1ad99dcadb2ae0720f36b7de7fc3360f",
+      "src/app/playback.c": "dcae556fd375825bef900dd72bcc68fc7ec5747dbbbe7b915f340281f98d03f3"
+    },
+    "targets": {
+      "RAM": {
+        "compiled_sources": 21,
+        "warnings": 0,
+        "errors": 0,
+        "spi_rx_ISR_equivalent_cases": 3010,
+        "sha256": "108758eab0929facc18cb29bee730a040f19a2b81a368f944e57c7df23fa4612",
+        "data_bank": "RAML4_5",
+        "data_bank_used_16bit_words": 12948,
+        "data_bank_unused_16bit_words": 3436
+      },
+      "Flash": {
+        "compiled_sources": 21,
+        "warnings": 0,
+        "errors": 0,
+        "spi_rx_ISR_equivalent_cases": 3010,
+        "sha256": "5df91202ccfddb33e364a6baa5e57c458bfa7916a0f2f86e09cdba0f80427691",
+        "data_bank": "RAML1_7",
+        "data_bank_used_16bit_words": 12948,
+        "data_bank_unused_16bit_words": 15724
+      }
+    },
+    "ram_entry": "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026\\Debug\\F28335_ADS1278.out",
+    "segment_rx_window_ms": 20,
+    "uart_inter_byte_delay_cycles": 1000,
+    "baud_configuration_unchanged": true,
+    "capture_nand_save_adc_telemetry_sources_unchanged": true
+  },
+  "host": {
+    "exe": "E:\\岩石传感器\\Rock_Sensor_1_0917_battery_20261026\\dist_segment_stop_20261027\\RockSensor\\RockSensor.exe",
+    "exe_sha256": "242575b52ea9cf73650396066fb8c0c4cd6684930234514934e7ff4c8793cfea",
+    "launcher": "E:\\岩石传感器\\Rock_Sensor_1_0917_battery_20261026\\run_app.bat",
+    "source_hashes": {
+      "upper_pc/serial_worker.py": "9c31f828043654daa1a7b950ab0f09e9c6344eb86a63b977c3621de8280439cb",
+      "upper_pc/download_control.py": "7190febf4aba781ebe09c8492c53265bac721b32762270aa5543d93c15743354",
+      "upper_pc/main_window.py": "4ba9a3a7af853ff43dd59475a1a69fbc75f3bc0b85b4b32cfce40f47af2ef0f4",
+      "upper_pc/download_page.py": "d47e9e9d12c96dc0b81274e5ea302c9582ffeaa5b8b190caf007ac02e6406a9f",
+      "upper_pc/protocol.py": "588578800f7113b6c081465ceb055189eacde784b3d19cda83c8957e3b2fa3dc"
+    },
+    "tests_passed": 41,
+    "pending_stop_minimum_timeout_s": 5,
+    "ack_timeout_s": 0.75,
+    "automatic_stop_retransmission": false,
+    "next_or_handshake_command_added": false,
+    "frozen_module_identity": {
+      "offline_ui_ok": true,
+      "serial_port_opened": false,
+      "frozen_source_identity": {
+        "upper_pc.protocol": true,
+        "upper_pc.telemetry": true,
+        "upper_pc.main_window": true,
+        "upper_pc.capture_page": true,
+        "upper_pc.download_control": true,
+        "upper_pc.serial_worker": true,
+        "upper_pc.download_page": true
+      },
+      "all_identity_checks_pass": true
+    },
+    "exe_smoke": {
+      "remained_running_seconds": 4,
+      "serial_ports_opened": false,
+      "only_own_offscreen_process_terminated": true,
+      "stderr": ""
+    }
+  },
+  "validation": {
+    "segment_window_native": {
+      "returncode": 0,
+      "stdout": "PASS 11 scenarios: normal 3 segments/189 packets; pending STOP waits for intact 1000-point segment; near-window-end STOP; final-segment STOP; frozen timer bounded; Timer0 wrap; NAND read/CRC recovery; FULL; empty download; command-processing cost included in 20ms deadline\n",
+      "stderr": "",
+      "source_sha256": "dcae556fd375825bef900dd72bcc68fc7ec5747dbbbe7b915f340281f98d03f3",
+      "hardware_tested": false
+    },
+    "capture_and_playback_gate_native": {
+      "returncode": 0,
+      "stdout": "PASS: playback command gate rejects STAT/NAND/CLER/CAPS/CAPT/PLAY; accepts only PSTP/STOP; idle STAT/NAND preserved\nPASS: 16 real-function scheduler, packet, rollover, STAT and STOP boundary scenarios\n",
+      "stderr": "",
+      "main_sha256": "630b229b9bec4a73b9b93c34c86032cc1ad99dcadb2ae0720f36b7de7fc3360f",
+      "previous_capture_wait_telemetry_cases": 16,
+      "added_playback_gate_scenarios": 5,
+      "serial_ports_opened": false
+    },
+    "telemetry_resume_native": {
+      "returncode": 0,
+      "stdout": "PASS: playback exit resume for normal, STOP, PSTP, FULL, ERROR; RX before read; still PLAYING guarded; 1s throttle; original 100ms/22ms/20ms/10ms gates\n",
+      "stderr": "",
+      "main_sha256": "630b229b9bec4a73b9b93c34c86032cc1ad99dcadb2ae0720f36b7de7fc3360f"
+    },
+    "saved_data_replay": {
+      "files": 8,
+      "frames": 504,
+      "adc_values": 32000,
+      "all_pass": true,
+      "cases": [
+        {
+          "segment": 0,
+          "frames": 63,
+          "points": 1000,
+          "all_adc_values_preserved": true,
+          "pstp_count": 1,
+          "tail_process_elapsed_ms": 0.11219999578315765,
+          "ack_and_telemetry_received": true
+        },
+        {
+          "segment": 1,
+          "frames": 63,
+          "points": 1000,
+          "all_adc_values_preserved": true,
+          "pstp_count": 1,
+          "tail_process_elapsed_ms": 0.11110000195913017,
+          "ack_and_telemetry_received": true
+        },
+        {
+          "segment": 2,
+          "frames": 63,
+          "points": 1000,
+          "all_adc_values_preserved": true,
+          "pstp_count": 1,
+          "tail_process_elapsed_ms": 0.1336999994236976,
+          "ack_and_telemetry_received": true
+        },
+        {
+          "segment": 3,
+          "frames": 63,
+          "points": 1000,
+          "all_adc_values_preserved": true,
+          "pstp_count": 1,
+          "tail_process_elapsed_ms": 0.17010000010486692,
+          "ack_and_telemetry_received": true
+        },
+        {
+          "segment": 4,
+          "frames": 63,
+          "points": 1000,
+          "all_adc_values_preserved": true,
+          "pstp_count": 1,
+          "tail_process_elapsed_ms": 0.109200002043508,
+          "ack_and_telemetry_received": true
+        },
+        {
+          "segment": 5,
+          "frames": 63,
+          "points": 1000,
+          "all_adc_values_preserved": true,
+          "pstp_count": 1,
+          "tail_process_elapsed_ms": 0.11210000229766592,
+          "ack_and_telemetry_received": true
+        },
+        {
+          "segment": 6,
+          "frames": 63,
+          "points": 1000,
+          "all_adc_values_preserved": true,
+          "pstp_count": 1,
+          "tail_process_elapsed_ms": 0.10889999975915998,
+          "ack_and_telemetry_received": true
+        },
+        {
+          "segment": 7,
+          "frames": 63,
+          "points": 1000,
+          "all_adc_values_preserved": true,
+          "pstp_count": 1,
+          "tail_process_elapsed_ms": 0.1249999986612238,
+          "ack_and_telemetry_received": true
+        }
+      ],
+      "hardware_tested": false,
+      "timing_note": "Local offline tail parsing and dispatch time only; excludes USB driver and device/PC scheduling latency."
+    },
+    "prior_packet_gap_comparison": {
+      "files": 8,
+      "adc_values_compared": 32000,
+      "different_adc_values": 0,
+      "all_checks_pass": true,
+      "byte_identical_files": 8,
+      "matching_recomputed_crcs": 8
+    }
+  },
+  "reference_data": "E:\\岩石传感器\\Rock_Sensor_1_0917_battery_20261026\\reference_data_20261027",
+  "reference_manifest": "E:\\岩石传感器\\Rock_Sensor_1_0917_battery_20261026\\reference_data_20261027\\reference_manifest.json",
+  "report": {
+    "path": "E:\\岩石传感器\\岩石声纹传感器_0917基线温压升级工作完成报告_20261027.docx",
+    "sha256": "780d8720acbb70c2516cb3f40ac66f1acb807dfe4c90cef684fdd0a8194c925a",
+    "page_count": 9,
+    "prior_report_backup": "E:\\岩石传感器\\Rock_Sensor_1_0917_battery_20261026\\backup_segment_stop_20261027\\report\\岩石声纹传感器_0917基线温压升级工作完成报告_20261026.docx"
+  },
+  "hardware_tested_new_segment_window": false,
+  "serial_ports_opened": false,
+  "firmware_flashed": false,
+  "limitations": [
+    "20ms is a device receive window, not a Windows/USB hard real-time guarantee; board test pending.",
+    "A missed/slow boundary is skipped, never followed by an arbitrary timed PSTP retry.",
+    "On lost stop ACK with no further wave data, reconnect serial and query status manually.",
+    "Earlier 0/20ms per-packet comparison does not prove new per-segment stop delivery."
+  ]
+}

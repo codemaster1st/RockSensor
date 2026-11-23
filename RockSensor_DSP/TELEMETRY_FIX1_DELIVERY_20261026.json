@@ -1,0 +1,91 @@
+{
+  "revision": "20261026_fix1",
+  "scope": [
+    "TV display without repeated logs",
+    "telemetry resumes after playback exits"
+  ],
+  "firmware_root": "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026",
+  "host_root": "E:\\岩石传感器\\Rock_Sensor_1_0917_battery_20261026",
+  "ram_output": "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026\\Debug\\F28335_ADS1278.out",
+  "host_launcher": "E:\\岩石传感器\\Rock_Sensor_1_0917_battery_20261026\\run_app.bat",
+  "host_exe": "E:\\岩石传感器\\Rock_Sensor_1_0917_battery_20261026\\dist_telemetry_fix_20261026\\RockSensor\\RockSensor.exe",
+  "host_exe_sha256": "67dae4d378a17a54da4ace5a442193e34b82f9bd6e6d54c1e77f5b9866eef532",
+  "firmware_validation": {
+    "protected_source_hashes": {
+      "src/app/ads1278_capture.c": "3ed52814e10b9de0c786adf7002a0b05a99a21b031f4d6f6107938deefeb0a74",
+      "src/app/ads1278_capture.h": "502cf9ccd67d1fd7264a6a9131e239ddb8b381abb7a4b680abc17ed4031f0873",
+      "src/app/nand_log.c": "5e5fef627373149072b212feb6f8a2c1145bd5d4f62d76648f9aea52c8c20799",
+      "src/app/nand_log.h": "d8151e967d903be6a6776e990446bd6e80f892cafd125ba22618148e359c4d41",
+      "src/app/playback.c": "acbc9286e5d66298fd262f6499b8a4015f6fd58c03b3f7bd9d6e4b438e461fd6",
+      "src/app/playback.h": "b2f757ed41dd8b46e7cc2d914e8fd8a802b9f406c287cd5133269b3152f090bb",
+      "src/bsp/board.c": "20969db2e138d9a055e22bc890f849ba5daac3e9eb8c62bff3f1305071f02310",
+      "src/bsp/board.h": "b141d109182e783895cdb52f11d842be963c7d176b82ad0dcd98d38fdff396ce",
+      "nand_hw_if.c": "f1082094a0f30ddfb6917836a313709373d398038b0a0ae97cc66607c1d199ca",
+      "nand_MT29F_lld.c": "fecd1e75903e62afd7fda8b38537519c15146cf643027608860b6fc51d5c27ff",
+      "UART485.C": "c91e3128f20d4ff2211845cfc85826f03178f83a5708318b273870fe81b2f49d",
+      "device_support/common/source/DSP2833x_SysCtrl.c": "e46e047197f179dc5ac2fac4cdff44a1c6441208c53efca686770fc831ce3b2d"
+    },
+    "targets": {
+      "RAM": {
+        "compiled_sources": 21,
+        "warnings": 0,
+        "errors": 0,
+        "spi_rx_ISR_equivalent_cases": 3010,
+        "output_sha256": "8e7b763d5ad757c1c078bee7c130172c73f3d527f9782a520ef1bf0d2213ea40",
+        "data_bank": "RAML4_5",
+        "data_bank_used_16bit_words": 12948,
+        "data_bank_unused_16bit_words": 3436
+      },
+      "Flash": {
+        "compiled_sources": 21,
+        "warnings": 0,
+        "errors": 0,
+        "spi_rx_ISR_equivalent_cases": 3010,
+        "output_sha256": "4831a9670ec4b5b68ffbadd42f1c528a4d4cd1e157fee78e9c1dbe95c11e7be4",
+        "data_bank": "RAML1_7",
+        "data_bank_used_16bit_words": 12948,
+        "data_bank_unused_16bit_words": 15724
+      }
+    },
+    "hardware_tested": false,
+    "serial_ports_opened": false,
+    "note": "ISR interpreter checks data movement and boundary outcomes, not board timing or interrupt concurrency."
+  },
+  "host_revision_validation": {
+    "revision": "telemetry_log_fix_1_20261026",
+    "backup_directory": "backup_telemetry_fix_20261026",
+    "exe_path": "dist_telemetry_fix_20261026\\RockSensor\\RockSensor.exe",
+    "exe_sha256": "67DAE4D378A17A54DA4ACE5A442193E34B82F9BD6E6D54C1E77F5B9866EEF532",
+    "tests_passed": 21,
+    "original_dist_preserved": true,
+    "unchanged_files": {
+      "upper_pc\\telemetry.py": true,
+      "dist_battery_20261026\\RockSensor\\RockSensor.exe": true,
+      "upper_pc\\protocol.py": true
+    },
+    "running_rocksensor_processes_at_final_check": [],
+    "serial_port_opened": false,
+    "launcher_points_to_new_build": true
+  },
+  "host_packaged_source_validation": {
+    "offline_ui_ok": true,
+    "serial_port_opened": false,
+    "frozen_source_identity": {
+      "upper_pc.protocol": true,
+      "upper_pc.telemetry": true,
+      "upper_pc.main_window": true,
+      "upper_pc.capture_page": true
+    },
+    "all_identity_checks_pass": true
+  },
+  "native_playback_resume_validation": {
+    "returncode": 0,
+    "stdout": "PASS: playback exit resume for normal, STOP, PSTP, FULL, ERROR; RX before read; still PLAYING guarded; 1s throttle; original 100ms/22ms/20ms/10ms gates\n",
+    "stderr": "",
+    "main_sha256": "2856ed3e01577c7e0862f22bab210c1812e88f439a55e80f7c706ca5bb0e360c"
+  },
+  "hardware_tested": false,
+  "serial_ports_opened": false,
+  "voltage_calibration_changed": false,
+  "crc_parser_changed": false
+}

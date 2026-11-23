@@ -1,0 +1,127 @@
+{
+  "revision": "20261026_fix2",
+  "scope": [
+    "10k / 604 ohm PWR divider conversion",
+    "LD2 on in IDLE; existing LD1 capture/save indication retained"
+  ],
+  "firmware_root": "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026",
+  "host_root": "E:\\岩石传感器\\Rock_Sensor_1_0917_battery_20261026",
+  "ram_output": "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026\\Debug\\F28335_ADS1278.out",
+  "flash_output": "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026\\build\\board_Flash\\firmware.out",
+  "source_hashes": {
+    "src/app/tem_vol_detec.c": "dc59a95c07252286dd54cd90e03cde7754f431b1cd6882a66708ff667b678aed",
+    "src/app/tem_vol_detec.h": "737be76f4a43cb0a235f41f5bfe7aa29dd2c6116063dfbe046d36242f1b544c2",
+    "main.c": "7bca33662740bfe76ef152bbd3532383520e92988265c3608288f3cccdfad7f1"
+  },
+  "firmware_validation": {
+    "changed_sources": [
+      "main.c",
+      "src/app/tem_vol_detec.c",
+      "src/app/tem_vol_detec.h"
+    ],
+    "host_source_and_exe_unchanged": true,
+    "main_only_idle_led_sync_added": true,
+    "protected_source_hashes": {
+      "src/app/ads1278_capture.c": "3ed52814e10b9de0c786adf7002a0b05a99a21b031f4d6f6107938deefeb0a74",
+      "src/app/ads1278_capture.h": "502cf9ccd67d1fd7264a6a9131e239ddb8b381abb7a4b680abc17ed4031f0873",
+      "src/app/nand_log.c": "5e5fef627373149072b212feb6f8a2c1145bd5d4f62d76648f9aea52c8c20799",
+      "src/app/nand_log.h": "d8151e967d903be6a6776e990446bd6e80f892cafd125ba22618148e359c4d41",
+      "src/app/playback.c": "acbc9286e5d66298fd262f6499b8a4015f6fd58c03b3f7bd9d6e4b438e461fd6",
+      "src/app/playback.h": "b2f757ed41dd8b46e7cc2d914e8fd8a802b9f406c287cd5133269b3152f090bb",
+      "src/bsp/board.c": "20969db2e138d9a055e22bc890f849ba5daac3e9eb8c62bff3f1305071f02310",
+      "src/bsp/board.h": "b141d109182e783895cdb52f11d842be963c7d176b82ad0dcd98d38fdff396ce",
+      "nand_hw_if.c": "f1082094a0f30ddfb6917836a313709373d398038b0a0ae97cc66607c1d199ca",
+      "nand_MT29F_lld.c": "fecd1e75903e62afd7fda8b38537519c15146cf643027608860b6fc51d5c27ff",
+      "UART485.C": "c91e3128f20d4ff2211845cfc85826f03178f83a5708318b273870fe81b2f49d",
+      "device_support/common/source/DSP2833x_SysCtrl.c": "e46e047197f179dc5ac2fac4cdff44a1c6441208c53efca686770fc831ce3b2d"
+    },
+    "targets": {
+      "RAM": {
+        "compiled_sources": 21,
+        "warnings": 0,
+        "errors": 0,
+        "spi_rx_ISR_equivalent_cases": 3010,
+        "output_sha256": "3a2e55489233c1be97c0878066c3ce7457f4def00255e99e2fec58c7c4d53e5e",
+        "data_bank": "RAML4_5",
+        "data_bank_used_16bit_words": 12948,
+        "data_bank_unused_16bit_words": 3436
+      },
+      "Flash": {
+        "compiled_sources": 21,
+        "warnings": 0,
+        "errors": 0,
+        "spi_rx_ISR_equivalent_cases": 3010,
+        "output_sha256": "a73b9ba947404609a75ec7fa8d03ad81a81539045704b39974fba41930dc76b5",
+        "data_bank": "RAML1_7",
+        "data_bank_used_16bit_words": 12948,
+        "data_bank_unused_16bit_words": 15724
+      }
+    },
+    "hardware_tested": false,
+    "serial_ports_opened": false,
+    "note": "ISR interpreter checks data movement and boundary outcomes, not board timing or interrupt concurrency."
+  },
+  "native_main_regression": {
+    "returncode": 0,
+    "stdout": "PASS: playback exit resume for normal, STOP, PSTP, FULL, ERROR; RX before read; still PLAYING guarded; 1s throttle; original 100ms/22ms/20ms/10ms gates\n",
+    "stderr": "",
+    "main_sha256": "7bca33662740bfe76ef152bbd3532383520e92988265c3608288f3cccdfad7f1"
+  },
+  "native_adc_uart_regression": {
+    "passed": true,
+    "returncode": 0,
+    "production_hashes_sha256": {
+      "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026\\src\\app\\tem_vol_detec.c": "dc59a95c07252286dd54cd90e03cde7754f431b1cd6882a66708ff667b678aed",
+      "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026\\src\\app\\rs485_wave.c": "f641b3ea5996869fa2c2ce752280bfc7e881d82903815352ec83d89b0aa191fc"
+    },
+    "production_files_unchanged": true,
+    "template_sha256": "d1746a98167790fb327640381e272a96172cee7861f3946e639ac17f48f7b419",
+    "script": "C:\\Users\\11006\\Documents\\Codex\\2026-10-21\\gen\\validation_tools_20261026\\fix2_divider_604\\review_divider_604_native.py",
+    "test_source": "C:\\Users\\11006\\Documents\\Codex\\2026-10-21\\gen\\validation_tools_20261026\\fix2_divider_604\\review_divider_604_native.c",
+    "executable": "C:\\Users\\11006\\Documents\\Codex\\2026-10-21\\gen\\validation_tools_20261026\\fix2_divider_604\\review_divider_604_native.exe",
+    "compile_exit_code": 0,
+    "run_exit_code": 0,
+    "compile_output": "",
+    "preserved_regressions": [
+      "reject_before_initialization",
+      "initialize_and_calibrate_once",
+      "discard_first_conversion_and_average_four",
+      "corrected_604_ohm_scaling",
+      "adc_timeout_preserves_last_sample_and_timestamp",
+      "two_ms_adc_timeout",
+      "frozen_timer_finite_adc_guard",
+      "uart_send_and_argument_rejection",
+      "uart_ten_ms_whole_packet_timeout",
+      "uart_txempty_timeout",
+      "frozen_timer_finite_uart_guard",
+      "timeout_capped_at_ten_ms",
+      "restore_rs485_receive_direction",
+      "timer_rollover_send"
+    ],
+    "exhaustive_adc_reference": {
+      "all_12bit_codes": 4096,
+      "maximum_absolute_error_mv": 0.62197330298,
+      "maximum_error_code": 4050,
+      "maximum_intermediate": 215681603,
+      "maximum_difference_from_exact_rounded_mv": 1,
+      "one_mv_rounding_differences": 259,
+      "monotonic": true
+    },
+    "hardware_accessed": false,
+    "limitations": "Native tests simulate memory-mapped registers and time; no physical timing or electrical accuracy is claimed."
+  },
+  "gpio_configuration_check": "PASS: 33 GPIOs; ownership, mux uniqueness, direction, retired references, project XML",
+  "host_launcher": "E:\\岩石传感器\\Rock_Sensor_1_0917_battery_20261026\\run_app.bat",
+  "host_exe": "E:\\岩石传感器\\Rock_Sensor_1_0917_battery_20261026\\dist_telemetry_fix_20261026\\RockSensor\\RockSensor.exe",
+  "host_exe_sha256": "67dae4d378a17a54da4ace5a442193e34b82f9bd6e6d54c1e77f5b9866eef532",
+  "host_code_and_exe_changed": false,
+  "prior_log_filter_and_playback_resume_retained": true,
+  "voltage_reports": "PWR after D14/D15, without diode-drop compensation",
+  "diode_compensation_mv": 0,
+  "temperature_compensation_implemented": false,
+  "crc_parser_changed": false,
+  "hardware_tested": false,
+  "serial_ports_opened": false,
+  "firmware_loaded_or_flashed": false,
+  "backup_directory": "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026\\build\\backup_divider_led_fix2_20261026"
+}

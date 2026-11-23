@@ -1,0 +1,9 @@
+# CCS工程构建钩子：为关联的器件支持源码创建输出目录。
+.DEFAULT_GOAL := all
+CCS_OBJECT_DIRS := $(filter-out .,$(sort $(patsubst %/,%,$(dir $(OBJS)))))
+ifneq ($(strip $(CCS_OBJECT_DIRS)),)
+$(OBJS): | $(CCS_OBJECT_DIRS)
+clean: | $(CCS_OBJECT_DIRS)
+$(CCS_OBJECT_DIRS):
+	@if not exist "$(subst /,\,$@)" mkdir "$(subst /,\,$@)"
+endif

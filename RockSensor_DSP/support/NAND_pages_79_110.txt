@@ -1,0 +1,3115 @@
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Read Operations
+
+Read Operations
+Read operations are used to copy data from the NAND Flash array of one or more of the
+planes to their respective cache registers and to enable data output from the cache registers to the host through the DQ bus.
+Read Operations
+The READ PAGE (00h-30h) command, when issued by itself, reads one page from the
+NAND Flash array to its cache register and enables data output for that cache register.
+During data output the following commands can be used to read and modify the data
+in the cache registers: CHANGE READ COLUMN (05h-E0h) and CHANGE ROW ADDRESS (85h).
+Read Cache Operations
+To increase data throughput, the READ PAGE CACHE-series (31h, 00h-31h) commands
+can be used to output data from the cache register while concurrently copying a page
+from the NAND Flash array to the data register.
+To begin a read page cache sequence, begin by reading a page from the NAND Flash
+array to its corresponding cache register using the READ PAGE (00h-30h) command.
+R/B# goes LOW during tR and the selected die (LUN) is busy (RDY = 0, ARDY = 0). After
+tR (R/B# is HIGH and RDY = 1, ARDY = 1), issue either of these commands:
+• READ PAGE CACHE SEQUENTIAL (31h)—copies the next sequential page from the
+NAND Flash array to the data register
+• READ PAGE CACHE RANDOM (00h-31h)—copies the page specified in this command from the NAND Flash array (any plane) to its corresponding data register
+After the READ PAGE CACHE-series (31h, 00h-31h) command has been issued, R/B#
+goes LOW on the target, and RDY = 0 and ARDY = 0 on the die (LUN) for tRCBSY while
+the next page begins copying data from the array to the data register. After tRCBSY,
+R/B# goes HIGH and the die’s (LUN’s) status register bits indicate the device is busy
+with a cache operation (RDY = 1, ARDY = 0). The cache register becomes available and
+the page requested in the READ PAGE CACHE operation is transferred to the data register. At this point, data can be output from the cache register, beginning at column
+address 0. The CHANGE READ COLUMN (05h-E0h) command can be used to change
+the column address of the data output by the die (LUN).
+After outputting the desired number of bytes from the cache register, either an additional READ PAGE CACHE-series (31h, 00h-31h) operation can be started or the READ
+PAGE CACHE LAST (3Fh) command can be issued.
+If the READ PAGE CACHE LAST (3Fh) command is issued, R/B# goes LOW on the target, and RDY = 0 and ARDY = 0 on the die (LUN) for tRCBSY while the data register is
+copied into the cache register. After tRCBSY, R/B# goes HIGH and RDY = 1 and
+ARDY = 1, indicating that the cache register is available and that the die (LUN) is ready.
+Data can then be output from the cache register, beginning at column address 0. The
+CHANGE READ COLUMN (05h-E0h) command can be used to change the column address of the data being output.
+For READ PAGE CACHE-series (31h, 00h-31h, 3Fh), during the die (LUN) busy time,
+tRCBSY, when RDY = 0 and ARDY = 0, the only valid commands are status operations
+(70h, 78h) and RESET (FFh, FCh). When RDY = 1 and ARDY = 0, the only valid commands during READ PAGE CACHE-series (31h, 00h-31h) operations are status opera-
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+79
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Read Operations
+tions (70h, 78h), READ MODE (00h), READ PAGE CACHE-series (31h, 00h-31h),
+CHANGE READ COLUMN (05h-E0h), and RESET (FFh, FCh).
+Multi-Plane Read Operations
+Multi-plane read page operations improve data throughput by copying data from more
+than one plane simultaneously to the specified cache registers. This is done by prepending one or more READ PAGE MULTI-PLANE (00h-32h) commands in front of the READ
+PAGE (00h-30h) command.
+When the die (LUN) is ready, the CHANGE READ COLUMN ENHANCED (06h-E0h) command determines which plane outputs data. During data output, the following commands can be used to read and modify the data in the cache registers: CHANGE READ
+COLUMN (05h-E0h) and CHANGE ROW ADDRESS (85h). See Multi-Plane Operations
+for details.
+Multi-Plane Read Cache Operations
+Multi-plane read cache operations can be used to output data from more than one
+cache register while concurrently copying one or more pages from the NAND Flash array to the data register. This is done by prepending READ PAGE MULTI-PLANE
+(00h-32h) commands in front of the PAGE READ CACHE RANDOM (00h-31h) command.
+To begin a multi-plane read page cache sequence, begin by issuing a MULTI-PLANE
+READ PAGE operation using the READ PAGE MULTI-PLANE (00h-32h) and READ PAGE
+(00h-30h) commands. R/B# goes LOW during tR and the selected die (LUN) is busy
+(RDY = 0, ARDY = 0). After tR (R/B# is HIGH and RDY = 1, ARDY = 1), issue either of
+these commands:
+• READ PAGE CACHE SEQUENTIAL (31h)—copies the next sequential page from the
+previously addressed planes from the NAND Flash array to the data registers.
+• READ PAGE MULTI-PLANE (00h-32h) commands, if desired, followed by the READ
+PAGE CACHE RANDOM (00h-31h) command—copies the pages specified from the
+NAND Flash array to the corresponding data registers.
+After the READ PAGE CACHE-series (31h, 00h-31h) command has been issued, R/B#
+goes LOW on the target, and RDY = 0 and ARDY = 0 on the die (LUN) for tRCBSY while
+the next pages begin copying data from the array to the data registers. After tRCBSY,
+R/B# goes HIGH and the LUN’s status register bits indicate the device is busy with a
+cache operation (RDY = 1, ARDY = 0). The cache registers become available and the pages requested in the READ PAGE CACHE operation are transferred to the data registers.
+Issue the CHANGE READ COLUMN ENHANCED (06h-E0h) command to determine
+which cache register will output data. After data is output, the CHANGE READ COLUMN ENHANCED (06h-E0h) command can be used to output data from other cache
+registers. After a cache register has been selected, the CHANGE READ COLUMN (05hE0h) command can be used to change the column address of the data output.
+After outputting data from the cache registers, either an additional MULTI-PLANE
+READ CACHE-series (31h, 00h-31h) operation can be started or the READ PAGE CACHE
+LAST (3Fh) command can be issued.
+If the READ PAGE CACHE LAST (3Fh) command is issued, R/B# goes LOW on the target, and RDY = 0 and ARDY = 0 on the die (LUN) for tRCBSY while the data registers are
+copied into the cache registers. After tRCBSY, R/B# goes HIGH and RDY = 1 and ARDY =
+1, indicating that the cache registers are available and that the die (LUN) is ready. Issue
+the CHANGE READ COLUMN ENHANCED (06h-E0h) command to determine which
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+80
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Read Operations
+cache register will output data. After data is output, the CHANGE READ COLUMN ENHANCED (06h-E0h) command can be used to output data from other cache registers.
+After a cache register has been selected, the CHANGE READ COLUMN (05h-E0h) command can be used to change the column address of the data output.
+For READ PAGE CACHE-series (31h, 00h-31h, 3Fh), during the die (LUN) busy time,
+tRCBSY, when RDY = 0 and ARDY = 0, the only valid commands are status operations
+(70h, 78h) and RESET (FFh, FCh). When RDY = 1 and ARDY = 0, the only valid commands during READ PAGE CACHE-series (31h, 00h-31h) operations are status operations (70h, 78h), READ MODE (00h), multi-plane read cache-series (31h, 00h-32h,
+00h-31h), CHANGE READ COLUMN (05h-E0h, 06h-E0h), and RESET (FFh, FCh).
+See Multi-Plane Operations for additional multi-plane addressing requirements.
+
+READ MODE (00h)
+The READ MODE (00h) command disables status output and enables data output for
+the last-selected die (LUN) and cache register after a READ operation (00h-30h,
+00h-35h) has been monitored with a status operation (70h, 78h). This command is accepted by the die (LUN) when it is ready (RDY = 1, ARDY = 1). It is also accepted by the
+die (LUN) during READ PAGE CACHE (31h, 3Fh, 00h-31h) operations
+(RDY = 1 and ARDY = 0).
+In devices that have more than one die (LUN) per target, during and following interleaved die (multi-LUN) operations, the READ STATUS ENHANCED (78h) command
+must be used to select only one die (LUN) prior to issuing the READ MODE (00h) command. This prevents bus contention.
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+81
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Read Operations
+READ PAGE (00h-30h)
+The READ PAGE (00h–30h) command copies a page from the NAND Flash array to its
+respective cache register and enables data output. This command is accepted by the die
+(LUN) when it is ready (RDY = 1, ARDY = 1).
+To read a page from the NAND Flash array, write the 00h command to the command
+register, the write five address cycles to the address registers, and conclude with the 30h
+command. The selected die (LUN) will go busy (RDY = 0, ARDY = 0) for tR as data is
+transferred.
+To determine the progress of the data transfer, the host can monitor the target's R/B#
+signal or, alternatively, the status operations (70h, 78h) can be used. If the status operations are used to monitor the LUN's status, when the die (LUN) is ready
+(RDY = 1, ARDY = 1), the host disables status output and enables data output by issuing
+the READ MODE (00h) command. When the host requests data output, output begins
+at the column address specified.
+During data output the CHANGE READ COLUMN (05h-E0h) command can be issued.
+In devices that have more than one die (LUN) per target, during and following interleaved die (multi-LUN) operations the READ STATUS ENHANCED (78h) command
+must be used to select only one die (LUN) prior to the issue of the READ MODE (00h)
+command. This prevents bus contention.
+The READ PAGE (00h-30h) command is used as the final command of a multi-plane
+read operation. It is preceded by one or more READ PAGE MULTI-PLANE (00h-32h)
+commands. Data is transferred from the NAND Flash array for all of the addressed
+planes to their respective cache registers. When the die (LUN) is ready
+(RDY = 1, ARDY = 1), data output is enabled for the cache register linked to the plane
+addressed in the READ PAGE (00h-30h) command. When the host requests data output,
+output begins at the column address last specified in the READ PAGE (00h-30h) command. The CHANGE READ COLUMN ENHANCED (06h-E0h) command is used to
+enable data output in the other cache registers. See Multi-Plane Operations for additional multi-plane addressing requirements.
+Figure 51: READ PAGE (00h-30h) Operation
+Cycle type
+
+DQ[7:0]
+
+Command
+
+Address
+
+Address
+
+Address
+
+Address
+
+Address
+
+Command
+
+Dout
+
+Dout
+
+Dout
+
+00h
+
+C1
+
+C2
+
+R1
+
+R2
+
+R3
+
+30h
+
+Dn
+
+Dn+1
+
+Dn+2
+
+tWB
+
+tR
+
+tRR
+
+RDY
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+82
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Read Operations
+READ PAGE CACHE SEQUENTIAL (31h)
+The READ PAGE CACHE SEQUENTIAL (31h) command reads the next sequential page
+within a block into the data register while the previous page is output from the cache
+register. This command is accepted by the die (LUN) when it is ready
+(RDY = 1, ARDY = 1). It is also accepted by the die (LUN) during READ PAGE CACHE
+(31h, 00h-31h) operations (RDY = 1 and ARDY = 0).
+To issue this command, write 31h to the command register. After this command is issued, R/B# goes LOW and the die (LUN) is busy (RDY = 0, ARDY = 0) for tRCBSY. After
+tRCBSY, R/B# goes HIGH and the die (LUN) is busy with a cache operation
+(RDY = 1, ARDY = 0), indicating that the cache register is available and that the specified
+page is copying from the NAND Flash array to the data register. At this point, data can
+be output from the cache register beginning at column address 0. The CHANGE READ
+COLUMN (05h-E0h) command can be used to change the column address of the data
+being output from the cache register.
+The READ PAGE CACHE SEQUENTIAL (31h) command can be used to cross block boundaries. If the READ PAGE CACHE SEQUENTIAL (31h) command is issued after the last
+page of a block is read into the data register, the next page read will be the next logical
+block in the plane which the 31h command was issued. Do not issue the READ PAGE
+CACHE SEQUENTIAL (31h) to cross die (LUN) boundaries. Instead, issue the READ
+PAGE CACHE LAST (3Fh) command.
+If the READ PAGE CACHE SEQUENTIAL (31h) command is issued after a MULTIPLANE READ PAGE operation (00h-32h, 00h-30h), the next sequential pages are read
+into the data registers while the previous pages can be output from the cache registers.
+After the die (LUN) is ready (RDY = 1, ARDY = 0), the CHANGE READ COLUMN ENHANCED (06h-E0h) command is used to select which cache register outputs data.
+Figure 52: READ PAGE CACHE SEQUENTIAL (31h) Operation
+
+Cycle type Command
+
+DQ[7:0]
+
+00h
+
+Address x5
+
+Command
+
+Page Address M
+
+30h
+tWB
+
+Command
+
+31h
+tR
+
+tWB
+
+DOUT
+
+DOUT
+
+DOUT
+
+Command
+
+D0
+
+…
+
+Dn
+
+31h
+
+tRCBSY tRR
+
+tWB
+
+DOUT
+
+D0
+tRCBSY
+
+tRR
+
+RDY
+Page M
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+83
+
+Page M+1
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Read Operations
+READ PAGE CACHE RANDOM (00h-31h)
+The READ PAGE CACHE RANDOM (00h-31h) command reads the specified block and
+page into the data register while the previous page is output from the cache register.
+This command is accepted by the die (LUN) when it is ready (RDY = 1, ARDY = 1). It is
+also accepted by the die (LUN) during READ PAGE CACHE (31h, 00h-31h) operations
+(RDY = 1 and ARDY = 0).
+To issue this command, write 00h to the command register, then write five address cycles to the address register, and conclude by writing 31h to the command register. The
+column address in the address specified is ignored. The die (LUN) address must match
+the same die (LUN) address as the previous READ PAGE (00h-30h) command or, if applicable, the previous READ PAGE CACHE RANDOM (00h-31h) command. There is no
+restriction on the plane address.
+After this command is issued, R/B# goes LOW and the die (LUN) is busy
+(RDY = 0, ARDY = 0) for tRCBSY. After tRCBSY, R/B# goes HIGH and the die (LUN) is
+busy with a cache operation (RDY = 1, ARDY = 0), indicating that the cache register is
+available and that the specified page is copying from the NAND Flash array to the data
+register. At this point, data can be output from the cache register beginning at column
+address 0. The CHANGE READ COLUMN (05h-E0h) command can be used to change
+the column address of the data being output from the cache register.
+In devices that have more than one die (LUN) per target, during and following interleaved die (multi-LUN) operations the READ STATUS ENHANCED (78h) command
+followed by the READ MODE (00h) command must be used to select only one die
+(LUN) and prevent bus contention.
+If a MULTI-PLANE CACHE RANDOM (00h-32h, 00h-31h) command is issued after a
+MULTI-PLANE READ PAGE operation (00h-32h, 00h-30h), then the addressed pages
+are read into the data registers while the previous pages can be output from the cache
+registers. After the die (LUN) is ready (RDY = 1, ARDY = 0), the CHANGE READ COLUMN ENHANCED (06h-E0h) command is used to select which cache register outputs
+data.
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+84
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Read Operations
+Figure 53: READ PAGE CACHE RANDOM (00h-31h) Operation
+
+Cycle type Command
+
+DQ[7:0]
+
+00h
+
+Address x5
+
+Command
+
+Page Address M
+
+30h
+tWB
+
+Command
+
+Address x5
+
+Command
+
+00h
+
+Page Address N
+
+31h
+tWB
+
+tR
+
+DOUT
+
+DOUT
+
+DOUT
+
+Command
+
+D0
+
+…
+
+Dn
+
+00h
+
+tRCBSY tRR
+
+RDY
+Page M
+1
+Cycle type
+
+DOUT
+
+Command
+
+Address x5
+
+Command
+
+DQ[7:0]
+
+Dn
+
+00h
+
+Page Address P
+
+31h
+tWB
+
+DOUT
+
+D0
+tRCBSY
+
+tRR
+
+RDY
+Page N
+1
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+85
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Read Operations
+READ PAGE CACHE LAST (3Fh)
+The READ PAGE CACHE LAST (3Fh) command ends the read page cache sequence and
+copies a page from the data register to the cache register. This command is accepted by
+the die (LUN) when it is ready (RDY = 1, ARDY = 1). It is also accepted by the die (LUN)
+during READ PAGE CACHE (31h, 00h-31h) operations (RDY = 1 and ARDY = 0).
+To issue the READ PAGE CACHE LAST (3Fh) command, write 3Fh to the command register. After this command is issued, R/B# goes LOW and the die (LUN) is busy
+(RDY = 0, ARDY = 0) for tRCBSY. After tRCBSY, R/B# goes HIGH and the die (LUN) is
+ready (RDY = 1, ARDY = 1). At this point, data can be output from the cache register,
+beginning at column address 0. The CHANGE READ COLUMN (05h-E0h) command
+can be used to change the column address of the data being output from the cache register.
+In devices that have more than one LUN per target, during and following interleaved
+die (multi-LUN) operations the READ STATUS ENHANCED (78h) command followed
+by the READ MODE (00h) command must be used to select only one die (LUN) and
+prevent bus contention.
+If the READ PAGE CACHE LAST (3Fh) command is issued after a MULTI-PLANE READ
+PAGE CACHE operation (31h; 00h-32h, 00h-30h), the die (LUN) goes busy until the pages are copied from the data registers to the cache registers. After the die (LUN) is ready
+(RDY = 1, ARDY = 1), the CHANGE READ COLUMN ENHANCED (06h-E0h) command is
+used to select which cache register outputs data.
+Figure 54: READ PAGE CACHE LAST (3Fh) Operation
+As defined for
+READ PAGE CACHE
+(SEQUENTIAL OR RANDOM)
+
+Cycle type
+
+Command
+
+DOUT
+
+DOUT
+
+DOUT
+
+Command
+
+DOUT
+
+DOUT
+
+DOUT
+
+DQ[7:0]
+
+31h
+
+D0
+
+…
+
+Dn
+
+3Fh
+
+D0
+
+…
+
+Dn
+
+tWB
+
+tRCBSY
+
+tRR
+
+tWB
+
+tRCBSY
+
+tRR
+
+RDY
+Page Address N
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+Page N
+
+86
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Read Operations
+READ PAGE MULTI-PLANE (00h-32h)
+The READ PAGE MULTI-PLANE (00h-32h) command queues a plane to transfer data
+from the NAND flash array to its cache register. This command can be issued one or
+more times. Each time a new plane address is specified, that plane is also queued for
+data transfer. The READ PAGE (00h-30h) command is issued to select the final plane
+and to begin the read operation for all previously queued planes. All queued planes will
+transfer data from the NAND Flash array to their cache registers.
+To issue the READ PAGE MULTI-PLANE (00h-32h) command, write 00h to the command register, then write five address cycles to the address register, and conclude by
+writing 32h to the command register. The column address in the address specified is
+ignored.
+After this command is issued, R/B# goes LOW and the die (LUN) is busy
+(RDY = 0, ARDY = 0) for tDBSY. After tDBSY, R/B# goes HIGH and the die (LUN) is ready
+(RDY = 1, ARDY = 1). At this point, the die (LUN) and block are queued for data transfer
+from the array to the cache register for the addressed plane. During tDBSY, the only valid commands are status operations (70h, 78h) and reset commands (FFh, FCh). Following tDBSY, to continue the MULTI-PLANE READ operation, the only valid commands
+are status operations (70h, 78h), READ PAGE MULTI-PLANE (00h-32h), READ PAGE
+(00h-30h), and READ PAGE CACHE RANDOM (00h-31h).
+Additional READ PAGE MULTI-PLANE (00h-32h) commands can be issued to queue
+additional planes for data transfer.
+If the READ PAGE (00h-30h) command is used as the final command of a MULTIPLANE READ operation, data is transferred from the NAND Flash array for all of the
+addressed planes to their respective cache registers. When the die (LUN) is ready
+(RDY = 1, ARDY = 1), data output is enabled for the cache register linked to the plane
+addressed in the READ PAGE (00h-30h) command. When the host requests data output,
+it begins at the column address specified in the READ PAGE (00h-30h) command. To
+enable data output in the other cache registers, use the CHANGE READ COLUMN ENHANCED (06h-E0h) command. Additionally, the CHANGE READ COLUMN (05h-E0h)
+command can be used to change the column address within the currently selected plane.
+If the READ PAGE CACHE SEQUENTIAL (31h) is used as the final command of a MULTIPLANE READ CACHE operation, data is copied from the previously read operation from
+each plane to each cache register and then data is transferred from the NAND Flash
+array for all previously addressed planes to their respective data registers. When the die
+(LUN) is ready (RDY = 1, ARDY = 0), data output is enabled. The CHANGE READ COLUMN ENHANCED (06h-E0h) command is used to determine which cache register
+outputs data first. To enable data output in the other cache registers, use the CHANGE
+READ COLUMN ENHANCED (06h-E0h) command. Additionally, the CHANGE READ
+COLUMN (05h-E0h) command can be used to change the column address within the
+currently selected plane.
+If the READ PAGE CACHE RANDOM (00h-31h) command is used as the final command
+of a MULTI-PLANE READ CACHE operation, data is copied from the previously read
+operation from the data register to the cache register and then data is transferred from
+the NAND Flash array for all of the addressed planes to their respective data registers.
+When the die (LUN) is ready (RDY = 1, ARDY = 0), data output is enabled. The CHANGE
+READ COLUMN ENHANCED (06h-E0h) command is used to determine which cache
+register outputs data first. To enable data output in the other cache registers, use the
+CHANGE READ COLUMN ENHANCED (06h-E0h) command. Additionally, the
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+87
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Read Operations
+CHANGE READ COLUMN (05h-E0h) command can be used to change the column address within the currently selected plane.
+See Multi-Plane Operations for additional multi-plane addressing requirements.
+Figure 55: READ PAGE MULTI-PLANE (00h-32h) Operation
+Cycle type
+
+Command
+
+Address
+
+Address
+
+Address
+
+Address
+
+Address
+
+Command
+
+Command
+
+Address
+
+Address
+
+DQ[7:0]
+
+00h
+
+C1
+
+C2
+
+R1
+
+R2
+
+R3
+
+32h
+
+00h
+
+C1
+
+...
+
+tWB
+
+tDBSY
+
+RDY
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+88
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Program Operations
+
+Program Operations
+Program operations are used to move data from the cache or data registers to the
+NAND array of one or more planes. During a program operation the contents of the
+cache and/or data registers are modified by the internal control logic.
+Within a block, pages must be programmed sequentially from the least significant page
+address to the most significant page address (i.e. 0, 1, 2, 3, …). Programming pages out
+of order within a block is prohibited.
+Program Operations
+The PROGRAM PAGE (80h-10h) command, when not preceded by the PROGRAM PAGE
+MULTI-PLANE (80h-11h) command, programs one page from the cache register to the
+NAND Flash array. When the die (LUN) is ready (RDY = 1, ARDY = 1), the host should
+check the FAIL bit to verify that the operation has completed successfully.
+Program Cache Operations
+The PROGRAM PAGE CACHE (80h-15h) command can be used to improve program operation system performance. When this command is issued, the die (LUN) goes busy
+(RDY = 0, ARDY = 0) while the cache register contents are copied to the data register,
+and the die (LUN) is busy with a program cache operation (RDY = 1, ARDY = 0. While
+the contents of the data register are moved to the NAND Flash array, the cache register
+is available for an additional PROGRAM PAGE CACHE (80h-15h) or PROGRAM PAGE
+(80h-10h) command.
+For PROGRAM PAGE CACHE-series (80h-15h) operations, during the die (LUN) busy
+times, tCBSY and tLPROG, when RDY = 0 and ARDY = 0, the only valid commands are
+status operations (70h, 78h) and reset (FFh, FCh). When RDY = 1 and ARDY = 0, the only
+valid commands during PROGRAM PAGE CACHE-series (80h-15h) operations are status operations (70h, 78h), PROGRAM PAGE CACHE (80h-15h), PROGRAM PAGE
+(80h-10h), CHANGE WRITE COLUMN (85h), CHANGE ROW ADDRESS (85h), and reset
+(FFh, FCh).
+Multi-Plane Program Operations
+The PROGRAM PAGE MULTI-PLANE (80h-11h) command can be used to improve program operation system performance by enabling multiple pages to be moved from the
+cache registers to different planes of the NAND Flash array. This is done by prepending
+one or more PROGRAM PAGE MULTI-PLANE (80h-11h) commands in front of the PROGRAM PAGE (80h-10h) command. See Multi-Plane Operations for details.
+Multi-Plane Program Cache Operations
+The PROGRAM PAGE MULTI-PLANE (80h-11h) command can be used to improve program cache operation system performance by enabling multiple pages to be moved
+from the cache registers to the data registers and, while the pages are being transferred
+from the data registers to different planes of the NAND Flash array, free the cache registers to receive data input from the host. This is done by prepending one or more
+PROGRAM PAGE MULTI-PLANE (80h-11h) commands in front of the PROGRAM PAGE
+CACHE (80h-15h) command. See Multi-Plane Operations for details.
+
+PROGRAM PAGE (80h-10h)
+The PROGRAM PAGE (80h-10h) command enables the host to input data to a cache
+register, and moves the data from the cache register to the specified block and page ad-
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+89
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Program Operations
+dress in the array of the selected die (LUN). This command is accepted by the die (LUN)
+when it is ready (RDY = 1, ARDY = 1). It is also accepted by the die (LUN) when it is busy
+with a PROGRAM PAGE CACHE (80h-15h) operation (RDY = 1, ARDY = 0).
+To input a page to the cache register and move it to the NAND array at the block and
+page address specified, write 80h to the command register. Unless this command has
+been preceded by a PROGRAM PAGE MULTI-PLANE (80h-11h) command, issuing the
+80h to the command register clears all of the cache registers' contents on the selected
+target. Then write five address cycles containing the column address and row address.
+Data input cycles follow. Serial data is input beginning at the column address specified.
+At any time during the data input cycle the CHANGE WRITE COLUMN (85h) and
+CHANGE ROW ADDRESS (85h) commands may be issued. When data input is complete, write 10h to the command register. The selected LUN will go busy
+(RDY = 0, ARDY = 0) for tPROG as data is transferred.
+To determine the progress of the data transfer, the host can monitor the target's R/B#
+signal or, alternatively, the status operations (70h, 78h) may be used. When the die
+(LUN) is ready (RDY = 1, ARDY = 1), the host should check the status of the FAIL bit.
+In devices that have more than one die (LUN) per target, during and following interleaved die (multi-LUN) operations, the READ STATUS ENHANCED (78h) command
+must be used to select only one die (LUN) for status output. Use of the READ STATUS
+(70h) command could cause more than one die (LUN) to respond, resulting in bus contention.
+The PROGRAM PAGE (80h-10h) command is used as the final command of a multiplane program operation. It is preceded by one or more PROGRAM PAGE MULTIPLANE (80h-11h) commands. Data is transferred from the cache registers for all of the
+addressed planes to the NAND array. The host should check the status of the operation
+by using the status operations (70h, 78h). See Multi-Plane Operations for multi-plane
+addressing requirements.
+Figure 56: PROGRAM PAGE (80h-10h) Operation
+
+Cycle type
+
+Command
+
+Address
+
+Address
+
+Address
+
+Address
+
+Address
+
+Din
+
+Din
+
+Din
+
+Din
+
+Command
+
+D0
+
+D1
+
+…
+
+Dn
+
+10h
+
+Command
+
+Dout
+
+70h
+
+Status
+
+tADL
+
+DQ[7:0]
+
+80h
+
+C1
+
+C2
+
+R1
+
+R2
+
+R3
+
+tWB
+
+tPROG
+
+RDY
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+90
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Program Operations
+PROGRAM PAGE CACHE (80h-15h)
+The PROGRAM PAGE CACHE (80h-15h) command enables the host to input data to a
+cache register; copies the data from the cache register to the data register; then moves
+the data register contents to the specified block and page address in the array of the
+selected die (LUN). After the data is copied to the data register, the cache register is available for additional PROGRAM PAGE CACHE (80h-15h) or PROGRAM PAGE (80h-10h)
+commands. The PROGRAM PAGE CACHE (80h-15h) command is accepted by the die
+(LUN) when it is ready (RDY =1, ARDY = 1). It is also accepted by the die (LUN) when
+busy with a PROGRAM PAGE CACHE (80h-15h) operation (RDY = 1, ARDY = 0).
+To input a page to the cache register to move it to the NAND array at the block and page
+address specified, write 80h to the command register. Unless this command has been
+preceded by a PROGRAM PAGE MULTI-PLANE (80h-11h) command, issuing the 80h to
+the command register clears all of the cache registers' contents on the selected target.
+Then write five address cycles containing the column address and row address. Data
+input cycles follow. Serial data is input beginning at the column address specified. At
+any time during the data input cycle the CHANGE WRITE COLUMN (85h) and
+CHANGE ROW ADDRESS (85h) commands may be issued. When data input is complete, write 15h to the command register. The selected LUN will go busy
+(RDY = 0, ARDY = 0) for tCBSY to allow the data register to become available from a
+previous program cache operation, to copy data from the cache register to the data register, and then to begin moving the data register contents to the specified page and
+block address.
+To determine the progress of tCBSY, the host can monitor the target's R/B# signal or,
+alternatively, the status operations (70h, 78h) can be used. When the LUN’s status
+shows that it is busy with a PROGRAM CACHE operation (RDY = 1, ARDY = 0), the host
+should check the status of the FAILC bit to see if a previous cache operation was successful.
+If, after tCBSY, the host wants to wait for the program cache operation to complete, without issuing the PROGRAM PAGE (80h-10h) command, the host should monitor ARDY
+until it is 1. The host should then check the status of the FAIL and FAILC bits.
+In devices with more than one die (LUN) per target, during and following interleaved
+die (multi-LUN) operations, the READ STATUS ENHANCED (78h) command must be
+used to select only one die (LUN) for status output. Use of the READ STATUS (70h) command could cause more than one die (LUN) to respond, resulting in bus contention.
+The PROGRAM PAGE CACHE (80h-15h) command is used as the final command of a
+multi-plane program cache operation. It is preceded by one or more PROGRAM PAGE
+MULTI-PLANE (80h-11h) commands. Data for all of the addressed planes is transferred
+from the cache registers to the corresponding data registers, then moved to the NAND
+Flash array. The host should check the status of the operation by using the status operations (70h, 78h). See Multi-Plane Operations for multi-plane addressing requirements.
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+91
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Program Operations
+Figure 57: PROGRAM PAGE CACHE (80h–15h) Operation (Start)
+
+Cycle type
+
+Command
+
+Address
+
+Address
+
+Address
+
+Address
+
+Address
+
+Din
+
+Din
+
+Din
+
+Din
+
+Command
+
+D0
+
+D1
+
+…
+
+Dn
+
+15h
+
+tADL
+
+DQ[7:0]
+
+80h
+
+C1
+
+C2
+
+R1
+
+R2
+
+R3
+
+tWB
+
+tCBSY
+
+RDY
+
+1
+Cycle type
+
+Command
+
+Address
+
+Address
+
+Address
+
+Address
+
+Address
+
+Din
+
+Din
+
+Din
+
+Din
+
+Command
+
+D0
+
+D1
+
+…
+
+Dn
+
+15h
+
+tADL
+
+DQ[7:0]
+
+80h
+
+C1
+
+C2
+
+R1
+
+R2
+
+R3
+
+tWB
+
+tCBSY
+
+RDY
+
+1
+
+Figure 58: PROGRAM PAGE CACHE (80h–15h) Operation (End)
+As defined for
+PAGE CACHE PROGRAM
+
+Cycle type
+
+Command
+
+Address
+
+Address
+
+Address
+
+Address
+
+Address
+
+Din
+
+Din
+
+Din
+
+Din
+
+Command
+
+D0
+
+D1
+
+…
+
+Dn
+
+15h
+
+tADL
+
+DQ[7:0]
+
+80h
+
+C1
+
+C2
+
+R1
+
+R2
+
+R3
+
+tWB
+
+tCBSY
+
+RDY
+
+1
+Cycle type
+
+Command
+
+Address
+
+Address
+
+Address
+
+Address
+
+Address
+
+Din
+
+Din
+
+Din
+
+Din
+
+Command
+
+D0
+
+D1
+
+…
+
+Dn
+
+10h
+
+tADL
+
+DQ[7:0]
+
+80h
+
+C1
+
+C2
+
+R1
+
+R2
+
+R3
+
+tWB
+
+tLPROG
+
+RDY
+
+1
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+92
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Program Operations
+PROGRAM PAGE MULTI-PLANE 80h-11h
+The PROGRAM PAGE MULTI-PLANE (80h-11h) command enables the host to input data to the addressed plane's cache register and queue the cache register to ultimately be
+moved to the NAND Flash array. This command can be issued one or more times. Each
+time a new plane address is specified that plane is also queued for data transfer. To input data for the final plane and to begin the program operation for all previously
+queued planes, issue either the PROGRAM PAGE (80h-10h) command or the PROGRAM
+PAGE CACHE (80h-15h) command. All of the queued planes will move the data to the
+NAND Flash array. This command is accepted by the die (LUN) when it is ready
+(RDY = 1).
+To input a page to the cache register and queue it to be moved to the NAND Flash array
+at the block and page address specified, write 80h to the command register. Unless this
+command has been preceded by a PROGRAM PAGE MULTI-PLANE (80h-11h) command, issuing the 80h to the command register clears all of the cache registers' contents on the selected target. Write five address cycles containing the column address
+and row address; data input cycles follow. Serial data is input beginning at the column
+address specified. At any time during the data input cycle, the CHANGE WRITE COLUMN (85h) and CHANGE ROW ADDRESS (85h) commands can be issued. When data
+input is complete, write 11h to the command register. The selected die (LUN) will go
+busy (RDY = 0, ARDY = 0) for tDBSY.
+To determine the progress of tDBSY, the host can monitor the target's R/B# signal or,
+alternatively, the status operations (70h, 78h) can be used. When the LUN's status
+shows that it is ready (RDY = 1), additional PROGRAM PAGE MULTI-PLANE (80h-11h)
+commands can be issued to queue additional planes for data transfer. Alternatively, the
+PROGRAM PAGE (80h-10h) or PROGRAM PAGE CACHE (80h-15h) commands can be
+issued.
+When the PROGRAM PAGE (80h-10h) command is used as the final command of a multiplane program operation, data is transferred from the cache registers to the NAND
+Flash array for all of the addressed planes during tPROG. When the die (LUN) is ready
+(RDY = 1, ARDY = 1), the host should check the status of the FAIL bit for each of the
+planes to verify that programming completed successfully.
+When the PROGRAM PAGE CACHE (80h-15h) command is used as the final command
+of a MULTI-PLANE PROGRAM CACHE operation, data is transferred from the cache
+registers to the data registers after the previous array operations finish. The data is then
+moved from the data registers to the NAND Flash array for all of the addressed planes.
+This occurs during tCBSY. After tCBSY, the host should check the status of the FAILC bit
+for each of the planes from the previous program cache operation, if any, to verify that
+programming completed successfully.
+For the PROGRAM PAGE MULTI-PLANE (80h-11h), PROGRAM PAGE (80h-10h), and
+PROGRAM PAGE CACHE (80h-15h) commands, see Multi-Plane Operations for multiplane addressing requirements.
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+93
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Program Operations
+Figure 59: PROGRAM PAGE MULTI-PLANE (80h–11h) Operation
+
+Cycle type
+
+Command
+
+Address
+
+Address
+
+Address
+
+Address
+
+Address
+
+Din
+
+Din
+
+Din
+
+Command
+
+Command
+
+Address
+
+D0
+
+…
+
+Dn
+
+11h
+
+80h
+
+...
+
+tADL
+
+DQ[7:0]
+
+80h
+
+C1
+
+C2
+
+R1
+
+R2
+
+R3
+
+tWB tDBSY
+
+RDY
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+94
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Erase Operations
+
+Erase Operations
+Erase operations are used to clear the contents of a block in the NAND Flash array to
+prepare its pages for program operations.
+Erase Operations
+The ERASE BLOCK (60h-D0h) command, when not preceded by the ERASE BLOCK MULTI-PLANE (60h-D1h) command, erases one block in the NAND Flash array. When the
+die (LUN) is ready (RDY = 1, ARDY = 1), the host should check the FAIL bit to verify that
+this operation completed successfully.
+MULTI-PLANE ERASE Operations
+The ERASE BLOCK MULTI-PLANE (60h-D1h) command can be used to further system
+performance of erase operations by allowing more than one block to be erased in the
+NAND array. This is done by prepending one or more ERASE BLOCK MULTI-PLANE (60hD1h) commands in front of the ERASE BLOCK (60h-D0h) command. See Multi-Plane
+Operations for details.
+
+ERASE BLOCK (60h-D0h)
+The ERASE BLOCK (60h-D0h) command erases the specified block in the NAND Flash
+array. This command is accepted by the die (LUN) when it is ready (RDY = 1, ARDY = 1).
+To erase a block, write 60h to the command register. Then write three address cycles
+containing the row address; the page address is ignored. Conclude by writing D0h to
+the command register. The selected die (LUN) will go busy (RDY = 0, ARDY = 0) for
+tBERS while the block is erased.
+To determine the progress of an ERASE operation, the host can monitor the target's R/
+B# signal, or alternatively, the status operations (70h, 78h) can be used. When the die
+(LUN) is ready (RDY = 1, ARDY = 1) the host should check the status of the FAIL bit.
+In devices that have more than one die (LUN) per target, during and following interleaved die (multi-LUN) operations, the READ STATUS ENHANCED (78h) command
+must be used to select only one die (LUN) for status output. Use of the READ STATUS
+(70h) command could cause more than one die (LUN) to respond, resulting in bus contention.
+The ERASE BLOCK (60h-D0h) command is used as the final command of a MULTIPLANE ERASE operation. It is preceded by one or more ERASE BLOCK MULTI-PLANE
+(60h-D1h) commands. All of blocks in the addressed planes are erased. The host should
+check the status of the operation by using the status operations (70h, 78h). See MultiPlane Operations for multi-plane addressing requirements.
+Figure 60: ERASE BLOCK (60h-D0h) Operation
+Cycle type
+
+DQ[7:0]
+
+Command
+
+Address
+
+Address
+
+Address
+
+Command
+
+60h
+
+R1
+
+R2
+
+R3
+
+D0h
+tWB
+
+tBERS
+
+SR[6]
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+95
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Erase Operations
+ERASE BLOCK MULTI-PLANE (60h-D1h)
+The ERASE BLOCK MULTI-PLANE (60h-D1h) command queues a block in the specified
+plane to be erased in the NAND Flash array. This command can be issued one or more
+times. Each time a new plane address is specified, that plane is also queued for a block
+to be erased. To specify the final block to be erased and to begin the ERASE operation
+for all previously queued planes, issue the ERASE BLOCK (60h-D0h) command. This
+command is accepted by the die (LUN) when it is ready (RDY = 1, ARDY = 1).
+To queue a block to be erased, write 60h to the command register, then write three address cycles containing the row address; the page address is ignored. Conclude by
+writing D1h to the command register. The selected die (LUN) will go busy (RDY = 0,
+ARDY = 0) for tDBSY.
+To determine the progress of tDBSY, the host can monitor the target's R/B# signal, or
+alternatively, the status operations (70h, 78h) can be used. When the LUN's status
+shows that it is ready (RDY = 1, ARDY = 1), additional ERASE BLOCK MULTI-PLANE (60hD1h) commands can be issued to queue additional planes for erase. Alternatively, the
+ERASE BLOCK (60h-D0h) command can be issued to erase all of the queued blocks.
+For multi-plane addressing requirements for the ERASE BLOCK MULTI-PLANE (60hD1h) and ERASE BLOCK (60h-D0h) commands, see Multi-Plane Operations.
+Figure 61: ERASE BLOCK MULTI-PLANE (60h–D1h) Operation
+Cycle type
+
+Command
+
+Address
+
+Address
+
+Address
+
+Command
+
+DQ[7:0]
+
+60h
+
+R1
+
+R2
+
+R3
+
+D1h
+tWB
+
+Command
+
+Address
+
+60h
+
+...
+
+tDBSY
+
+RDY
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+96
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Copyback Operations
+
+Copyback Operations
+COPYBACK operations make it possible to transfer data within a plane from one page to
+another using the cache register. This is particularly useful for block management and
+wear leveling.
+The COPYBACK operation is a two-step process consisting of a COPYBACK READ
+(00h-35h) and a COPYBACK PROGRAM (85h-10h) command. To move data from one
+page to another on the same plane, first issue the COPYBACK READ (00h-35h) command. When the die (LUN) is ready (RDY = 1, ARDY = 1), the host can transfer the data
+to a new page by issuing the COPYBACK PROGRAM (85h-10h) command. When the die
+(LUN) is again ready (RDY = 1, ARDY = 1), the host should check the FAIL bit to verify
+that this operation completed successfully.
+To prevent bit errors from accumulating over multiple COPYBACK operations, it is recommended that the host read the data out of the cache register after the COPYBACK
+READ (00h-35h) completes prior to issuing the COPYBACK PROGRAM (85h-10h) command. The CHANGE READ COLUMN (05h-E0h) command can be used to change the
+column address. The host should check the data for ECC errors and correct them. When
+the COPYBACK PROGRAM (85h-10h) command is issued, any corrected data can be input. The CHANGE ROW ADDRESS (85h) command can be used to change the column
+address.
+It is not possible to use the COPYBACK operation to move data from one plane to another or from one die (LUN) to another. Instead, use a READ PAGE (00h-30h) or COPYBACK READ (00h-35h) command to read the data out of the NAND, and then use a
+PROGRAM PAGE (80h-10h) command with data input to program the data to a new
+plane or die (LUN).
+Between the COPYBACK READ (00h-35h) and COPYBACK PROGRAM (85h-10h) commands, the following commands are supported: status operations (70h, 78h), and
+column address operations (05h-E0h, 06h-E0h, 85h). Reset operations (FFh, FCh) can
+be issued after COPYBACK READ (00h-35h), but the contents of the cache registers on
+the target are not valid.
+In devices which have more than one die (LUN) per target, once the COPYBACK READ
+(00h-35h) is issued, interleaved die (multi-LUN) operations are prohibited until after
+the COPYBACK PROGRAM (85h-10h) command is issued.
+Multi-Plane Copyback Operations
+Multi-plane copyback read operations improve read data throughput by copying data
+simultaneously from more than one plane to the specified cache registers. This is done
+by prepending one or more READ PAGE MULTI-PLANE (00h-32h) commands in front
+of the COPYBACK READ (00h-35h) command.
+The COPYBACK PROGRAM MULTI-PLANE (85h-11h) command can be used to further
+system performance of COPYBACK PROGRAM operations by enabling movement of
+multiple pages from the cache registers to different planes of the NAND Flash array.
+This is done by prepending one or more COPYBACK PROGRAM (85h-11h) commands
+in front of the COPYBACK PROGRAM (85h-10h) command. See Multi-Plane Operations
+for details.
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+97
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Copyback Operations
+COPYBACK READ (00h-35h)
+The COPYBACK READ (00h-35h) command is functionally identical to the READ PAGE
+(00h-30h) command, except that 35h is written to the command register instead of 30h.
+See READ PAGE (00h-30h) (page 82) for further details.
+Though it is not required, it is recommended that the host read the data out of the device to verify the data prior to issuing the COPYBACK PROGRAM (85h-10h) command
+to prevent the propagation of data errors.
+Figure 62: COPYBACK READ (00h-35h) Operation
+Cycle type
+
+Command
+
+Address
+
+Address
+
+Address
+
+Address
+
+Address
+
+Command
+
+DOUT
+
+DOUT
+
+DOUT
+
+DQ[7:0]
+
+00h
+
+C1
+
+C2
+
+R1
+
+R2
+
+R3
+
+35h
+
+Dn
+
+Dn+1
+
+Dn+2
+
+tWB
+
+tR
+
+tRR
+
+RDY
+
+Figure 63: COPYBACK READ (00h–35h) with CHANGE READ COLUMN (05h–E0h) Operation
+
+Cycle type
+
+Command
+
+Address
+
+Address
+
+Address
+
+Address
+
+Address
+
+Command
+
+DQ[7:0]
+
+00h
+
+C1
+
+C2
+
+R1
+
+R2
+
+R3
+
+35h
+tWB
+
+tR
+
+DOUT
+
+DOUT
+
+DOUT
+
+D0
+
+…
+
+Dj + n
+
+tRR
+
+RDY
+
+1
+Cycle type
+
+Command
+
+Address
+
+Address
+
+Command
+
+DOUT
+
+DOUT
+
+DOUT
+
+Dk
+
+Dk + 1
+
+Dk + 2
+
+tCCS
+
+DQ[7:0]
+
+05h
+
+C1
+
+C2
+
+E0h
+
+RDY
+
+1
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+98
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Copyback Operations
+COPYBACK PROGRAM (85h–10h)
+The COPYBACK PROGRAM (85h-10h) command is functionally identical to the PROGRAM PAGE (80h-10h) command, except that when 85h is written to the command
+register, cache register contents are not cleared. See PROGRAM PAGE (80h-10h)
+(page 89) for further details.
+Figure 64: COPYBACK PROGRAM (85h–10h) Operation
+Cycle type
+
+Command
+
+Address
+
+Address
+
+Address
+
+Address
+
+Address
+
+Command
+
+DQ[7:0]
+
+85h
+
+C1
+
+C2
+
+R1
+
+R2
+
+R3
+
+10h
+tWB
+
+tPROG
+
+RDY
+
+Figure 65: COPYBACK PROGRAM (85h-10h) with CHANGE WRITE COLUMN (85h) Operation
+
+Cycle type
+
+Command
+
+Address
+
+Address
+
+Address
+
+Address
+
+Address
+
+DIN
+
+DIN
+
+Di
+
+Di + 1
+
+tADL
+
+DQ[7:0]
+
+85h
+
+C1
+
+C2
+
+R1
+
+R2
+
+R3
+
+RDY
+
+1
+Cycle type
+
+Command
+
+Address
+
+Address
+
+DIN
+
+DIN
+
+DIN
+
+Command
+
+Dj
+
+Dj + 1
+
+Dj + 2
+
+10h
+
+tCCS
+
+DQ[7:0]
+
+85h
+
+C1
+
+C2
+
+tWB
+
+tPROG
+
+RDY
+
+1
+
+COPYBACK READ MULTI-PLANE (00h-32h)
+The COPYBACK READ MULTI-PLANE (00h-32h) command is functionally identical to
+the READ PAGE MULTI-PLANE (00h-32h) command, except that the 35h command is
+written as the final command. The complete command sequence for the COPYBACK
+READ PAGE MULTI-PLANE is 00h-32h-00h-35h. See READ PAGE MULTI-PLANE
+(00h-32h) (page 87) for further details.
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+99
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Copyback Operations
+COPYBACK PROGRAM MULTI-PLANE (85h-11h)
+The COPYBACK PROGRAM MULTI-PLANE (85h-11h) command is functionally identical to the PROGRAM PAGE MULTI-PLANE (80h-11h) command, except that when 85h
+is written to the command register, cache register contents are not cleared. See PROGRAM PAGE MULTI-PLANE 80h-11h (page 93) for further details.
+Figure 66: COPYBACK PROGRAM MULTI-PLANE (85h-11h) Operation
+Cycle type
+
+Command
+
+Address
+
+Address
+
+Address
+
+Address
+
+Address
+
+DIN
+
+DIN
+
+DIN
+
+Command
+
+D0
+
+…
+
+Dn
+
+11h
+
+Command
+
+Address
+
+85h
+
+...
+
+tADL
+
+DQ[7:0]
+
+85h
+
+C1
+
+C2
+
+R1
+
+R2
+
+R3
+
+tWB
+
+tDBSY
+
+RDY
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+100
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+One-Time Programmable (OTP) Operations
+
+One-Time Programmable (OTP) Operations
+This Micron NAND Flash device offers a protected, one-time programmable NAND
+Flash memory area. Each target has a an OTP area with a range of OTP pages (see Table 15 (page 102)); the entire range is guaranteed to be good. Customers can use the
+OTP area in any way they desire; typical uses include programming serial numbers or
+other data for permanent storage.
+The OTP area leaves the factory in an erased state (all bits are 1). Programming an OTP
+page changes bits that are 1 to 0, but cannot change bits that are 0 to 1. The OTP area
+cannot be erased, even if it is not protected. Protecting the OTP area prevents further
+programming of the pages in the OTP area.
+Enabling the OTP Operation Mode
+The OTP area is accessible while the OTP operation mode is enabled. To enable OTP
+operation mode, issue the SET FEATURES (EFh) command to feature address 90h and
+write 01h to P1, followed by three cycles of 00h to P2 through P4.
+When the target is in OTP operation mode, all subsequent PAGE READ (00h-30h) and
+PROGRAM PAGE (80h-10h) commands are applied to the OTP area.
+ERASE commands are not valid while the target is in OTP operation mode.
+Programming OTP Pages
+Each page in the OTP area is programming using tthe PROGRAM OTP PAGE (80h-10h)
+command. Each page can be programmed more than once, in sections, up to the maximum number allowed (see NOP in Table 15 (page 102)). The pages in the OTP area
+must be programmed in ascending order.
+If the host issues a PAGE PROGRAM (80h-10h) command to an address beyond the maximum page-address range, the target will be busy for tOBSY and the WP# status register
+bit will be 0, meaning that the page is write-protected.
+Protecting the OTP Area
+To protect the OTP area, issue the OTP PROTECT (80h-10h) command to the OTP Protect Page. When the OTP area is protected it cannot be programmed further. It is not
+possible to unprotect the OTP area after it has been protected.
+Reading OTP Pages
+To read pages in the OTP area, whether the OTP area is protected or not, issue the PAGE
+READ (00h-30h) command.
+If the host issues the PAGE READ (00h-30h) command to an address beyond the maximum page-address range, the data output will not be valid. To determine whether the
+target is busy during an OTP operation, either monitor R/B# or use the READ STATUS
+(70h) command. Use of the READ STATUS ENHANCED (78h) command is prohibited
+while the OTP operation is in progress.
+Returning to Normal Array Operation Mode
+To exit OTP operation mode and return to normal array operation mode, issue the SET
+FEATURES (EFh) command to feature address 90h and write 00h to P1 through P4.
+If the RESET (FFh) command is issued while in OTP operation mode, the target will exit
+OTP operation mode and enter normal operating mode. If the synchronous interface is
+active, the target will exit OTP operation and enable the asynchronous interface.
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+101
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+One-Time Programmable (OTP) Operations
+If the SYNCHRONOUS RESET (FCh) command is issued while in the OTP operation
+mode, the target will exit OTP operation mode and the synchronous interface remains
+active.
+Table 15: OTP Area Details
+Description
+
+Value
+
+Number of OTP pages
+
+30
+
+OTP protect page address
+
+01h
+
+OTP start page address
+
+02h
+
+Number of partial page programs (NOP) to each OTP page
+
+8
+
+PROGRAM OTP PAGE (80h-10h)
+The PROGRAM OTP PAGE (80h-10h) command is used to write data to the pages within
+the OTP area. To program data in the OTP area, the target must be in OTP operation mode.
+To use the PROGRAM OTP PAGE (80h-10h) command, issue the 80h command. Issue
+five address cycles including the column address, the page address within the OTP page
+range, and a block address of 0. Next, write the data to the cache register using data
+input cycles. After data input is complete, issue the 10h command.
+R/B# goes LOW for the duration of the array programming time, tPROG. The READ STATUS (70h) command is the only valid command for reading status in OTP operation
+mode. The RDY bit of the status register will reflect the state of R/B#. Use of the READ
+STATUS ENHANCED (78h) command is prohibited.
+When the target is ready, read the FAIL bit of the status register to determine whether
+the operation passed or failed (see Table 14 (page 71)).
+The PROGRAM OTP PAGE (80h-10h) command also accepts the CHANGE WRITE COLUMN (85h) command during data input.
+If a PROGRAM PAGE command is issued to the OTP area after the area has been protected, then R/B# goes LOW for tOBSY. After tOBSY, the status register is set to 60h.
+Figure 67: PROGRAM OTP PAGE (80h-10h) Operation
+Cycle type
+
+Command
+
+Address
+
+Address
+
+Address
+
+Address
+
+Address
+
+Din
+
+Din
+
+Din
+
+Command
+
+Command
+
+tADL
+
+DQ[7:0]
+
+80h
+
+C1
+
+C2
+
+OTP Page
+
+00h
+
+00h
+
+Dout
+tWHR
+
+D1
+
+…
+
+Dn
+
+10h
+
+70h
+tWB
+
+Status
+
+tPROG
+
+R/B#
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+102
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+One-Time Programmable (OTP) Operations
+Figure 68: PROGRAM OTP PAGE (80h-10h) with CHANGE WRITE COLUMN (85h) Operation
+
+Cycle type
+
+Command
+
+Address
+
+Address
+
+Address
+
+Address
+
+Address
+
+Din
+
+Din
+
+Din
+
+Command
+
+Dn
+
+…
+
+Dm
+
+85h
+
+tADL
+
+DQ[7:0]
+
+80h
+
+C1
+
+C2
+
+OTP Page
+
+00h
+
+00h
+
+R/B#
+
+1
+
+Cycle type
+
+Command
+
+Address
+
+Address
+
+Din
+
+Din
+
+Din
+
+Command
+
+Command
+
+tCCS
+
+DQ[7:0]
+
+85h
+
+C1
+
+C2
+
+Dout
+tWHR
+
+Dp
+
+…
+
+Dr
+
+10h
+
+70h
+
+Status
+
+tWB tPROG
+
+R/B#
+
+1
+
+PROTECT OTP AREA (80h-10h)
+The PROTECT OTP AREA (80h-10h) command is used to prevent further programming
+of the pages in the OTP area. The protect the OTP area, the target must be in OTP operation mode.
+To protect all data in the OTP area, issue the 80h command. Issue five address cycles
+including the column address, OTP protect page address and block address; the column
+and block addresses are fixed to 0. Next, write 00h data for the first byte location and
+issue the 10h command.
+R/B# goes LOW for the duration of the array programming time, tPROG. The READ STATUS (70h) command is the only valid command for reading status in OTP operation
+mode. The RDY bit of the status register will reflect the state of R/B#. Use of the READ
+STATUS ENHANCED (78h) command is prohibited.
+When the target is ready, read the FAIL bit of the status register to determine if the operation passed or failed (see Table 14 (page 71)).
+If the PROTECT OTP AREA (80h-10h) command is issued after the OTP area has already
+been protected, R/B# goes LOW for tOBSY. After tOBSY, the status register is set to 60h.
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+103
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+One-Time Programmable (OTP) Operations
+Figure 69: PROTECT OTP AREA (80h-10h) Operation
+Cycle type
+
+Command
+
+Address
+
+Address
+
+Address
+
+Address
+
+Address
+
+Din
+
+Command
+
+Command
+
+tADL
+
+DQ[7:0]
+
+80h
+
+00h
+
+00h
+
+01h
+
+00h
+
+00h
+
+Dout
+tWHR
+
+00h
+
+10h
+
+70h
+tWB
+
+Status
+
+tPROG
+
+R/B#
+
+Note:
+
+1. OTP data is protected following a status confirmation.
+
+READ OTP PAGE (00h-30h)
+The READ OTP PAGE (00h-30h) command is used to read data from the pages in the
+OTP area. To read data in the OTP area, the target must be in OTP operation mode.
+To use the READ OTP PAGE (00h-30h) command, issue the 00h command. Issue five
+address cycles including the column address, the page address within the OTP page
+range, and a block address of 0. Next, issue the 30h command. The selected die (LUN)
+will go busy (RDY = 0, ARDY = 0) for tR as data is transferred.
+To determine the progress of the data transfer, the host can monitor the target's R/B#
+signal, or alternatively the READ STATUS (70h) command can be used. If the status operations are used to monitor the die’s (LUN's) status, when the die (LUN) is ready (RDY
+= 1, ARDY = 1) the host disables status output and enables data output by issuing the
+READ MODE (00h) command. When the host requests data output, it begins at the column address specified.
+Additional pages within the OTP area can be read by repeating the READ OTP PAGE
+(00h-30h) command.
+The READ OTP PAGE (00h-30h) command is compatible with the CHANGE READ COLUMN (05h-E0h) command. Use of the READ STATUS ENHANCED (78h) and CHANGE
+READ COLUMN ENHANCED (06h-E0h) commands are prohibited.
+Figure 70: READ OTP PAGE (00h-30h) Operation
+Cycle type
+
+Command
+
+Address
+
+Address
+
+Address
+
+Address
+
+Address
+
+Command
+
+Dout
+
+Dout
+
+Dout
+
+DQ[7:0]
+
+00h
+
+C1
+
+C2
+
+OTP Page
+
+00h
+
+00h
+
+30h
+
+Dn
+
+Dn+1
+
+Dn+2
+
+tWB
+
+tR
+
+tRR
+
+R/B#
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+104
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Multi-Plane Operations
+
+Multi-Plane Operations
+Each NAND Flash logical unit (LUN) is divided into multiple physical planes. Each
+plane contains a cache register and a data register independent of the other planes. The
+planes are addressed via the low-order block address bits. Specific details are provided
+in Device and Array Organization.
+Multi-plane operations make better use of the NAND Flash arrays on these physical
+planes by performing concurrent READ, PROGRAM, or ERASE operations on multiple
+planes, significantly improving system performance. Multi-plane operations must be of
+the same type across the planes; for example, it is not possible to perform a PROGRAM
+operation on one plane with an ERASE operation on another.
+When issuing MULTI-PLANE PROGRAM or ERASE operations, use the READ STATUS
+(70h) command and check whether the previous operation(s) failed. If the READ STATUS (70h) command indicates that an error occurred (FAIL = 1 and/or FAILC = 1), use
+the READ STATUS ENHANCED (78h) command—time for each plane—to determine
+which plane operation failed.
+
+Multi-Plane Addressing
+Multi-plane commands require an address per operational plane. For a given multiplane operation, these addresses are subject to the following requirements:
+• The LUN address bit(s) must be identical for all of the issued addresses.
+• The plane select bit, BA[7], must be different for each issued address.
+• The page address bits, PA[6:0], must be identical for each issued address.
+The READ STATUS (70h) command should be used following MULTI-PLANE PROGRAM PAGE and ERASE BLOCK operations on a single die (LUN).
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+105
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Interleaved Die (Multi-LUN) Operations
+
+Interleaved Die (Multi-LUN) Operations
+In devices that have more than one die (LUN) per target, it is possible to improve performance by interleaving operations between the die (LUNs). An interleaved die (multiLUN) operation is one that is issued to an idle die (LUN) (RDY = 1) while another die
+(LUN) is busy (RDY = 0).
+Interleaved die (multi-LUN) operations are prohibited following RESET (FFh, FCh), identification (90h, ECh, EDh), and configuration (EEh, EFh) operations until ARDY =1 for
+all of the die (LUNs) on the target.
+During an interleaved die (multi-LUN) operation, there are two methods to determine
+operation completion. The R/B# signal indicates when all of the die (LUNs) have finished their operations. R/B# remains LOW while any die (LUN) is busy. When R/B# goes
+HIGH, all of the die (LUNs) are idle and the operations are complete. Alternatively, the
+READ STATUS ENHANCED (78h) command can report the status of each die (LUN) individually.
+If a die (LUN) is performing a cache operation, like PROGRAM PAGE CACHE (80h-15h),
+then the die (LUN) is able to accept the data for another cache operation when status
+register bit 6 is 1. All operations, including cache operations, are complete on a die
+when status register bit 5 is 1.
+Use the READ STATUS ENHANCED (78h) command to monitor status for the addressed die (LUN). When multi-plane commands are used with interleaved die (multiLUN) operations, the multi-plane commands must also meet the requirements, see MultiPlane Operations for details. After the READ STATUS ENHANCED (78h) command has
+been issued, the READ STATUS (70h) command may be issued for the previously addressed die (LUN).
+See Command Definitions for the list of commands that can be issued while other die
+(LUNs) are busy.
+During an interleaved die (multi-LUN) operation that involves a PROGRAM-series
+(80h-10h, 80h-15h, 80h-11h) operation and a READ operation, the PROGRAM-series operation must be issued before the READ-series operation. The data from the READseries operation must be output to the host before the next PROGRAM-series operation
+is issued. This is because the 80h command clears the cache register contents of all
+cache registers on all planes.
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+106
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Error Management
+
+Error Management
+Each NAND Flash die (LUN) is specified to have a minimum number of valid blocks
+(NVB) of the total available blocks. This means the die (LUNs) could have blocks that
+are invalid when shipped from the factory. An invalid block is one that contains at least
+one page that has more bad bits than can be corrected by the minimum required ECC.
+Additional blocks can develop with use. However, the total number of available blocks
+per die (LUN) will not fall below NVB during the endurance life of the product.
+Although NAND Flash memory devices could contain bad blocks, they can be used
+quite reliably in systems that provide bad-block management and error-correction algorithms. This type of software environment ensures data integrity.
+Internal circuitry isolates each block from other blocks, so the presence of a bad block
+does not affect the operation of the rest of the NAND Flash array.
+NAND Flash devices are shipped from the factory erased. The factory identifies invalid
+blocks before shipping by attempting to program the bad-block mark into every location in the first page of each invalid block. It may not be possible to program every
+location with the bad-block mark. However, the first spare area location in each bad
+block is guaranteed to contain the bad-block mark. This method is compliant with ONFI Factory Defect Mapping requirements. See the following table for the first spare area
+location and the bad-block mark.
+System software should check the first spare area location on the first page of each
+block prior to performing any PROGRAM or ERASE operations on the NAND Flash device. A bad block table can then be created, enabling system software to map around
+these areas. Factory testing is performed under worst-case conditions. Because invalid
+blocks could be marginal, it may not be possible to recover this information if the block
+is erased.
+Over time, some memory locations may fail to program or erase properly. In order to
+ensure that data is stored properly over the life of the NAND Flash device, the following
+precautions are required:
+• Always check status after a PROGRAM or ERASE operation
+• Under typical conditions, use the minimum required ECC (see table below)
+• Use bad-block management and wear-leveling algorithms
+The first block (physical block address 00h) for each CE# is guaranteed to be valid
+with ECC when shipped from the factory.
+Table 16: Error Management Details
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+Description
+
+Requirement
+
+Minimum number of valid blocks (NVB) per LUN
+
+4016
+
+Total available blocks per LUN
+
+4096
+
+First spare area location
+
+Byte 4096
+
+Bad-block mark
+
+00h
+
+Minimum required ECC
+
+4-bit ECC per 540 bytes of data
+
+107
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Output Drive Impedance
+
+Output Drive Impedance
+Because NAND Flash is designed for use in systems that are typically point-to-point connections, an option to control the drive strength of the output buffers is provided. Drive
+strength should be selected based on the expected loading of the memory bus. There
+are four supported settings for the output drivers: overdrive 2, overdrive 1, nominal,
+and underdrive.
+The nominal output drive strength setting is the power-on default value. The host can
+select a different drive strength setting using the SET FEATURES (EFh) command.
+The output impedance range from minimum to maximum covers process, voltage, and
+temperature variations. Devices are not guaranteed to be at the nominal line.
+Table 17: Output Drive Strength Test Conditions (VCCQ = 1.7–1.95V)
+Range
+
+Process
+
+Voltage
+
+Temperature
+
+Maximum
+
+Fast-Fast
+
+1.95V
+
+–25°C
+
+Nominal
+
+Typical-Typical
+
+1.8V
+
++25°C
+
+Minimum
+
+Slow-Slow
+
+1.7V
+
++85°C
+
+Table 18: Output Drive Strength Impedance Values (VCCQ = 1.7–1.95V)
+Output
+Strength
+
+Rpd/Rpu
+
+VOUT to VSSQ
+
+Minimum
+
+Nominal
+
+Maximum
+
+Unit
+
+Overdrive 2
+
+Rpd
+
+VCCQ × 0.2
+
+7.5
+
+13.5
+
+34
+
+ohms
+
+VCCQ × 0.5
+
+9
+
+18
+
+31
+
+ohms
+
+VCCQ × 0.8
+
+11
+
+23.5
+
+44
+
+ohms
+
+VCCQ × 0.2
+
+11
+
+23.5
+
+44
+
+ohms
+
+VCCQ × 0.5
+
+9
+
+18
+
+31
+
+ohms
+
+VCCQ × 0.8
+
+7.5
+
+13.5
+
+34
+
+ohms
+
+VCCQ × 0.2
+
+10.5
+
+19
+
+47
+
+ohms
+
+VCCQ × 0.5
+
+13
+
+25
+
+44
+
+ohms
+
+VCCQ × 0.8
+
+16
+
+32.5
+
+61.5
+
+ohms
+
+VCCQ × 0.2
+
+16
+
+32.5
+
+61.5
+
+ohms
+
+VCCQ × 0.5
+
+13
+
+25
+
+44
+
+ohms
+
+VCCQ × 0.8
+
+10.5
+
+19
+
+47
+
+ohms
+
+VCCQ × 0.2
+
+15
+
+27
+
+66.5
+
+ohms
+
+VCCQ × 0.5
+
+18
+
+35
+
+62.5
+
+ohms
+
+VCCQ × 0.8
+
+22
+
+52
+
+88
+
+ohms
+
+VCCQ × 0.2
+
+22
+
+52
+
+88
+
+ohms
+
+VCCQ × 0.5
+
+18
+
+35
+
+62.5
+
+ohms
+
+VCCQ × 0.8
+
+15
+
+27
+
+66.5
+
+ohms
+
+Rpu
+
+Overdrive 1
+
+Rpd
+
+Rpu
+
+Nominal
+
+Rpd
+
+Rpu
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+108
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Output Drive Impedance
+Table 18: Output Drive Strength Impedance Values (VCCQ = 1.7–1.95V) (Continued)
+Output
+Strength
+
+Rpd/Rpu
+
+VOUT to VSSQ
+
+Minimum
+
+Nominal
+
+Maximum
+
+Unit
+
+Underdrive
+
+Rpd
+
+VCCQ × 0.2
+
+21.5
+
+39
+
+95
+
+ohms
+
+VCCQ × 0.5
+
+26
+
+50
+
+90
+
+ohms
+
+VCCQ × 0.8
+
+31.5
+
+66.5
+
+126.5
+
+ohms
+
+VCCQ × 0.2
+
+31.5
+
+66.5
+
+126.5
+
+ohms
+
+VCCQ × 0.5
+
+26
+
+50
+
+90
+
+ohms
+
+VCCQ × 0.8
+
+21.5
+
+39
+
+95
+
+ohms
+
+Rpu
+
+Table 19: Output Drive Strength Conditions (VCCQ = 2.7–3.6V)
+Range
+
+Process
+
+Voltage
+
+Temperature
+
+Maximum
+
+Fast-Fast
+
+3.6V
+
+–40°C
+
+Nominal
+
+Typical-Typical
+
+3.3V
+
++25°C
+
+Minimum
+
+Slow-Slow
+
+2.7V
+
++85°C
+
+Table 20: Output Drive Strength Impedance Values (VCCQ = 2.7–3.6V)
+Output
+Strength
+
+Rpd/Rpu
+
+VOUT to VSSQ
+
+Overdrive 2
+
+Rpd
+
+Rpu
+
+Overdrive 1
+
+Rpd
+
+Rpu
+
+Nominal
+
+Rpd
+
+Rpu
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+Minimum
+
+Nominal
+
+Maximum
+
+Unit
+
+VCCQ X 0.2
+
+6.0
+
+10.0
+
+18.0
+
+ohms
+
+VCCQ X 0.5
+
+10.0
+
+18.0
+
+35.0
+
+ohms
+
+VCCQ X 0.8
+
+15.0
+
+25.0
+
+49.0
+
+ohms
+
+VCCQ X 0.2
+
+15.0
+
+25.0
+
+49.0
+
+ohms
+
+VCCQ X 0.5
+
+10.0
+
+18.0
+
+35.0
+
+ohms
+
+VCCQ X 0.8
+
+6.0
+
+10.0
+
+18.0
+
+ohms
+
+VCCQ X 0.2
+
+8.0
+
+15.0
+
+30.0
+
+ohms
+
+VCCQ X 0.5
+
+15.0
+
+25.0
+
+45.0
+
+ohms
+
+VCCQ X 0.8
+
+20.0
+
+35.0
+
+65.0
+
+ohms
+
+VCCQ X 0.2
+
+20.0
+
+35.0
+
+65.0
+
+ohms
+
+VCCQ X 0.5
+
+15.0
+
+25.0
+
+45.0
+
+ohms
+
+VCCQ X 0.8
+
+8.0
+
+15.0
+
+30.0
+
+ohms
+
+VCCQ X 0.2
+
+12.0
+
+22.0
+
+40.0
+
+ohms
+
+VCCQ X 0.5
+
+20.0
+
+35.0
+
+65.0
+
+ohms
+
+VCCQ X 0.8
+
+25.0
+
+50.0
+
+100.0
+
+ohms
+
+VCCQ X 0.2
+
+25.0
+
+50.0
+
+100.0
+
+ohms
+
+VCCQ X 0.5
+
+20.0
+
+35.0
+
+65.0
+
+ohms
+
+VCCQ X 0.8
+
+12.0
+
+22.0
+
+40.0
+
+ohms
+
+109
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Output Drive Impedance
+Table 20: Output Drive Strength Impedance Values (VCCQ = 2.7–3.6V) (Continued)
+Output
+Strength
+
+Rpd/Rpu
+
+VOUT to VSSQ
+
+Minimum
+
+Nominal
+
+Maximum
+
+Unit
+
+Underdrive
+
+Rpd
+
+VCCQ X 0.2
+
+18.0
+
+32.0
+
+55.0
+
+ohms
+
+VCCQ X 0.5
+
+29.0
+
+50.0
+
+100.0
+
+ohms
+
+VCCQ X 0.8
+
+40.0
+
+75.0
+
+150.0
+
+ohms
+
+VCCQ X 0.2
+
+40.0
+
+75.0
+
+150.0
+
+ohms
+
+VCCQ X 0.5
+
+29.0
+
+50.0
+
+100.0
+
+ohms
+
+VCCQ X 0.8
+
+18.0
+
+32.0
+
+55.0
+
+ohms
+
+Rpu
+
+Table 21: Pull-Up and Pull-Down Output Impedance Mismatch
+Drive Strength
+
+Notes:
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+Minimum
+
+Maximum
+
+Unit
+
+Notes
+
+Overdrive 2
+
+0
+
+6.3
+
+ohms
+
+1, 2
+
+Overdrive 1
+
+0
+
+8.8
+
+ohms
+
+1, 2
+
+Nominal
+
+0
+
+12.3
+
+ohms
+
+1, 2
+
+Underdrive
+
+0
+
+17.5
+
+ohms
+
+1, 2
+
+1. Mismatch is the absolute value between pull-up and pull-down impedances. Both are
+measured at the same temperature and voltage.
+2. Test conditions: VCCQ = VCCQ (MIN), VOUT = VCCQ × 0.5, TA = TOPER.
+
+110
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+

@@ -1,0 +1,10 @@
+{
+  "adc_full_scale_v": 3.0,
+  "excitation_v": 1.3013,
+  "pullup_ohms": 10000.0,
+  "r0_ohms": 80154.2,
+  "beta_k": 2943.78,
+  "t0_c": 0.0,
+  "min_c": -100.0,
+  "max_c": 200.0
+}

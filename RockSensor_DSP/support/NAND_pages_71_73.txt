@@ -1,0 +1,251 @@
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Status Operations
+
+Status Operations
+Each die (LUN) provides its status independently of other die (LUNs) on the same target through its 8-bit status register.
+After the READ STATUS (70h) or READ STATUS ENHANCED (78h) command is issued,
+status register output is enabled. The contents of the status register are returned on
+DQ[7:0] for each data output request.
+When the asynchronous interface is active and status register output is enabled,
+changes in the status register are seen on DQ[7:0] as long as CE# and RE# are LOW; it is
+not necessary to toggle RE# to see the status register update.
+When the synchronous interface is active and status register output is enabled, changes
+in the status register are seen on DQ[7:0] as long as CE# and W/R# are LOW and ALE
+and CLE are HIGH. DQS also toggles while ALE and CLE are HIGH.
+While monitoring the status register to determine when a data transfer from the Flash
+array to the data register (tR) is complete, the host must issue the READ MODE (00h)
+command to disable the status register and enable data output (see READ MODE (00h)
+(page 81)).
+The READ STATUS (70h) command returns the status of the most recently selected die
+(LUN). To prevent data contention during or following an interleaved die (multi-LUN)
+operation, the host must enable only one die (LUN) for status output by using the READ
+STATUS ENHANCED (78h) command (see Interleaved Die (Multi-LUN) Operations
+(page 106)).
+Table 14: Status Register Definition
+SR Bit
+
+Definition
+
+Independent
+per Plane1
+
+7
+
+WP#
+
+–
+
+Write Protect:
+0 = Protected
+1 = Not protected
+In the normal array mode, this bit indicates the value of the WP# signal. In
+OTP mode this bit is set to 0 if a PROGRAM OTP PAGE operation is attempted and the OTP area is protected.
+
+6
+
+RDY
+
+–
+
+Ready/Busy I/O:
+0 = Busy
+1 = Ready
+This bit indicates that the selected die (LUN) is not available to accept new
+commands, address, or data I/O cycles with the exception of RESET (FFh),
+SYNCHRONOUS RESET (FCh), READ STATUS (70h), and READ STATUS ENHANCED (78h). This bit applies only to the selected die (LUN).
+
+5
+
+ARDY
+
+–
+
+Ready/Busy Array:
+0 = Busy
+1 = Ready
+This bit goes LOW (busy) when an array operation is occurring on any
+plane of the selected die (LUN). It goes HIGH when all array operations on
+the selected die (LUN) finish. This bit applies only to the selected die (LUN).
+
+4
+
+–
+
+–
+
+Reserved (0)
+
+3
+
+–
+
+–
+
+Reserved (0)
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+Description
+
+71
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Status Operations
+Table 14: Status Register Definition (Continued)
+SR Bit
+
+Definition
+
+Independent
+per Plane1
+
+2
+
+–
+
+–
+
+Reserved (0)
+
+1
+
+FAILC
+
+Yes
+
+Pass/Fail (N-1):
+0 = Pass
+1 = Fail
+This bit is set if the previous operation on the selected die (LUN) failed. This
+bit is valid only when RDY (SR bit 6) is 1. It applies to PROGRAM-, and COPYBACK PROGRAM-series operations (80h-10h, 80h-15h, 85h-10h). This bit is
+not valid following an ERASE-sereis or READ-series operation.
+
+0
+
+FAIL
+
+Yes
+
+Pass/Fail (N):
+0 = Pass
+1 = Fail
+This bit is set if the most recently finished operation on the selected die
+(LUN) failed. This bit is valid only when ARDY (SR bit 5) is 1. It applies to
+PROGRAM-, ERASE-, and COPYBACK PROGRAM-series operations (80h-10h,
+80h-15h, 60h-D0h, 85h-10h). This bit is not valid following a READ-series
+operation.
+
+Note:
+
+Description
+
+1. After a multi-plane operation begins, the FAILC and FAIL bits are ORed together for the
+active planes when the READ STATUS (70h) command is issued. After the READ STATUS
+ENHANCED (78h) command is issued, the FAILC and FAIL bits reflect the status of the
+plane selected.
+
+READ STATUS (70h)
+The READ STATUS (70h) command returns the status of the last-selected die (LUN) on
+a target. This command is accepted by the last-selected die (LUN) even when it is busy
+(RDY = 0).
+If there is only one die (LUN) per target, the READ STATUS (70h) command can be used
+to return status following any NAND command.
+In devices that have more than one die (LUN) per target, during and following interleaved die (multi-LUN) operations, the READ STATUS ENHANCED (78h) command
+must be used to select the die (LUN) that should report status. In this situation, using
+the READ STATUS (70h) command will result in bus contention, as two or more die
+(LUNs) could respond until the next operation is issued. The READ STATUS (70h) command can be used following all single die (LUN) operations.
+If following a multi-plane operation, regardless of the number of LUNs per target, the
+READ STATUS (70h) command indicates an error occurred (FAIL = 1), use the READ
+STATUS ENHANCED (78h) command—once for each plane—to determine which plane
+operation failed.
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+72
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+Micron Confidential and Proprietary
+
+16Gb, 32Gb, 64Gb, 128Gb Asynchronous/Synchronous NAND
+Status Operations
+Figure 45: READ STATUS (70h) Operation
+
+Cycle type
+
+Command
+
+Dout
+tWHR
+
+DQ[7:0]
+
+70h
+
+SR
+
+READ STATUS ENHANCED (78h)
+The READ STATUS ENHANCED (78h) command returns the status of the addressed die
+(LUN) on a target even when it is busy (RDY = 0). This command is accepted by all die
+(LUNs), even when they are BUSY (RDY = 0).
+Writing 78h to the command register, followed by three row address cycles containing
+the page, block, and LUN addresses, puts the selected die (LUN) into read status
+mode.The selected die (LUN) stays in this mode until another valid command is issued.
+Die (LUNs) that are not addressed are deselected to avoid bus contention.
+The selected LUN's status is returned when the host requests data output. The RDY and
+ARDY bits of the status register are shared for all of the planes of the selected die (LUN).
+The FAILC and FAIL bits are specific to the plane specified in the row address.
+The READ STATUS ENHANCED (78h) command also enables the selected die (LUN) for
+data output. To begin data output following a READ-series operation after the selected
+die (LUN) is ready (RDY = 1), issue the READ MODE (00h) command, then begin data
+output. If the host needs to change the cache register that will output data, use the
+CHANGE READ COLUMN ENHANCED (06h-E0h) command after the die (LUN) is
+ready (see CHANGE READ COLUMN ENHANCED (06h-E0h) (page 75)).
+Use of the READ STATUS ENHANCED (78h) command is prohibited during the poweron RESET (FFh) command and when OTP mode is enabled. It is also prohibited following some of the other reset, identification, and configuration operations. See individual
+operations for specific details.
+Figure 46: READ STATUS ENHANCED (78h) Operation
+Cycle type
+
+Command
+
+Address
+
+Address
+
+Address
+
+Dout
+
+tWHR
+
+DQx
+
+PDF: 09005aef838cada2
+Rev. E 3/10 EN
+
+78h
+
+R1
+
+R2
+
+73
+
+R3
+
+SR
+
+Micron Technology, Inc. reserves the right to change products or specifications without notice.
+© 2009 Micron Technology, Inc. All rights reserved.
+
+

@@ -1,0 +1,168 @@
+{
+  "revision": "20261030_modular1",
+  "date": "2026-10-30",
+  "project_root": "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026",
+  "before_main_lines": 1371,
+  "main_lines": 11,
+  "entry_interfaces": [
+    "App_Init",
+    "App_RunOnce"
+  ],
+  "modules": {
+    "src\\app\\app.c": 103,
+    "src\\app\\app_capture.c": 242,
+    "src\\app\\app_command.c": 479,
+    "src\\app\\app_state.c": 106,
+    "src\\app\\app_status.c": 93,
+    "src\\app\\app_storage.c": 223,
+    "src\\app\\app_telemetry.c": 103
+  },
+  "builds": {
+    "RAM": {
+      "output": "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026\\build\\board_RAM\\firmware.out",
+      "sha256": "35bb44d4e738af7373a473577afc77a69b111e0b67af60b471003b31bc7a710e",
+      "compiled_sources": 28,
+      "warnings": 0,
+      "errors": 0,
+      "sections": {
+        "ADCDATA": {
+          "origin": 49152,
+          "size_16bit_words": 12080
+        },
+        ".ebss": {
+          "origin": 61232,
+          "size_16bit_words": 868
+        }
+      },
+      "spi_isr_equivalent_cases": 3010
+    },
+    "Flash": {
+      "output": "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026\\build\\board_Flash\\firmware.out",
+      "sha256": "cf05ed2e4e15176096d86df7d0791a47ffc24ed7adc8c85899a3214eec1dece8",
+      "compiled_sources": 28,
+      "warnings": 0,
+      "errors": 0,
+      "sections": {
+        "ADCDATA": {
+          "origin": 36864,
+          "size_16bit_words": 12080
+        },
+        ".ebss": {
+          "origin": 48944,
+          "size_16bit_words": 868
+        }
+      },
+      "spi_isr_equivalent_cases": 3010
+    }
+  },
+  "CCS_compatible_C89_without_project_root_include": 10,
+  "GPIO_audit_configured_pins": 33,
+  "original_function_count": 42,
+  "original_functions_body_unchanged": 40,
+  "core_sources_byte_unchanged": {
+    "src/app/ads1278_capture.c": true,
+    "src/app/nand_log.c": true,
+    "src/app/playback.c": true,
+    "src/app/rs485_wave.c": true,
+    "src/app/tem_vol_detec.c": true
+  },
+  "dispatch_scenarios_each_phase": 8,
+  "native_summary": {
+    "all_pass": true,
+    "phases": [
+      "before",
+      "after"
+    ],
+    "native_suites": {
+      "main_gate": {
+        "prior_scenarios": 16,
+        "playback_gate_scenarios": 5
+      },
+      "telemetry_resume": {
+        "coverage": [
+          "normal_STOP_PSTP_FULL_ERROR",
+          "RX_before_read",
+          "no_read_while_PLAYING",
+          "1000ms_throttle",
+          "original_100_22_20_10_ms_budget"
+        ]
+      },
+      "segment_window": {
+        "scenarios": 11
+      },
+      "dispatch": {
+        "scenarios": 8
+      }
+    },
+    "actual_new_helper_extracted": "AppTelemetry_MakeDue",
+    "production_budget_defines_extracted": true,
+    "linked_SPI_RX_ISR": {
+      "RAM": {
+        "equivalent_cases": 3010,
+        "output_sha256": "35bb44d4e738af7373a473577afc77a69b111e0b67af60b471003b31bc7a710e",
+        "timing_measured": false
+      },
+      "Flash": {
+        "equivalent_cases": 3010,
+        "output_sha256": "cf05ed2e4e15176096d86df7d0791a47ffc24ed7adc8c85899a3214eec1dece8",
+        "timing_measured": false
+      }
+    },
+    "serial_ports_opened": false,
+    "hardware_tested": false,
+    "limitations": [
+      "Native tests use peripheral stubs; no timing or IRQ concurrency proof.",
+      "ISR integer interpreter checks frame data movement and bounds, not peripheral timing."
+    ],
+    "result_files": {
+      "native": "C:\\Users\\11006\\Documents\\Codex\\2026-10-21\\gen\\work\\modular_20261029\\behavior_validation\\native_result_both.json",
+      "dispatch": "C:\\Users\\11006\\Documents\\Codex\\2026-10-21\\gen\\work\\modular_20261029\\behavior_validation\\dispatch_result.json",
+      "isr": "C:\\Users\\11006\\Documents\\Codex\\2026-10-21\\gen\\work\\modular_20261029\\behavior_validation\\isr_result.json"
+    }
+  },
+  "watch_symbol_names_preserved": true,
+  "ADCDATA_ebss_placement_and_size_preserved": true,
+  "source_sha256": {
+    "main.c": "ad43827ff02099f69d4a8320257ce2edce1eb80355faea76b2dc8a775a9bed4b",
+    ".cproject": "0d840e5e443e40847c362c3d04b807f26c77c297b784ba56be17362f5e87eaaf",
+    ".project": "a1dac988275464bebd309e1272c4c5f9c9797d240221ef890c39be44d6190ceb",
+    "makefile.defs": "f6190e8931a2d16d4f3df4ca500cc9770a08019eb233df1e56d959c0e6a42452",
+    "src\\app\\ads1278_capture.c": "3ed52814e10b9de0c786adf7002a0b05a99a21b031f4d6f6107938deefeb0a74",
+    "src\\app\\app.c": "25c09d4cd2f4fcca2af78f2887483fad6894cf588a1b6646870a25cf8df22946",
+    "src\\app\\app_capture.c": "f34d3b9574c5a83ea82d9e5c5ee7105db05fc24d7ab27710599ceed7f6471e3d",
+    "src\\app\\app_command.c": "44ffaddcbcdc4ef3e831dadcabca35293fd836edddfebff83355740b3aa043a6",
+    "src\\app\\app_state.c": "c7855dd991d39402741e5bfb0bddbdc668797fdca3c96b08e1876cdc1f1f2e3c",
+    "src\\app\\app_status.c": "e30aa8ab5e8f163c5cb65d27998cc05b5da397db2e92bbb392b2781082fbd0eb",
+    "src\\app\\app_storage.c": "2680a4a449238dc80661ee90e5b714abf2f8f154eb656d06326475cf556ce49d",
+    "src\\app\\app_telemetry.c": "5a4d1476541ca277e2b4807122fb908a03e6ad8c39146d78448046f72426bb86",
+    "src\\app\\nand_log.c": "5e5fef627373149072b212feb6f8a2c1145bd5d4f62d76648f9aea52c8c20799",
+    "src\\app\\playback.c": "dcae556fd375825bef900dd72bcc68fc7ec5747dbbbe7b915f340281f98d03f3",
+    "src\\app\\rs485_wave.c": "f641b3ea5996869fa2c2ce752280bfc7e881d82903815352ec83d89b0aa191fc",
+    "src\\app\\tem_vol_detec.c": "dc59a95c07252286dd54cd90e03cde7754f431b1cd6882a66708ff667b678aed",
+    "src\\bsp\\board.c": "4c06ae9e230658b19374de64d8dc7ec995eef1f92f19bb5cadd4785c1c36d0ce",
+    "src\\bsp\\board_time.c": "4ec99d7adacc285116b3929b6874b79eefa46dbfce4e8205435c1b5e6720933f",
+    "src\\app\\ads1278_capture.h": "502cf9ccd67d1fd7264a6a9131e239ddb8b381abb7a4b680abc17ed4031f0873",
+    "src\\app\\app.h": "753648a1769147cd55fd0c7a1aabe41089294e32dedc53e14e1e5d3bfe6c3548",
+    "src\\app\\app_capture.h": "b44bd802c3b77d61e5219243f4bdc08ab93735ed9038775126770fb57f35400e",
+    "src\\app\\app_command.h": "2d14eea17da4a86a684d8c86a4d1b09da3e9d6211aa74f41dc6f0e5ad48c9dc0",
+    "src\\app\\app_config.h": "e45c2ddc0d283331d594fb77394aa77669465da74610b8afc4bb82fe3133e76b",
+    "src\\app\\app_state.h": "448122d06d667bd5d1619507f09e231517bfb15ce58a991ab595de000d6f82bd",
+    "src\\app\\app_status.h": "2cd4cc9bc26bc5f851c9fc8b43d07e4d9dead6d113816e707a13d26d03d1546d",
+    "src\\app\\app_storage.h": "226e183101715467108e872007ddebb7749e5d735d9e750d6280bd353ef8c856",
+    "src\\app\\app_telemetry.h": "a0b14b262f1b827b2b321b12ca2f2671dbc6ef9cc8625fd4a8b09750df675747",
+    "src\\app\\nand_log.h": "d8151e967d903be6a6776e990446bd6e80f892cafd125ba22618148e359c4d41",
+    "src\\app\\playback.h": "23bfbe0094760ec4898c57fe6fb0e744b36105260d8bbfcae2979014ccb41d09",
+    "src\\app\\rs485_wave.h": "cf836e057c04615e43983e2b1aa66ea55d3b4e181d17276d039b36a7c1a7c06b",
+    "src\\app\\tem_vol_detec.h": "737be76f4a43cb0a235f41f5bfe7aa29dd2c6116063dfbe046d36242f1b544c2",
+    "src\\bsp\\board.h": "85d8b9518de2aa48a6352dfdc8c495a4c9bede036b895b9985c15f8620d873e6",
+    "src\\bsp\\board_time.h": "7cdf41801343fb7891ce59a3fe5dcdaaee4d17a557f3e268f21bf40be2bd11ff"
+  },
+  "validated_RAM_synced_to_Debug": "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026\\Debug\\F28335_ADS1278.out",
+  "backup": "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026\\build\\modular_20261029\\before",
+  "validation": "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026\\build\\modular_20261029\\validation",
+  "guide": "D:\\ti\\ti\\c2000\\C2000Ware_5_04_00_00\\device_support\\test\\f2833x\\f2833x\\new_example\\spi_loopback_interrupts_0917_battery_20261026\\MODULE_GUIDE.md",
+  "hardware_tested": false,
+  "firmware_flashed": false,
+  "serial_ports_opened": false,
+  "note": "Behavior and build checks do not replace board timing or interrupt-concurrency measurement."
+}

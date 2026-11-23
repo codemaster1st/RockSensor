@@ -1,0 +1,9 @@
+{
+  "1109_firmware_zip_sha256": "107744e805bcfd1267018c4c1219ddee6ea4f32d5bc5088cb38fb11145853966",
+  "internal_snapshot": "RockSensor_DSP_Delivery_InternalSnapshot_20261108",
+  "firmware_shared_files_verified": 125,
+  "build_outputs_from_baseline_copied": false,
+  "1109_pc_zip_sha256": "11ff45118d133c224e17b72f195cd795243973cf5e569d1cbccc2f7b23f4cf35",
+  "pc_source_snapshot": "RockSensor_PC_Build_20261109_NoADC/source",
+  "pc_snapshot_files_verified": 27
+}
