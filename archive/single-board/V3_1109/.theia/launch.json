@@ -1,0 +1,27 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "RockSensor_DSP_0917_Battery_20261026 (XDS200)",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "RockSensor_DSP_0917_Battery_20261026",
+                "resourceId": "/RockSensor_DSP_0917_Battery_20261026"
+            },
+            "connections": [
+                {
+                    "name": "Texas Instruments XDS2xx USB Debug Probe",
+                    "cores": [
+                        {
+                            "name": "C28xx",
+                            "debuggerSettings": {
+                                "data": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\" ?>\n<PropertyValues/>\n"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
