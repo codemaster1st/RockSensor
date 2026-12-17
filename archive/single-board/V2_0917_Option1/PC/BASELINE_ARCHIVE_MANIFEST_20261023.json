@@ -1,0 +1,2998 @@
+{
+  "archive": "E:\\岩石传感器\\Rock_Sensor_1.zip",
+  "archive_sha256": "f181f20f6963eadec26c6a2581d4e8305bebcb55ed44008314e352206f170935",
+  "archive_root": "Rock_Sensor_1",
+  "destination": "E:\\岩石传感器\\Rock_Sensor_1_0917_baseline_20261023",
+  "selection": [
+    "upper_pc/",
+    "tests/",
+    "dist_capture_interval_20260917/"
+  ],
+  "files": [
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/RockSensor.exe",
+      "bytes": 6342480,
+      "sha256": "e21702f875c1ee341b1046fc0ff2582ed59262c2b477a982a81f6c7ffdf8eeaa"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-console-l1-1-0.dll",
+      "bytes": 21984,
+      "sha256": "6df76986aec08e89ea037bc5271caaa82c69bd7eefba4fc293f92de1b1213e5e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-datetime-l1-1-0.dll",
+      "bytes": 21984,
+      "sha256": "c541697c3e9086c6483e88d9cc8fe8a2efc74f663da0b0662babc04d3f79000f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-debug-l1-1-0.dll",
+      "bytes": 21984,
+      "sha256": "fed0c40d172de4de52dc2230c5c92fd6bc8e8553619d5bb5240dcc4f025dc8cf"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-errorhandling-l1-1-0.dll",
+      "bytes": 21976,
+      "sha256": "cdae6e7d24d4ca4b491d483135740cc60f2dfc74dd2e01779e655b9f8f85a337"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-fibers-l1-1-0.dll",
+      "bytes": 21992,
+      "sha256": "cbb6cb7ff25363b07647ea05d01f2881837d50b04bba4debe875a4aa3a307c52"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-fibers-l1-1-1.dll",
+      "bytes": 22872,
+      "sha256": "5ef70308bcca628ce6b0e2856b15b1c7ae340c3f9bbbc4c1071d8c191a34a5c3"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-file-l1-1-0.dll",
+      "bytes": 26088,
+      "sha256": "02c96dde747ea574fecfb93d43dd9829236a1b22f0eb5513c0e0b27b7bdac934"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-file-l1-2-0.dll",
+      "bytes": 21976,
+      "sha256": "682968c7640a1d55485b7c10dfdaf520b1e1c73a8be267853e80be893be3fb49"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-file-l2-1-0.dll",
+      "bytes": 21976,
+      "sha256": "45a0eb1b83f448054536d3aa628393b7418477897e841c66384ecc7f4f18c2f2"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-handle-l1-1-0.dll",
+      "bytes": 21984,
+      "sha256": "9986a39b7f2e067ee7d1f2b3db0b940e2b75900152f099ff41cce8ddd47565e0"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-heap-l1-1-0.dll",
+      "bytes": 21984,
+      "sha256": "54b51444c8b6c9342fd20f5a5b0909a906acd0bdc9cf4d70134d5f8cffbe3209"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-interlocked-l1-1-0.dll",
+      "bytes": 21984,
+      "sha256": "ff341ef2c2c389d44bbb1c919ff42ec360015985c0dae2ac760ac5acad0cb1d1"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-kernel32-legacy-l1-1-1.dll",
+      "bytes": 22888,
+      "sha256": "5200b16cb2ddc61cfc07373a9a84aa85a3ab50806ca96c879c883275832944c1"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-libraryloader-l1-1-0.dll",
+      "bytes": 22008,
+      "sha256": "6cbc929f814d7e931e0f6f510da1696b059c53bf66934a68d218d3342ce4a289"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-localization-l1-2-0.dll",
+      "bytes": 21984,
+      "sha256": "3ddbcd067d495845b7134f30bcea031ad558df4acb562b2f3190941913227158"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-memory-l1-1-0.dll",
+      "bytes": 21976,
+      "sha256": "bfa2145c3d615540193a41c9f9605018062307e9fcf1665c390f0034178ecb4a"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-namedpipe-l1-1-0.dll",
+      "bytes": 21984,
+      "sha256": "4fcb066de08f48a490e7d50417469ab3099b4a7fe318a8845e4ec9b3e3fd52be"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-processenvironment-l1-1-0.dll",
+      "bytes": 22008,
+      "sha256": "f3a31997c715dec8a6857d87be217c7acb893839156838ba20b5ef818ad5c9b1"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-processthreads-l1-1-0.dll",
+      "bytes": 21976,
+      "sha256": "470e9d04a1aa19c6b84b5b10cb055ff55caabe0f45d63090865c196b66c295f5"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-processthreads-l1-1-1.dll",
+      "bytes": 21976,
+      "sha256": "4e57ceffbc2ef0e4dbfb92854756f97d2b34d9e29db16f46c476ed360b92b1cc"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-profile-l1-1-0.dll",
+      "bytes": 21992,
+      "sha256": "0a3a017ca780353d56157682edda4cc3a19a236625fe0f2356faf635cd4f6ace"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-rtlsupport-l1-1-0.dll",
+      "bytes": 21984,
+      "sha256": "243c00a13c8fd6d764ebf22ec5a93492043949616561697b776fe9f62360665b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-string-l1-1-0.dll",
+      "bytes": 21976,
+      "sha256": "be439f71ed591f8f65b8894e84569cf3cc3363d88536e49bdd998e49e069d0e8"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-synch-l1-1-0.dll",
+      "bytes": 21976,
+      "sha256": "83e86bee356668319f4115846ed9a571cdb37cd8a0eb036fc2a960bdeafcb526"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-synch-l1-2-0.dll",
+      "bytes": 21976,
+      "sha256": "718bbb66ed24612c40f415ef11f07db287b1bdf0b130667689d1cdce3a1bee29"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-sysinfo-l1-1-0.dll",
+      "bytes": 21984,
+      "sha256": "8e28db596d46ca22f16d8825bebc9406cd01d5efe4233a2eaa6b450473741766"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-sysinfo-l1-2-0.dll",
+      "bytes": 22912,
+      "sha256": "8a0900788859d0eb51c2f48f50cc6ed376a120b518100fa20e11d7702ccde260"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-timezone-l1-1-0.dll",
+      "bytes": 21976,
+      "sha256": "b29f3f250eed6d05bc000a1020ca65215838c3733b78293dfca459031df575f8"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-core-util-l1-1-0.dll",
+      "bytes": 21992,
+      "sha256": "4f79b6338f8438e63627b174d5b1bee2d2dcfc40a6119221317fe3f0d8b1e1a0"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-crt-conio-l1-1-0.dll",
+      "bytes": 21984,
+      "sha256": "7320687be8b742cd70ac0e5f1b0a854502063f9b291147785aa7355a38de162d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-crt-convert-l1-1-0.dll",
+      "bytes": 26080,
+      "sha256": "3550d96592baf95f0be865503d98f47c8c8d4d36b01190589bb7bd08585c739d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-crt-environment-l1-1-0.dll",
+      "bytes": 21984,
+      "sha256": "167a2b52964458b16aaa166de281e52c35dfe920380c9c7783a06678b665b2ba"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-crt-filesystem-l1-1-0.dll",
+      "bytes": 21984,
+      "sha256": "255c9a44ed1106c673821ed4ef165788d6bcc94b2924d0fa1d36af4fc2eb0b9c"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-crt-heap-l1-1-0.dll",
+      "bytes": 21984,
+      "sha256": "dd4be34d6de584a82f12803b1be98afd48bf2f82e87b8cb77141b41ea6393cd5"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-crt-locale-l1-1-0.dll",
+      "bytes": 21984,
+      "sha256": "93fe93380fae70f12ebe85b92e5326321400861167ee0ac858a81d2f7fa37d4b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-crt-math-l1-1-0.dll",
+      "bytes": 30184,
+      "sha256": "6ea15153e8948e7fc9e0aee7cfc5cb7b9b8f872f94e6714bc510b9bc7291ad9b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-crt-private-l1-1-0.dll",
+      "bytes": 75232,
+      "sha256": "558ce3eb8b6fe5752008385e225df7a74eae6e8fef74ff0b23ee4ee7e21f87dd"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-crt-process-l1-1-0.dll",
+      "bytes": 21984,
+      "sha256": "d92c5cd5e4e3738ac13e28e55de12e6da1ffda6f8e1c7687e0a0b4092c6b3462"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-crt-runtime-l1-1-0.dll",
+      "bytes": 26104,
+      "sha256": "1aec90818ef928b5b6ca252e2ac3ffe4ecc1f169251eba720d0035dcb22ba322"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-crt-stdio-l1-1-0.dll",
+      "bytes": 26080,
+      "sha256": "13328be331666a312d58b6a1b537f8b9ac8922de02e22ddcd0ec84a550e59715"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-crt-string-l1-1-0.dll",
+      "bytes": 26072,
+      "sha256": "e45dd01a9f6edcf992f3c74c0eb41178851490db9123a4c738497fbf4f73ec0e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-crt-time-l1-1-0.dll",
+      "bytes": 21984,
+      "sha256": "0cf285ef569249aaa3fb95de1793fc01895f6805ada65d801302f430b62a5153"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/api-ms-win-crt-utility-l1-1-0.dll",
+      "bytes": 22912,
+      "sha256": "5f8f26b216ade615b67a41f6fbbb910972fc6153315a65bb8f09912be50215b1"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/base_library.zip",
+      "bytes": 880880,
+      "sha256": "dc1ce87d91ca7bcfcbd87bc1ca437f989230fbf910abcbac6c9d94ed79b5ff10"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/contourpy/_contourpy.cp310-win_amd64.pyd",
+      "bytes": 465408,
+      "sha256": "4e99eee3c18e2dffef03dab37db38c3cd5b03c271336a59f1c2cbd074cf435d5"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/dateutil/zoneinfo/dateutil-zoneinfo.tar.gz",
+      "bytes": 156400,
+      "sha256": "d3ea52e7b6e968de0d884df1288193596fa95b803db4f92a18279a7398004475"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/ffi.dll",
+      "bytes": 41288,
+      "sha256": "6792fdc77c477ffbd41e7dd1b08bd07d5989595aaa888cfca1f9884de011ce0d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/icudt78.dll",
+      "bytes": 33126192,
+      "sha256": "d11bf3a30f7f10633a3aeb51555fb6e691eb0dabee3ec20b046e1bef9b40b600"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/kiwisolver/_cext.cp310-win_amd64.pyd",
+      "bytes": 159232,
+      "sha256": "bef39e62ba88d7ea147564c7aac345620f4be657f367d18a4cd491c09667db4a"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/LIBBZ2.dll",
+      "bytes": 93488,
+      "sha256": "1f5073eab61b16081688def6a04fe51b9c9c8e38b712cc5da78357e59f8be673"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/libcrypto-3-x64.dll",
+      "bytes": 7449904,
+      "sha256": "b5fefcabfae49298bfe5c064de8ab60e697890e6a9c9d4fca67c1ce04b46d66f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/libexpat.dll",
+      "bytes": 282416,
+      "sha256": "276f6f5665e6e355fc55d515b4bb10f6dbfa6117964357fe910fd9c99d4d9f28"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/liblzma.dll",
+      "bytes": 204080,
+      "sha256": "ed8245c0684bc85bb7d260a25f3c2c31d9dadf0f3749dfa6cf790be08ee880eb"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/libssl-3-x64.dll",
+      "bytes": 1336624,
+      "sha256": "82663585552f5fd9c250669e9955f1cdd8417b7b05f938282aba7ad36a58c95c"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/backends/_backend_agg.cp310-win_amd64.pyd",
+      "bytes": 429056,
+      "sha256": "0f90104593e2340ee842a1096a3384eaa9ecb11bd26571f8c5f4e53679af7317"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/ft2font.cp310-win_amd64.pyd",
+      "bytes": 979456,
+      "sha256": "e854c8ada83203489c88cf80c2e902f46e7940a5d35e89025b0acd662430d23e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/cmex10.afm",
+      "bytes": 12070,
+      "sha256": "6e54771119ab5415795ca9009c30a3e0d31e6158331fb717b49deee7dbbd1ae1"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/cmmi10.afm",
+      "bytes": 10416,
+      "sha256": "e6ac043a979d128efa6c351a872bae175ab4703f38b51ad7f95438a773257c1a"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/cmr10.afm",
+      "bytes": 10101,
+      "sha256": "583be00bf0f752418983dbbe27453a45a4f4da5178a33de54311ed835af7958c"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/cmsy10.afm",
+      "bytes": 8295,
+      "sha256": "01b9b3bc255605c78745f9917de27d13ac733904c52e4d14d730dfa5fdff31a3"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/cmtt10.afm",
+      "bytes": 6501,
+      "sha256": "e238bbfe64e979631af77a3f5070563ca0a7aac05f84924d9656add65240acfe"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/pagd8a.afm",
+      "bytes": 17183,
+      "sha256": "8e316b8a0c244e960ba9adba729cd9bca40d068f8fb85e1b98356a68ce29316c"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/pagdo8a.afm",
+      "bytes": 17255,
+      "sha256": "b2035075e632c7c27e8ad1b0f61df5cbde5a301893091be63523d35f0c12ef18"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/pagk8a.afm",
+      "bytes": 17241,
+      "sha256": "654b5f1cf96836a72f18c1ccc5a2834a5b2184e723c21794c75e37470a467485"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/pagko8a.afm",
+      "bytes": 17346,
+      "sha256": "623d70060e89b2aab3d4a05f851a09dc0091f82310a25f058ff64ce4d6758039"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/pbkd8a.afm",
+      "bytes": 15157,
+      "sha256": "665e68e89fdd8bd6398f61291ed8dec3efec7e0efe5a879598ef4fcce6124d47"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/pbkdi8a.afm",
+      "bytes": 15278,
+      "sha256": "2403a7a3ddf4893c9f6482cc7f5d6f5ad89a4e0ac970fa4fe8545346110c303e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/pbkl8a.afm",
+      "bytes": 15000,
+      "sha256": "509a898ce27ac500e00c12d7d79ee62a9a2120915598733e37ac76f83886bf5e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/pbkli8a.afm",
+      "bytes": 15181,
+      "sha256": "0168ac959da10dbb34a31fea396444ba0b1b4bcffc9692f8f0b3cc478d2aa62d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/pcrb8a.afm",
+      "bytes": 15352,
+      "sha256": "ea3d534b651cec359273ef25e364c60dcd6ed0583c26ca5e59fc456b28d4c22f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/pcrbo8a.afm",
+      "bytes": 15422,
+      "sha256": "b268379a397d41a043b5022dd3a928e46bdac4bb0ef50b53bd800db84e617c6d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/pcrr8a.afm",
+      "bytes": 15339,
+      "sha256": "ee7c45af4121cf8139286ff3484e5264e871447f0cc9f9c26f0fbbc79c2eeedc"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/pcrro8a.afm",
+      "bytes": 15443,
+      "sha256": "34a133ed7b5d16487d700f0cbd8f92dd4399955d98fc9ded3045851718fb4128"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/phvb8a.afm",
+      "bytes": 17155,
+      "sha256": "340c783381e32fbbc034225b73eb64d38564a25f93d28697790dd3da1f9752f3"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/phvb8an.afm",
+      "bytes": 17086,
+      "sha256": "f1efe6c83f80424345eeaf5734b6f69bbebf957d9352bddae70a20fcb204d6c9"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/phvbo8a.afm",
+      "bytes": 17230,
+      "sha256": "f1f90146627e49663662b060f1f1728c9cab269f1d690e893cee8bbe133cc4f2"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/phvbo8an.afm",
+      "bytes": 17195,
+      "sha256": "69e551bd5e2bd79041bf1b91274306f191ee1f61d58ae22209892fb9aa669263"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/phvl8a.afm",
+      "bytes": 15627,
+      "sha256": "23231833e6e097e808eab1b412e659d8e2f397125f19e4a1f31aac874b7e7894"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/phvlo8a.afm",
+      "bytes": 15729,
+      "sha256": "b35d82f9e3672031c9fd455bba2a6b8f10630a21c86d2dd8f0e4530bea93a6e2"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/phvr8a.afm",
+      "bytes": 17839,
+      "sha256": "2adf0a69189db6cf3d10120adbd5f62689835040f1beba1e689cff44d4e2eabe"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/phvr8an.afm",
+      "bytes": 17781,
+      "sha256": "94be5f0074d1c0e0e5fac079987ec87ec0f5b679de6b8c9150afbf09ad9b4073"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/phvro8a.afm",
+      "bytes": 17919,
+      "sha256": "dcaa8adde7a3891e21205054ca7b925ffe2531d1365764f9f31385f255fe7f07"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/phvro8an.afm",
+      "bytes": 17877,
+      "sha256": "571f6b45fdd87dab0c63bb73fa78d2c73ebbc472a4f9f36437bc818b45f620fd"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/pncb8a.afm",
+      "bytes": 16028,
+      "sha256": "6a85dea5370342d41afe6b297e530990414a79fcd71e8ca3cfa8a825523460d7"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/pncbi8a.afm",
+      "bytes": 17496,
+      "sha256": "a42596d4c620cb4126bf0698b1a60968023f2dfaec2a60c0347bbb3e4d116a25"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/pncr8a.afm",
+      "bytes": 16665,
+      "sha256": "d02201d812def6bfbafd697939b4534dff7c50eadece6190f193ae057e642e4b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/pncri8a.afm",
+      "bytes": 16920,
+      "sha256": "e51fa92d93a7687346f298d5e8c3f7022f9dd8e4d0611fdc6026f9cd08737d25"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/pplb8a.afm",
+      "bytes": 15662,
+      "sha256": "dc4cd46cd9d7af916de5e14b634d16f685aee7dac73918035d4b8968ea0a379f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/pplbi8a.afm",
+      "bytes": 15810,
+      "sha256": "5fff6d56ca6fadc31eaf7392f2abddc23145aa90176199dec822f634703dd368"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/pplr8a.afm",
+      "bytes": 15752,
+      "sha256": "8a331be3dec50c9f6755d54c6f6d45ed6dfe72ef6c6fff67174a2b885a529fc9"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/pplri8a.afm",
+      "bytes": 15733,
+      "sha256": "f0a2136daadc514322fe176844b2e6347b65aacd13b4e48aaad3c57eded7e676"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/psyr.afm",
+      "bytes": 9644,
+      "sha256": "232b7c6a31380764e6df8a018f6a4ab5cb487fd90f7ead39b2e41e7eaf29dd1a"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/ptmb8a.afm",
+      "bytes": 17983,
+      "sha256": "6cbd5f035342e3f9d6d7866b9f1cf89c795725be1dcc42c93efa1da8a9d878c8"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/ptmbi8a.afm",
+      "bytes": 18070,
+      "sha256": "fbf522e9794a6854c71279284bffb51ad22be55b466b78054367b32ce607b34f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/ptmr8a.afm",
+      "bytes": 17942,
+      "sha256": "20472c59c9b32728c2c2482cc38a3a848326ce5c975209496adf6cd4f64d9c45"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/ptmri8a.afm",
+      "bytes": 18068,
+      "sha256": "e3d7d0320e5f20682e67bae073fdacb7230ae793efe5b3d3b3bc02ceaa5c1a99"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/putb8a.afm",
+      "bytes": 21532,
+      "sha256": "a8c6874dda64acd2fe9b80d6863a712424a6818902bf5a88ccb9457ccd2b978d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/putbi8a.afm",
+      "bytes": 21931,
+      "sha256": "83b015272893c5e329364ff57127e6620334f6e3547cf959c961afdc3d6f7009"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/putr8a.afm",
+      "bytes": 22148,
+      "sha256": "5d898d0b919081254064a4c861d61e364b04eb39cd9bd185ff44a6425ae2ab1d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/putri8a.afm",
+      "bytes": 21891,
+      "sha256": "8bb7d57be88bc8bb50c427c06b82317711feb9f70798c93b85b0861b94f1018e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/pzcmi8a.afm",
+      "bytes": 16250,
+      "sha256": "c32ba821611939ca17ad2975b4fccb9046a18a4ee41a2f752498feb641511b80"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/afm/pzdr.afm",
+      "bytes": 9467,
+      "sha256": "3328cb027cca61175005fa1fd56de4fe17f7d0cbea3a4a8bfff1b6da6439c70c"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/pdfcorefonts/Courier-Bold.afm",
+      "bytes": 15333,
+      "sha256": "b080c323e07cd956770b4988fe61c5213099ecf567dfb00860cbf50ab1d7e2c1"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/pdfcorefonts/Courier-BoldOblique.afm",
+      "bytes": 15399,
+      "sha256": "ce0eb54286c3dd853d5017c25e6be684135a14a9e8fb18fcb18d1bd91a607cbc"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/pdfcorefonts/Courier-Oblique.afm",
+      "bytes": 15441,
+      "sha256": "bd1426e63d6c4d4378862713d4f71567d3fd0d34d41e11337cf5ea514cd56611"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/pdfcorefonts/Courier.afm",
+      "bytes": 15335,
+      "sha256": "31d72adad79910126b22a5579ec9e179eee86674ecebe3fcff6f76916193af0e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/pdfcorefonts/Helvetica-Bold.afm",
+      "bytes": 69269,
+      "sha256": "8b697881c8ee617a177f6f2e2bbc88570b9fd2b9f0e89ecfc0f5507878f988fc"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/pdfcorefonts/Helvetica-BoldOblique.afm",
+      "bytes": 69365,
+      "sha256": "526e4eeaa2b5d435cbb7cba3ff42285a473ce132aa1caddb39b48a52cc10aaf6"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/pdfcorefonts/Helvetica-Oblique.afm",
+      "bytes": 74392,
+      "sha256": "8556038366f9da4aad6d5782ce68afdb96d6d7261da64652f8b5e519110dd91b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/pdfcorefonts/Helvetica.afm",
+      "bytes": 74292,
+      "sha256": "db772f2830fb6d000907791d8d26a12524d96943a9a739e520ee855c6b25c96f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/pdfcorefonts/readme.txt",
+      "bytes": 828,
+      "sha256": "311bfca694884d86006fb96de443b0f4359635921b95fc6c161bb94d013b7292"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/pdfcorefonts/Symbol.afm",
+      "bytes": 9740,
+      "sha256": "3f951aa17af8cb4aa1e1288c6b9baa8a30d3e990ebdbe8cf9a3d5acabcb9f771"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/pdfcorefonts/Times-Bold.afm",
+      "bytes": 64251,
+      "sha256": "7104e6af62c53f029013fb0641a81e31c98589c8f27b5ea6289b25b092c74321"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/pdfcorefonts/Times-BoldItalic.afm",
+      "bytes": 59642,
+      "sha256": "a7358e772726e91aa87015a001563926ad33dc5a7b2eea9680b34cc78aba385c"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/pdfcorefonts/Times-Italic.afm",
+      "bytes": 66328,
+      "sha256": "6cae69b92329193fd85082f0c89ad7a318df8fb5c939d7efe5343f88ab09473c"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/pdfcorefonts/Times-Roman.afm",
+      "bytes": 60460,
+      "sha256": "86136b527a5acee0c3283d56a6b68fc6a3d60982eb3bb0fb6cc54e83ecc8d77a"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/pdfcorefonts/ZapfDingbats.afm",
+      "bytes": 9527,
+      "sha256": "66e3a6b7d19c2a87e374eabc92a84f86d00884ec242f6ad3253999c408c56a40"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/cmb10.ttf",
+      "bytes": 25680,
+      "sha256": "074497b50c43ea57597181591f9893d38fc12a87e95104f5657fc2481f61a23a"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/cmex10.ttf",
+      "bytes": 21092,
+      "sha256": "af28f0c170723ac776a71bfa595aca09e98d15ae5c3d54ce19afd5619c96a905"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/cmmi10.ttf",
+      "bytes": 32560,
+      "sha256": "3092965b8811fd6a6765799664845181fc1dd1330b937f915808c485d316234d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/cmr10.ttf",
+      "bytes": 26348,
+      "sha256": "4dd9761b058c009db9b2145f55ee6617d093c273dd3d6c5b3e43ff6110fa9bf6"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/cmss10.ttf",
+      "bytes": 20376,
+      "sha256": "7df91a83d05b2e471ec638cb0b435a360a3c792b09fc42a7da67e91f2e79115a"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/cmsy10.ttf",
+      "bytes": 29396,
+      "sha256": "bb226ed932f3f100cd0e52f5e4912ee553b41b69e7bfdb8d3854db0eb6605232"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/cmtt10.ttf",
+      "bytes": 28136,
+      "sha256": "6211f09ae93599991afda970c24669dad1a77e253d915624fbf212f702f071d7"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/DejaVuSans-Bold.ttf",
+      "bytes": 704128,
+      "sha256": "b184b89e3c1075f22f6b71575b6fc20d4972b3cfd3b23322ca6fd596dcaef167"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/DejaVuSans-BoldOblique.ttf",
+      "bytes": 641720,
+      "sha256": "6edf0283160186af451cbee71e7b845f2e4cabf264bb992ce668c83c25465e6f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/DejaVuSans-Oblique.ttf",
+      "bytes": 633840,
+      "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf",
+      "bytes": 756072,
+      "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/DejaVuSansDisplay.ttf",
+      "bytes": 25712,
+      "sha256": "82099dcfba5aa868cdfc27451989525fe3292f737fb3c9e0328ce9cef59652f6"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/DejaVuSansMono-Bold.ttf",
+      "bytes": 331536,
+      "sha256": "baada9a5172fe20886251aff0433fc38461912d5daf07287e7bee56620a8da96"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/DejaVuSansMono-BoldOblique.ttf",
+      "bytes": 253116,
+      "sha256": "a69081c15c76c827e0a27a5a7f5c74b6135c843499955495ffa8c20d3a98288b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/DejaVuSansMono-Oblique.ttf",
+      "bytes": 251472,
+      "sha256": "28052813f7a709fc89f52d192dc995ef4f0fdc5c3d7b73a49d6849b1916d0cd0"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/DejaVuSansMono.ttf",
+      "bytes": 340240,
+      "sha256": "602ec86b8948cfcd956482fe64f94c36c867770149ef2f791d4613f443bcecb3"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/DejaVuSerif-Bold.ttf",
+      "bytes": 355692,
+      "sha256": "c3753f2ed6bc673f15846dc45addbeb3b9c872f32fb18fd53a21f1bef1ed7676"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/DejaVuSerif-BoldItalic.ttf",
+      "bytes": 347064,
+      "sha256": "d93efec7a9d2e826768d1a2ee95b95870e15e29599a84f3484af1de1cec2e181"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/DejaVuSerif-Italic.ttf",
+      "bytes": 345612,
+      "sha256": "3e7994fbc54fa10ce3352a42d548fadd7d9cadb69cb1109bc9d960f6dac57f04"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/DejaVuSerif.ttf",
+      "bytes": 379740,
+      "sha256": "107244956e9962b9e96faccdc551825e0ae0898ae13737133e1b921a2fd35ffa"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/DejaVuSerifDisplay.ttf",
+      "bytes": 14300,
+      "sha256": "2914f32e47c777c27be5677afae7db4de79f9e45de6fc9097d9949c23c14f7d5"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU",
+      "bytes": 4816,
+      "sha256": "d75938dec098f06f0ac3c00853065d94f020be1c3c62ef1dc2975ba15b4d9b0e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/LICENSE_STIX",
+      "bytes": 5476,
+      "sha256": "bab3d31dfef07f483624f2f65f2711e76065b8e7273278b1c071ede1041c9959"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/STIXGeneral.ttf",
+      "bytes": 448228,
+      "sha256": "167378031e2dddc6216d67819c9260e9a06ffc4c478e4e23cb98a6fd44b183c2"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/STIXGeneralBol.ttf",
+      "bytes": 237360,
+      "sha256": "e8533dc7083fa346bda1933d60ea4a83b67d0945bceaf1b3541f82b4a0e2c6a0"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/STIXGeneralBolIta.ttf",
+      "bytes": 181152,
+      "sha256": "98788fd4ba48dfbb2bd026c0e20a247a8b06c7372879628b7a6bb0d5bb09736c"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/STIXGeneralItalic.ttf",
+      "bytes": 175040,
+      "sha256": "6cfcb333d22b7c3c623bdfd40174f14c85c3d6731ca6166c1edc80140eae8527"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/STIXNonUni.ttf",
+      "bytes": 59108,
+      "sha256": "5256f7e021335ac4854d180f0e8bf198964ec2fc820176276e16aabc6537bb57"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/STIXNonUniBol.ttf",
+      "bytes": 30512,
+      "sha256": "5d106a5b78d1ffc30174553439b86257bfa45f088120cb3b4150a51dc4f9b60b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/STIXNonUniBolIta.ttf",
+      "bytes": 41272,
+      "sha256": "a5bdb60e76c37f6c90aa2ce8b5cdf0043a85182fe0dbb61c086262bc7f7e2def"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/STIXNonUniIta.ttf",
+      "bytes": 46752,
+      "sha256": "04cafda56881bf660865dab4e17e1cdc280be8d3cb50fae5eb8695d4de30f548"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/STIXSizFiveSymReg.ttf",
+      "bytes": 13656,
+      "sha256": "c18b87d60614a42baeb2a22d447e647fda7fb3a9940fef57dcbe51bd1b4a4b1b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/STIXSizFourSymBol.ttf",
+      "bytes": 12228,
+      "sha256": "c8d76f8d4a129ac64250b983ed256af4769b9dd1bd3f874f85ba0bd49a407f4b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/STIXSizFourSymReg.ttf",
+      "bytes": 15972,
+      "sha256": "fbdc553182f8ff5adc3bc16208aac27d1e0f69298ab40e3675d2c6ab0b5e8b5c"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/STIXSizOneSymBol.ttf",
+      "bytes": 12556,
+      "sha256": "7187b1ca8f2b65c76a325a5af5f345e5ad88a172d44d9b88be1d090f5429d22e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/STIXSizOneSymReg.ttf",
+      "bytes": 19760,
+      "sha256": "d256c7ce99ddcc998ef12e369a5921b33e4d6ef24b402687e4c71ced06510f37"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/STIXSizThreeSymBol.ttf",
+      "bytes": 12192,
+      "sha256": "dde05cf95b586e1414dc19f18b2a5f3ba780cc4bbc05d0efb4825215b912da86"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/STIXSizThreeSymReg.ttf",
+      "bytes": 15836,
+      "sha256": "5c548a0a9b5b11233cbb11ed5054805767326f0c614a377c756541caae9fdf0d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/STIXSizTwoSymBol.ttf",
+      "bytes": 12116,
+      "sha256": "3140981eb03466a162484fcf8c81a525980cbafefd694810a84ec3b6ede4ba8d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/fonts/ttf/STIXSizTwoSymReg.ttf",
+      "bytes": 15704,
+      "sha256": "fec7710ee130043b400e9bbd0b221743157bb08a80d93655042522523ab95029"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/back-symbolic.svg",
+      "bytes": 1532,
+      "sha256": "3a48ffadeb2c6647dee84c2ffe8ec6179b68739a9609e164436707436e417551"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/back.pdf",
+      "bytes": 1623,
+      "sha256": "651ec2268fdd01e08cf8a95a1afb2482d1d0c91b6b3c8a2573c4443a6728a899"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/back.png",
+      "bytes": 380,
+      "sha256": "1387467f81a7cf5c49d6fdad33280757460d4204a1ade0de540a5a31bfbbe265"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/back.svg",
+      "bytes": 1532,
+      "sha256": "3a48ffadeb2c6647dee84c2ffe8ec6179b68739a9609e164436707436e417551"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/back_large.png",
+      "bytes": 620,
+      "sha256": "f40ea151241eb3385838d13866e1f792f388b4cd097c356eead91fae89826ec4"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/filesave-symbolic.svg",
+      "bytes": 2049,
+      "sha256": "74c197bcb48e1cfbb8e24896819c7e07f332fed2d668fe89e8683125f2f8156d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/filesave.pdf",
+      "bytes": 1734,
+      "sha256": "3f510f3d5da0e74593b7c51a5feea41684d9335c55aa8e92d87e8527a65dd5e7"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/filesave.png",
+      "bytes": 458,
+      "sha256": "6fb72db9caccfc5da61be0f271379d1bf6bfcb8a47931dc5fb333b975f062e19"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/filesave.svg",
+      "bytes": 2049,
+      "sha256": "74c197bcb48e1cfbb8e24896819c7e07f332fed2d668fe89e8683125f2f8156d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/filesave_large.png",
+      "bytes": 720,
+      "sha256": "2cd6d10f9299dca7fb9dba7eb2dc7f6b5ffa5df18149651f0dda609a7ce846f9"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/forward-symbolic.svg",
+      "bytes": 1551,
+      "sha256": "90e88aab76b89a278c44b542c1005d38c4d1ad61b634e5ffe7eadb0051e97664"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/forward.pdf",
+      "bytes": 1630,
+      "sha256": "288a882f8608778dcb91c3b157f4d3e6ebf3d523fc939894354789980125315f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/forward.png",
+      "bytes": 357,
+      "sha256": "a4a6cb7a98068867b26364c2065f2cbe3be6ed9e024b78b2b05c5cab8191fb09"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/forward.svg",
+      "bytes": 1551,
+      "sha256": "90e88aab76b89a278c44b542c1005d38c4d1ad61b634e5ffe7eadb0051e97664"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/forward_large.png",
+      "bytes": 593,
+      "sha256": "dfa87b9bb0d90c7aa5ea491da4d3dc9328b62ca09eff1861c9abd6011cffda44"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/hand.pdf",
+      "bytes": 4172,
+      "sha256": "86ca7090d63dd7928f0fb00c5a7550b3b2c53ceb65723d155222eeefa74c69b4"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/hand.png",
+      "bytes": 979,
+      "sha256": "d9c7214444c629ad2160d294c672400709326171013ea272fd5a923e54f45b64"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/hand.svg",
+      "bytes": 4906,
+      "sha256": "871c41b5a91a54503b9a964e19a92fa3441471bdb1d3aae88de4b9827566cae7"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/help-symbolic.svg",
+      "bytes": 1890,
+      "sha256": "5d570572ecdc2f7490dcb8df49bb5d2d80e3a01e585248f68e4d8693cbda645f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/help.pdf",
+      "bytes": 1813,
+      "sha256": "09e13defc20c8b4616ce758a8c84f547c22b3f82a16744bbbac3d4beb79281c0"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/help.png",
+      "bytes": 472,
+      "sha256": "b38a50aea690d29cbc23bbdcf61bf7048dc33bfb64cbeed804ca5a1ee0430816"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/help.svg",
+      "bytes": 1890,
+      "sha256": "5d570572ecdc2f7490dcb8df49bb5d2d80e3a01e585248f68e4d8693cbda645f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/help_large.png",
+      "bytes": 747,
+      "sha256": "d48c04c967c64609e809633eafd0891c4a204c9543e67d5cf0b5d32b8009e111"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/home-symbolic.svg",
+      "bytes": 1911,
+      "sha256": "a6daeeb3c8793d94e2f5a8587e76b3fae67c3001c2afbd9a3de316e3c4c147d4"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/home.pdf",
+      "bytes": 1737,
+      "sha256": "7b47b4a48f9746d3e6bd4096d954ca2f50de62ed69bcf99451e4528046d69a29"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/home.png",
+      "bytes": 468,
+      "sha256": "21c15d00051aebf034aadf083b723ca78ae95e942002527c9dd04408287b0b5c"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/home.svg",
+      "bytes": 1911,
+      "sha256": "a6daeeb3c8793d94e2f5a8587e76b3fae67c3001c2afbd9a3de316e3c4c147d4"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/home_large.png",
+      "bytes": 790,
+      "sha256": "bb14b63b7b5638787589abbb09a555e1eae6209699d34ee26e6e59de2f245d88"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/matplotlib.pdf",
+      "bytes": 22852,
+      "sha256": "0644947fedb1a228fe7977e9576b7bcb5245286d730f582d57a6808375e2ff01"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/matplotlib.png",
+      "bytes": 1283,
+      "sha256": "c3c28b45855afafa146576b8d618096ae42ea288acdb77f73457dd73bda95186"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/matplotlib.svg",
+      "bytes": 62087,
+      "sha256": "4224c872a950c066953ed1ec124fafb66264d70c70652be28e1a817bf6fd5422"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/matplotlib_large.png",
+      "bytes": 3088,
+      "sha256": "125468b9ef60ad4aa4657267824fa7be1e0629fa6f278804ebd5abca309b5f95"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/move-symbolic.svg",
+      "bytes": 2529,
+      "sha256": "fee6a62e78d0db48b04ae29b77c26f4d7505691ab8db4e8cae9156bed12bafc2"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/move.pdf",
+      "bytes": 1867,
+      "sha256": "0979373c62bd58be6dfb927e1b65f94e5fa76fa95c12b4c14b9a148f64ade9a5"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/move.png",
+      "bytes": 481,
+      "sha256": "4e68d1e352334b3c466e1894715eb85f4cf1d818ebc5b587ddc48abe71b6bf37"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/move.svg",
+      "bytes": 2529,
+      "sha256": "fee6a62e78d0db48b04ae29b77c26f4d7505691ab8db4e8cae9156bed12bafc2"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/move_large.png",
+      "bytes": 767,
+      "sha256": "4a48f3da75bf453039b3fd20f3c81dab686b55b9ba0ce71f616e05bb8d859fd5"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/qt4_editor_options.pdf",
+      "bytes": 1568,
+      "sha256": "daabba195c81ac9bd51f1c9c850a095225cf63107295b1f68fdd109f2b57b3fc"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/qt4_editor_options.png",
+      "bytes": 380,
+      "sha256": "12bc908d0e61876770988c6dcc216230dd54e939ddd75a750837e01f96478cd3"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/qt4_editor_options.svg",
+      "bytes": 1264,
+      "sha256": "b1dacd231613f812ef277d004a76914393f1177481e35fa981d688253d0aa818"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/qt4_editor_options_large.png",
+      "bytes": 619,
+      "sha256": "f8f77ef55879688af73d96bc3ba19efc12e8e35922127a6691d0e3f1ad752646"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/subplots-symbolic.svg",
+      "bytes": 2150,
+      "sha256": "1aae1f0d24bdf51bf9adb47cfe77a757a8dc63956c28f01159e1fe059064f425"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/subplots.pdf",
+      "bytes": 1714,
+      "sha256": "434b323cc23912fb6033e084f985ca3a42fd7855006678ff5f6221a23e91e29e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/subplots.png",
+      "bytes": 445,
+      "sha256": "3147c222dab7ff2cdbf724627863a09699f463be21f0803b9b98bbd01eb78917"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/subplots.svg",
+      "bytes": 2150,
+      "sha256": "1aae1f0d24bdf51bf9adb47cfe77a757a8dc63956c28f01159e1fe059064f425"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/subplots_large.png",
+      "bytes": 662,
+      "sha256": "11dbbd4b054c4045c9679a205397325bb54b7305c976175ff84b71c66c5d908b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/zoom_to_rect-symbolic.svg",
+      "bytes": 1499,
+      "sha256": "b8c99d1a43b8dd91e57b392989e477fcc8aa944739bd139f7d10ce858e2cc66e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/zoom_to_rect.pdf",
+      "bytes": 1609,
+      "sha256": "484bcf736e207d946997e747bfb9f1f0a9313f253ae8aab8ce0413bc6166f4a0"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/zoom_to_rect.png",
+      "bytes": 530,
+      "sha256": "68dcf741906b220c6ef44f9f15f690c1e095362b46b83505a02dbb7b9354d8be"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/zoom_to_rect.svg",
+      "bytes": 1499,
+      "sha256": "b8c99d1a43b8dd91e57b392989e477fcc8aa944739bd139f7d10ce858e2cc66e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/images/zoom_to_rect_large.png",
+      "bytes": 1016,
+      "sha256": "57aa64c669ba570144c5d83f3c425674adfb1c1ee4ddc13f728acb6bb45b50c9"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/kpsewhich.lua",
+      "bytes": 139,
+      "sha256": "45dc986819c12f2dcdb01e5cd91e451ab2aef95f9605c6629b6e0d5a296c4dfc"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/matplotlibrc",
+      "bytes": 44226,
+      "sha256": "da13b0e06e583117b135c5a6713fdda20a309a8ba2fc07d839f56f18ce9a3c73"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/plot_directive/plot_directive.css",
+      "bytes": 318,
+      "sha256": "bad489d68113cf4506e800bd854d77e09fc963bf043628ea3195cdd0930151f9"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/sample_data/axes_grid/bivariate_normal.npy",
+      "bytes": 1880,
+      "sha256": "0e9599f6e74087aa2ca58aa77846b6ec3e8491180e445c07a2c69c65756ef7c5"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/sample_data/data_x_x2_x3.csv",
+      "bytes": 132,
+      "sha256": "034494ddbb8e506853f8d23fe8b43aa7bd1f152214de22c5760cefceb291e921"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/sample_data/eeg.dat",
+      "bytes": 25600,
+      "sha256": "28656316df0004acfba7a5d98ab35f7314933a918636ec80f09604ad128b4417"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/sample_data/embedding_in_wx3.xrc",
+      "bytes": 2186,
+      "sha256": "714a95c39bc31cd499a1a3b827479b6547f94ab24fdfaefbe5a6eced1f417258"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/sample_data/goog.npz",
+      "bytes": 22845,
+      "sha256": "400917cf30e6b664f7b0da93d7c745860d3aa9008da8b7f160d2dd12e6a318b1"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/sample_data/grace_hopper.jpg",
+      "bytes": 61306,
+      "sha256": "a8ca6d734765703b09728ab47fe59f473d93ae3967fc24c7c0288c3c7adb7130"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/sample_data/jacksboro_fault_dem.npz",
+      "bytes": 174061,
+      "sha256": "d493f50a33e82a4420494c54d1fca1539d177bdc27ab190bc5fe6e92f62fb637"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/sample_data/logo2.png",
+      "bytes": 22279,
+      "sha256": "0d7371e055decaac47cb6e809af3442e9c1ecd02f1c1e2d063d1cfee4b4a21d7"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/sample_data/membrane.dat",
+      "bytes": 48000,
+      "sha256": "ab795b429201a5bb575c6370d5e17090dfcfc317431aa9382f8e881366f43357"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/sample_data/Minduka_Present_Blue_Pack.png",
+      "bytes": 13634,
+      "sha256": "5e72868826a7a4329a950e5a9efa393594807833fb7f27e5cd001a8afb9cd081"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/sample_data/msft.csv",
+      "bytes": 3211,
+      "sha256": "180aca6f43b70e029946c29d25fea55f7acc49ff8f09e908881a0b35d805ecc9"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/sample_data/README.txt",
+      "bytes": 128,
+      "sha256": "001cf5f5504a7c67b0758dfd4089c6f5071c827d4c4d85776d3e4f87b4c2cb66"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/sample_data/s1045.ima.gz",
+      "bytes": 33229,
+      "sha256": "32b424d64f62b7e71cb24d29fd53938ad5664d608055a67ab2b2af4369f8b89e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/sample_data/Stocks.csv",
+      "bytes": 67924,
+      "sha256": "ef6f3bf1a64d5c6c5de702ef154c3fae78fe9df83882ab6bb9c6638bec3cdf47"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/sample_data/topobathy.npz",
+      "bytes": 45224,
+      "sha256": "0244e03291702df45024dcb5cacbc4f3d4cb30d72dfa7fd371c4ac61c42b4fbf"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/bmh.mplstyle",
+      "bytes": 712,
+      "sha256": "f8a6e1688f39f412131c8a3251921fa500e37dc9202c0943012ff274ab26ea67"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/classic.mplstyle",
+      "bytes": 24670,
+      "sha256": "d68e5be3b543fd1219bf7ba79c6f469b6b5ba6b4ef39e3465ccf21242986b982"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/dark_background.mplstyle",
+      "bytes": 607,
+      "sha256": "1b34810f4ea3be54583aabbb0f96796b9c76e65f499d382d39b9fb4b80fdcee8"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/fast.mplstyle",
+      "bytes": 288,
+      "sha256": "c936b66042083fdc62e55fc6d29daf4a5c6086e84dc23462f603c408cc724623"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/fivethirtyeight.mplstyle",
+      "bytes": 780,
+      "sha256": "21c06dd83483cfd0adbb20a2b3d259b53dcdaa887a2d53be741eba03139b51c0"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/ggplot.mplstyle",
+      "bytes": 956,
+      "sha256": "bb6a0f1cc2d616d65ca488c7936b308b636bb783609c4b687f9971730334443d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/grayscale.mplstyle",
+      "bytes": 526,
+      "sha256": "2822e0fa95e99ecf5c9ca0d728dd961fa995e35387fba71b4fee73290a2d49dc"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/petroff10.mplstyle",
+      "bytes": 298,
+      "sha256": "423ee93db1e1dcbdb991db0fb75ca9c2f291ddd3f3b8eac5cf34133f731f8a58"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/seaborn-v0_8-bright.mplstyle",
+      "bytes": 144,
+      "sha256": "a43aa7dfe354c952ef95f918b3c9fc1f3359be6b2554c0a191e1fe1ed66e2487"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/seaborn-v0_8-colorblind.mplstyle",
+      "bytes": 148,
+      "sha256": "7824b3163e7fdaf47a9f9aaed6b1c4e3ac2f49519971d56acfce68bf8d19b07f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/seaborn-v0_8-dark-palette.mplstyle",
+      "bytes": 142,
+      "sha256": "a7900128d407446edb9381d7a8c42b4418c3971180a374425c775098fee0f8d8"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/seaborn-v0_8-dark.mplstyle",
+      "bytes": 667,
+      "sha256": "238c50ef9bc4e7ff57e24d1c3438aa8619c5dce72b676c653d7f0b97b3829281"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/seaborn-v0_8-darkgrid.mplstyle",
+      "bytes": 670,
+      "sha256": "d9b5ce4b34b98263f3441ad19b3556ca183fed9681450eadffe3be711bb26680"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/seaborn-v0_8-deep.mplstyle",
+      "bytes": 142,
+      "sha256": "e3874b7178e346047eeb26a8a60191227695833de393c5495504db048731441d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/seaborn-v0_8-muted.mplstyle",
+      "bytes": 143,
+      "sha256": "4f8a378efa8a0ff2265c3929eba5c5395ff1ac1545528949537e090c59355e49"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/seaborn-v0_8-notebook.mplstyle",
+      "bytes": 382,
+      "sha256": "3dcbd941b62b0dd76e72b3656af04f990d60da68a78a8ffd1a4514151760b683"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/seaborn-v0_8-paper.mplstyle",
+      "bytes": 393,
+      "sha256": "9f499ba14a760b852cab68fab4d59cbb84d9fd84f8fa42a0ad83b4b7eaf3d72c"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/seaborn-v0_8-pastel.mplstyle",
+      "bytes": 144,
+      "sha256": "f2757ca91a5b52b9c565ec84e95710d6846e64f2e29765bbe0cd94dfb0cd30e1"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/seaborn-v0_8-poster.mplstyle",
+      "bytes": 403,
+      "sha256": "75468aa931383117d4ab6ad65576dba2eee4cc3ed9f4f13d2a8f1a5cbcdaf090"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/seaborn-v0_8-talk.mplstyle",
+      "bytes": 403,
+      "sha256": "ec59c168111d5816e77139bafc447e11055afdb66053b7677207b3f9ecfc47be"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/seaborn-v0_8-ticks.mplstyle",
+      "bytes": 665,
+      "sha256": "0884d9999154169e3430ad8ecfcb48f1aed64680a2cd053d678275ef66167d6c"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/seaborn-v0_8-white.mplstyle",
+      "bytes": 665,
+      "sha256": "5a327a2c453aae50b052e813a1ac1c8806ca3fda044451ebf6b7c5954add4f1d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/seaborn-v0_8-whitegrid.mplstyle",
+      "bytes": 664,
+      "sha256": "79ce018ec37398ebc7a6d709de674fc542c5dd2d7f535114a1cbaa7c8a70f8d9"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/seaborn-v0_8.mplstyle",
+      "bytes": 1130,
+      "sha256": "fd7bbaa972b38b86f71b2982381d5bd7eca429343cc610e5899f1ecc7193880b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/Solarize_Light2.mplstyle",
+      "bytes": 1257,
+      "sha256": "6b2b4e9b8793fd23efb3b1c2dbc658e06ba478de38abe484d0910c091f2454e9"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/tableau-colorblind10.mplstyle",
+      "bytes": 190,
+      "sha256": "06c8ab6557752e63d64f8b41233ea5a193e365c227a10ac819f0bbaefcea989c"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/_classic_test_patch.mplstyle",
+      "bytes": 167,
+      "sha256": "8a8a47a4c68cde29bf00ad9a8871ae3360ca3398bd29cf38bfa35012849bd744"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/_mpl-gallery-nogrid.mplstyle",
+      "bytes": 489,
+      "sha256": "d5538bdd44aa0fa8ae190692ca7360d50872530bca2e790bc9429d6c13279ea8"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/mpl-data/stylelib/_mpl-gallery.mplstyle",
+      "bytes": 504,
+      "sha256": "30dfaae7d0a20ea1d707cc45297c7309b2496c998d0e105ef650c9240a0c4cf0"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/_c_internal_utils.cp310-win_amd64.pyd",
+      "bytes": 157696,
+      "sha256": "87dd1c3c202fd5be4438702fc1f99258708d19d966d6d3cb560f6d58a1b50dbe"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/_image.cp310-win_amd64.pyd",
+      "bytes": 356352,
+      "sha256": "83ffc29dc2561e7a66bcd1fc06e2b3d53c33508b23266a99f8ee8c301ad0c365"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/_path.cp310-win_amd64.pyd",
+      "bytes": 316928,
+      "sha256": "0627afdf53f4d81c5c745406ef7e9b59290f2baabbf55b76e04b09fc71727214"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/_qhull.cp310-win_amd64.pyd",
+      "bytes": 599552,
+      "sha256": "a1cd4474ff924ac2111762c9471e6c97c7702c4b2fe9c6e0bbd48d2e34309cde"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/matplotlib/_tri.cp310-win_amd64.pyd",
+      "bytes": 291840,
+      "sha256": "f206b05c85416b83f0af2d1354a45e81b406d9c7d6d7e6f82537c2e80dc5eeee"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/MSVCP140.dll",
+      "bytes": 557648,
+      "sha256": "8f141b4454fa78db34bc1f28c571b4da0e00cd2c43f7ad0e282f313036826aae"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy/fft/_pocketfft_umath.cp310-win_amd64.pyd",
+      "bytes": 279040,
+      "sha256": "ea2928ce8515cf79a3528c61e808417367f4b5863d9ae14c85349452ea0e90d6"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy/linalg/_umath_linalg.cp310-win_amd64.pyd",
+      "bytes": 108032,
+      "sha256": "16c72b5b018f84efbdd2c1d4469faeb643efd513fa7ed2c0dd4bd4cbf6c66f37"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy/random/bit_generator.cp310-win_amd64.pyd",
+      "bytes": 164864,
+      "sha256": "5788e8dc719f6696dbd7da364581cf4dacf90b245b55e8a14c2a83bb1cb3b024"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy/random/mtrand.cp310-win_amd64.pyd",
+      "bytes": 607744,
+      "sha256": "dff8f1ede212e69ee301329b44134a5aabcc927a1c2ff33412aa8cb0ae9b2b7d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy/random/_bounded_integers.cp310-win_amd64.pyd",
+      "bytes": 230912,
+      "sha256": "a49b9934184b430fc0d28349ca1e334fe4399b32186276708af2f7f993b067f3"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy/random/_common.cp310-win_amd64.pyd",
+      "bytes": 155648,
+      "sha256": "53316e831a32ec3f824c7f4c6fdfcef45180d7878a71d3581f642b217de0683d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy/random/_generator.cp310-win_amd64.pyd",
+      "bytes": 714240,
+      "sha256": "d16e40973d57dda880218e262bafa68bb54c96abd360caaa9844e6ede8902266"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy/random/_mt19937.cp310-win_amd64.pyd",
+      "bytes": 83456,
+      "sha256": "dccbde9f33e2376174f50f253a829766466ba4211006afb653ce5629e33a3427"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy/random/_pcg64.cp310-win_amd64.pyd",
+      "bytes": 93696,
+      "sha256": "034199c62a540b8d4d7277bb9cfa3318b7a5e0f9be49109c3e00b39ba7cc3005"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy/random/_philox.cp310-win_amd64.pyd",
+      "bytes": 77824,
+      "sha256": "38772c797373ea8385b085c8b78ae9fba6b0f9aace90d2b3124e55f5eac897fa"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy/random/_sfc64.cp310-win_amd64.pyd",
+      "bytes": 59904,
+      "sha256": "7ae5e4bf82eae5bfd775c7bf990eb32597db6d8c316ed60756f13395bf7e13b4"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy/_core/_multiarray_tests.cp310-win_amd64.pyd",
+      "bytes": 62976,
+      "sha256": "98c097b892d271a983a3fd7882b6678af1596e3eec83a95b8b858d51872dfd07"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy/_core/_multiarray_umath.cp310-win_amd64.pyd",
+      "bytes": 4170752,
+      "sha256": "483f5a560d2a12185dc9cf232c7c234dd68359bd6322282e501007964cd1cab6"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy-2.2.6.dist-info/DELVEWHEEL",
+      "bytes": 446,
+      "sha256": "6aa11c8c00177b054c688de1ec9fd68889929215fc463f18fb649cd73c27c1ef"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy-2.2.6.dist-info/entry_points.txt",
+      "bytes": 172,
+      "sha256": "e265c336124343d187a8c05e449f01dcf962c531669171aa537455b9a736d2ad"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy-2.2.6.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy-2.2.6.dist-info/LICENSE.txt",
+      "bytes": 47709,
+      "sha256": "14256cc3a2c9d32ac284da96b937feb44f72dd90bee2317ac3020166846ad99d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy-2.2.6.dist-info/METADATA",
+      "bytes": 60844,
+      "sha256": "229f3544b02805e0f6a12030e155d8a45fd3a4100b3291574175e6a76f20e1e1"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy-2.2.6.dist-info/RECORD",
+      "bytes": 125718,
+      "sha256": "f7d4fb91f356b8de5258face1ebb783b01f1083184e9ca0125ee58b1b264208c"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy-2.2.6.dist-info/REQUESTED",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy-2.2.6.dist-info/WHEEL",
+      "bytes": 85,
+      "sha256": "d67213f1b394ddd044b4ed4e1cd530d4f07bb35ec91fdb4043ddd22ea53d24d3"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy.libs/libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+      "bytes": 20390912,
+      "sha256": "6547e9fb966e9773caee2755e91a8bf4d6f3a2f0eebf9646b0158f8675ea4ab5"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/numpy.libs/msvcp140-263139962577ecda4cd9469ca360a746.dll",
+      "bytes": 575056,
+      "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PIL/_avif.cp310-win_amd64.pyd",
+      "bytes": 7893504,
+      "sha256": "df0c617422668f1b1b5eece35a0689183942402a16632689d60c3d6488679bc8"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PIL/_imaging.cp310-win_amd64.pyd",
+      "bytes": 2632192,
+      "sha256": "16a7c881fd3624c8428078ce24460861e91fc5cc43de1b3614dc2531fe327e2e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PIL/_imagingcms.cp310-win_amd64.pyd",
+      "bytes": 273408,
+      "sha256": "c92c55b43a774b8787a040afdd70c1c086daad5780c73efb35b029c219a03d5f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PIL/_imagingmath.cp310-win_amd64.pyd",
+      "bytes": 21504,
+      "sha256": "91dbb83922daaa0a601b8a8282be60ebf7633a5b743565c3b579fcafda9b9094"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PIL/_imagingtk.cp310-win_amd64.pyd",
+      "bytes": 14848,
+      "sha256": "832f6a7f22092fdc7962842170ebadd6ab844dc1f7b4d5582cdf547217ab00be"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PIL/_webp.cp310-win_amd64.pyd",
+      "bytes": 416256,
+      "sha256": "b2b263bd00abe0c1c120efca36f8050c161ce6dbbdb20bf940cc874cae01bac2"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyexpat.pyd",
+      "bytes": 68936,
+      "sha256": "4c20542ed701da868e1808addc265d97282c23ea83b97820f7f4993f1892f1a1"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CC-BY license - applies to CET color map data.txt",
+      "bytes": 14990,
+      "sha256": "c97deeeca4ae375a0334bc7f7af5f707aabfcec959c53c783b9f8771d28fd5b3"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CC0 legal code - applies to virids, magma, plasma, inferno and cividis.txt",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-C1.csv",
+      "bytes": 4608,
+      "sha256": "0cf833d685948beeb1fb8dc127168a52d0c7cb5d30fe498f8f56a9caf460ff84"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-C1s.csv",
+      "bytes": 4608,
+      "sha256": "9399ea1383853bda8da62e76df196c4e90975879b3670c5249362643a5d7640c"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-C2.csv",
+      "bytes": 4608,
+      "sha256": "febf563069d6e4269cfede2dc0ecbeed98497d5f26e102b92bec5d9439df1bb9"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-C2s.csv",
+      "bytes": 4608,
+      "sha256": "e87fcd0edfe45feb1196f06b33d4800ba4874c866bd4b35e966572f13393c614"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-C3.csv",
+      "bytes": 4608,
+      "sha256": "6ed875306a0e95e553c432e8da4b4c0c6823e0702254cfcf2cd08a85476d7246"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-C3s.csv",
+      "bytes": 4608,
+      "sha256": "05da5e1f0deae65dd41724a76106a03d86d758f9b1b22ff870467ecf2dee495e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-C4.csv",
+      "bytes": 4608,
+      "sha256": "722d0bdb474c4bea027f4dcb74514b49c8b72319684a9f5f312878af7b4f84e0"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-C4s.csv",
+      "bytes": 4608,
+      "sha256": "2e5b95aec4ed4145fb9091674f133aa02c6142f7c5df3630b630183934431daf"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-C5.csv",
+      "bytes": 4608,
+      "sha256": "335d0d1110b23bf8660718cc7674c380aebf25ddb75a9f31c63c1ebe386f7432"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-C5s.csv",
+      "bytes": 4608,
+      "sha256": "737d861bdd525878dd11c1fd9fd5e64a778c380bb1c13b8c3f8fca9d6b1d169b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-C6.csv",
+      "bytes": 4608,
+      "sha256": "fdb70885bcc8118c6942b33d0ec48069c257f4dc3e86c0df08bd46a770c585d4"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-C6s.csv",
+      "bytes": 4608,
+      "sha256": "3aab9f4234fdac4b9cb56e826135323ed290f41d3ccb7947b4c529d2f4973666"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-C7.csv",
+      "bytes": 4608,
+      "sha256": "5de530f2ec296bf5c5aa0da4c2901a4364eb617bf0760cd6aa481e4278dec1d2"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-C7s.csv",
+      "bytes": 4608,
+      "sha256": "98b5d143745f7265badcf9310c4919151fde34af87d9ed505d55f6e1bd3b9e32"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-CBC1.csv",
+      "bytes": 4608,
+      "sha256": "6b31dc2f6ca91d6f0570701e7f8100bc016f79910d2225611392ef3f2bf9f2d0"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-CBC2.csv",
+      "bytes": 4608,
+      "sha256": "c06321d13124abcc796879158c178e6bfbd9418108703a7f9d8386f5a4fd8b65"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-CBD1.csv",
+      "bytes": 4608,
+      "sha256": "8d5599983f1fff6ea998583134be4901a2608835e54ee79ad202395cb66bf094"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-CBL1.csv",
+      "bytes": 4608,
+      "sha256": "a9ba0593924d432cc9baed3e722f540f216b59be25970309dc35af4bdb3a65ac"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-CBL2.csv",
+      "bytes": 4608,
+      "sha256": "1127c78e60fda573857596275ff620cd3377ab32cc1f9bc1f362839eee03065c"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-CBTC1.csv",
+      "bytes": 4608,
+      "sha256": "3d5f95a169bf4c4ac1edacaad7fcfa1ed1925838e5fb8b7916ec978bff2c65b5"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-CBTC2.csv",
+      "bytes": 4608,
+      "sha256": "7cf2ea2c88b5e0755e847e3a9c55dc9a8b8992f236a3e144b2cf160542e3ca27"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-CBTD1.csv",
+      "bytes": 4608,
+      "sha256": "a02efee5a9cc5547f6a43befc7e665f34e7420037b24fb86ce67a5bf10246846"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-CBTL1.csv",
+      "bytes": 4608,
+      "sha256": "f5c5fc3329f148f3bbfda39326e02283873838a550e26e307ffdcb04f08f1bd4"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-CBTL2.csv",
+      "bytes": 4608,
+      "sha256": "8dd9aa7aa4741ea6bb899ce20a42232d126fd550605a14add65b25d2acfaf0b3"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-D1.csv",
+      "bytes": 4608,
+      "sha256": "6d9e95d519fbc38406a930200122cf6e9cf1ea13f87e2bc130c0d38eed860225"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-D10.csv",
+      "bytes": 4608,
+      "sha256": "fb7e2e3e45762ff44354c3e900706badb5dc632a5cbde8d76afe0ccad4d04c68"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-D11.csv",
+      "bytes": 4608,
+      "sha256": "5ca2abb3d12970bbaf42567558a944e4e3e17fda90e716fca2db341377b2662d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-D12.csv",
+      "bytes": 4608,
+      "sha256": "261a7d49f3f21cf8fc3648c3df83ffaf027f845ff1f52446bfa753361f539538"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-D13.csv",
+      "bytes": 4608,
+      "sha256": "1827af6cac95b989ce4b13f2005e96fdbd893b383e28be3ad925e0c834e3de67"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-D1A.csv",
+      "bytes": 4608,
+      "sha256": "2aed54d9a6985d26e7c1e3fb6437b4ff748e44064e02409284bd16881f065f0e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-D2.csv",
+      "bytes": 4608,
+      "sha256": "3c01c0a602d1d819028fedf014b89baccf52560fa6df4d84b64a6189895fd34f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-D3.csv",
+      "bytes": 4608,
+      "sha256": "17cf552789553d15dc86ceb7665c3fa8aec4f46391271a648c0c855d7be948ee"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-D4.csv",
+      "bytes": 4608,
+      "sha256": "78cf96e69a09fed564be0abe19b288dde03ec3a4d6410141dec70f86469445c8"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-D6.csv",
+      "bytes": 4608,
+      "sha256": "b96adc4f56bb84e6560d26480242b92784a8247c88ba392a538974580919b9eb"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-D7.csv",
+      "bytes": 4608,
+      "sha256": "89be1bcdcf76a08f5ef772b808e4878ceed47f23d96d77cb25442a517d9d306b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-D8.csv",
+      "bytes": 4608,
+      "sha256": "79c510dd16fd5c2190167b73201b27006acbe4e69eefc7b502549373c22c2314"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-D9.csv",
+      "bytes": 4608,
+      "sha256": "11684285c79d3ad272bc58b97bac3fe0b923a48e2c35b0a10d0468fc9517554c"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-I1.csv",
+      "bytes": 4608,
+      "sha256": "18140fa089ffe5284d431db4197310048cbc058d7067d99f70b0aac92d3f5a0b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-I2.csv",
+      "bytes": 4608,
+      "sha256": "721d7f09d65e60f2ec8dc21def17d82b03b774d649ff9a2b61c6ee09c7498d2b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-I3.csv",
+      "bytes": 4608,
+      "sha256": "d59a80fbedaae96a4ad091be1f49034386058d092c32f861d256ec9212d652fb"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-L1.csv",
+      "bytes": 4608,
+      "sha256": "4b5e7907db8c36ad4a14e040b9eb28cc6555d81a9b51ba3a845bd184db36a502"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-L10.csv",
+      "bytes": 4608,
+      "sha256": "18c265d68d51c82f0b58d7470230c4af557bac023c303059e4d756152009b400"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-L11.csv",
+      "bytes": 4608,
+      "sha256": "fa9e2d74146e07034e1e94916fedeada96ce52289731fdcbbbec2a27af17189e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-L12.csv",
+      "bytes": 4608,
+      "sha256": "4b71b9571043c1bb13413727ba848224b9adf481ee475b4d67ae03f6327c39d4"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-L13.csv",
+      "bytes": 4608,
+      "sha256": "81c6bb17e226abd96ec3a68505e8d8402996ff45772291cf1473e74c7e69b720"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-L14.csv",
+      "bytes": 4608,
+      "sha256": "de6412be061c84db212b90d6cb53b2d8f8d8fb0bac3080bac8090f7ea1d6e262"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-L15.csv",
+      "bytes": 4608,
+      "sha256": "fc962c7872b3b84e0164e4ce9f53e7b49041b5baa5a8522e0a871198a1dc09ec"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-L16.csv",
+      "bytes": 4608,
+      "sha256": "2d7169ab373b5663e045c98740f385c592ebd80802bb03f235290ee876c3d4f2"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-L17.csv",
+      "bytes": 4608,
+      "sha256": "8686a323768b9c4c61a36904d5aaae6e84ffd323644924f7322654f2b527cdc1"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-L18.csv",
+      "bytes": 4608,
+      "sha256": "027ac23e5db0381f54656675967e42bb9d355f0e8c4ef96e4b1754e08b1d81cf"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-L19.csv",
+      "bytes": 4608,
+      "sha256": "ab2e014a187dd25c1de644d36dcc9fa6fb0ffb09e847682db9eeec23df2ed521"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-L2.csv",
+      "bytes": 4608,
+      "sha256": "60d81a427bc99948bd9228f8c307422670478d5f51f68cbec64a79bf6fc2438e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-L3.csv",
+      "bytes": 4608,
+      "sha256": "e5db155b5989874acc35cad37a4d06072719b5486d5901529db67a9b142518d4"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-L4.csv",
+      "bytes": 4608,
+      "sha256": "ba68e9180ec56318568d94fe16174409bbd8d6c8a31f8907d95ddf1996ba0ed6"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-L5.csv",
+      "bytes": 4608,
+      "sha256": "849961eb5e8fafda1d39044892940c6f5d38467fd946467663689652fab413ab"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-L6.csv",
+      "bytes": 4608,
+      "sha256": "c9dd62d5ac1b74ab2494da51ef28d3882dcc9d10d0d65ef55a9da02d23cb5a5b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-L7.csv",
+      "bytes": 4608,
+      "sha256": "61feee4bd6a3dfd3c8176e75c5ba2ec17173fdc1cecaa6ee2b0a86b4294bd321"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-L8.csv",
+      "bytes": 4608,
+      "sha256": "98ff1cc155267932a2cd296304dae352b0db1beccd368370a0353781c1647e6d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-L9.csv",
+      "bytes": 4608,
+      "sha256": "2b5dd9aeb5f94535350dc9e2584dda347eaf06730ea53e86a7def39711337198"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-R1.csv",
+      "bytes": 4608,
+      "sha256": "c2831d712c124d67e5fb76ed8724cd3756d7d5de7e77727d21284b4ff3e67679"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-R2.csv",
+      "bytes": 4608,
+      "sha256": "84c5af31b2956bc6e4565b5117152df55c210ebf7f8c3c8246d7369b0c26ba34"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-R3.csv",
+      "bytes": 4608,
+      "sha256": "2b06d5e3d7745d6bc8bced427107cfa95ca639425399604ba40e5140abd92f42"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/CET-R4.csv",
+      "bytes": 4608,
+      "sha256": "6c385a3ce556e00e8f1f7cfbe6df441d1a38817cd97190da0038e4e956a95d65"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/cividis.csv",
+      "bytes": 7412,
+      "sha256": "67facd273869f358d95badc1e86c133c16766b3b3956eab9948c88ffd668e324"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/inferno.csv",
+      "bytes": 7574,
+      "sha256": "f870d1de7990128bfee25f460f2ed9e50f8113f696ccc83c1c847aa51ea39397"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/magma.csv",
+      "bytes": 7574,
+      "sha256": "93a7da31fd8f8639def34a393fe0b338ea3fdfffc0af9c0a919df4ab9fd162d5"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/PAL-relaxed.hex",
+      "bytes": 284,
+      "sha256": "e610b30a33be055ba77d6ba8498804bb1f338baf083513fae83f79410ca99bae"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/PAL-relaxed_bright.hex",
+      "bytes": 284,
+      "sha256": "f2efbbc8d0e283f100a6b81b6f378ccc26e81ec7bf92d5d58f754a4944736f8c"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/plasma.csv",
+      "bytes": 7574,
+      "sha256": "274e5bbde97524013ccca560532e4bda9c427bca2b8d143a0910adf46772c594"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/turbo.csv",
+      "bytes": 6401,
+      "sha256": "0a0d40a4b27a72273aa7dbaf4986b3f66dbfdf3df240c4bb338df4beff51e5e5"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/colors/maps/viridis.csv",
+      "bytes": 7574,
+      "sha256": "e85975c3f057d63f50c7d5554c62839c23b64675a661fc4610aa826d074dd595"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/icons/auto.png",
+      "bytes": 1022,
+      "sha256": "35364e48b4c021dfa0da77a3b70f61cc4c3db0e7760d1e291c760c985e92d3bb"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/icons/ctrl.png",
+      "bytes": 934,
+      "sha256": "d6cc7edb118cef298ccb01382a7a7eddbf505133dab238ce7ce587841314a674"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/icons/default.png",
+      "bytes": 810,
+      "sha256": "ce1d049d0ec06a791c3fd5717a27c76cecefd7a8d19446c15002fcb05211d23a"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/icons/icons.svg",
+      "bytes": 6376,
+      "sha256": "06764b4f4fcd5b4d4c1e0f30ae06949935ab71a346e3b2a4bcf5992d1f3dd02f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/icons/invisibleEye.svg",
+      "bytes": 3173,
+      "sha256": "8e51a2f64594e50d0a750edcb24609d34bac0a5657d7e2446196ca7f8bb80cb0"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/icons/lock.png",
+      "bytes": 913,
+      "sha256": "3a4a82f66a87f58d821f85e8e914e92ba6b5134dbf322dc6d660563a93be486b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/icons/peegee/peegee.svg",
+      "bytes": 40779,
+      "sha256": "c5f109773bb4c846b7c8cd912c8c8e8735196cf6c88c483ca58e6e03f1617995"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/icons/peegee/peegee_128px.png",
+      "bytes": 19493,
+      "sha256": "96ae11498f19642a209986694f957846528d21e61fd82d03f40c68aa482026d3"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/icons/peegee/peegee_128px@2x.png",
+      "bytes": 53992,
+      "sha256": "e503b51a722bf252fb06b9cb7a6e2193904c5f5f9c629cfc446bb8ed1c5dca85"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/icons/peegee/peegee_192px.png",
+      "bytes": 35935,
+      "sha256": "1c0674057230a007212a2fd8aacd87f4b581ba8343f8921878f8741872887f00"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/icons/peegee/peegee_256px.png",
+      "bytes": 53992,
+      "sha256": "e503b51a722bf252fb06b9cb7a6e2193904c5f5f9c629cfc446bb8ed1c5dca85"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/icons/peegee/peegee_256px@2x.png",
+      "bytes": 151804,
+      "sha256": "b3616d1b372e86577d68dafda692ed555406f24259d0b7311ddc9ca8ff6fec3b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/icons/peegee/peegee_512px.png",
+      "bytes": 151804,
+      "sha256": "b3616d1b372e86577d68dafda692ed555406f24259d0b7311ddc9ca8ff6fec3b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/icons/peegee/peegee_512px@2x.png",
+      "bytes": 461538,
+      "sha256": "6b020c36877345b8a7469cbcf778b88a595d65b0c4b2de561776448da5be5d0e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/Qt/QtCore/__init__.pyi",
+      "bytes": 225,
+      "sha256": "c4804c8cbb4ea789a6c0ed0f67fe91e572f77f3c6cc4b56153bce9c19082aeb6"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/Qt/QtGui/__init__.pyi",
+      "bytes": 185,
+      "sha256": "36c68edefd2bc25fa51c16df2f2a19b2ff06b06996fb210afa813f5200f29e5d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/Qt/QtSvg.pyi",
+      "bytes": 185,
+      "sha256": "4864e8beed8fc49c42d3011870a9ba4820fe2a0ec77c0e0f289a6970c2a672bc"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/Qt/QtTest.pyi",
+      "bytes": 189,
+      "sha256": "154c5b2440e3e9d37de7895e1b199b6d2cab0b502379e5794545ec18165efef7"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/Qt/QtWidgets/__init__.pyi",
+      "bytes": 201,
+      "sha256": "9be0c4cbd6c1841e8723ffef518cb2befb509b7d047bb6cee56388e574beaa61"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/pyqtgraph/Qt/__init__.pyi",
+      "bytes": 490,
+      "sha256": "3654f830c0bf52783c9ea08ca3b3dbe798a79008b38fd2b830f6451c49301dbc"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/MSVCP140.dll",
+      "bytes": 549176,
+      "sha256": "708dd7bbc7bd23bce9e93f7837a70c2dd7ad55cff43801e92c0f7fcd7dda47cd"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/MSVCP140_1.dll",
+      "bytes": 27448,
+      "sha256": "b2113956aa3fcb9decfe65be1ee7829f8e3ae0899633ae89fe04888ada201594"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/MSVCP140_2.dll",
+      "bytes": 271672,
+      "sha256": "1b806b427ffb573deff8478cf6fe336465fe2c67e0919bb95f452b6f31d25736"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/opengl32sw.dll",
+      "bytes": 20639544,
+      "sha256": "4a7d90f91fdecb5df7b426bc2d05974b8d7ffa450af2d1f93f3eca05800718da"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/plugins/generic/qtuiotouchplugin.dll",
+      "bytes": 101176,
+      "sha256": "1ee2810eef83dbb2740d4f796f8149dc5752ffd3dd60e39796a9a4d6a6a0ae38"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/plugins/iconengines/qsvgicon.dll",
+      "bytes": 72504,
+      "sha256": "dd60826f1959faa7ea137e00959717450da9f2e0c151054daeff1e9d1226fab2"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/plugins/imageformats/qgif.dll",
+      "bytes": 47928,
+      "sha256": "8b8dea2abaed333f1fbbdf3c8867ceb6040722c88a1fb81ea451f8b8bc9e8ee0"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/plugins/imageformats/qicns.dll",
+      "bytes": 55608,
+      "sha256": "6a5aed435989d54234c16581e66f6a59137bfccd180565a217a8676bcda6dc8d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/plugins/imageformats/qico.dll",
+      "bytes": 45880,
+      "sha256": "f81378dd51392ff0d3ae094d5e59dfc4fa664a0ef4d756d6ed40584f90af2758"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/plugins/imageformats/qjpeg.dll",
+      "bytes": 577848,
+      "sha256": "97af9ceaf3ebefefeb7aede27ae07b73ae1d2ed479427beebf61c58654361d43"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/plugins/imageformats/qpdf.dll",
+      "bytes": 42296,
+      "sha256": "273a1b6daaf3c0def92902044cf35d0ec65e56f904acb7fbf428d80dae2bb9d5"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/plugins/imageformats/qsvg.dll",
+      "bytes": 39224,
+      "sha256": "d4100055c3a4d6c1bca5e303e3d2049bde54d4e916442ee0a3e9b4dfa7d416fc"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/plugins/imageformats/qtga.dll",
+      "bytes": 38200,
+      "sha256": "50f0e6ff9b7fca9386ccad52eb5e83466774e6282c9532b03b11e5a64951dffb"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/plugins/imageformats/qtiff.dll",
+      "bytes": 441656,
+      "sha256": "087a3425962e838c35c9073bdf8de13712466e9b9590717666af7839db068dba"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/plugins/imageformats/qwbmp.dll",
+      "bytes": 36664,
+      "sha256": "28a6447d44169acbf2eab38c475dc0aa9e32abb3f29f72257726497353b9bf63"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/plugins/imageformats/qwebp.dll",
+      "bytes": 562488,
+      "sha256": "3e2bf546a3885cbe3e2b64058b1c58377d3c8822f51b37ba967f61e8054d7719"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/plugins/networkinformation/qnetworklistmanager.dll",
+      "bytes": 70968,
+      "sha256": "aeef84e74d3114f62f4650305b403ef9f81e8c05bc67c86683d999c5c1243926"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/plugins/platforminputcontexts/qtvirtualkeyboardplugin.dll",
+      "bytes": 33592,
+      "sha256": "d116b216a50037cbfa6ee9afd94bea357cdbee263e0f9b8c6ef2e811da29eb70"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/plugins/platforms/qdirect2d.dll",
+      "bytes": 1088824,
+      "sha256": "f099af483b0d71a6a028bc15ad98a407e4c820400e6626cdc8e66b5f5e4cfed2"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/plugins/platforms/qminimal.dll",
+      "bytes": 61752,
+      "sha256": "97d81b9ee7cbbeb68e46eefce24d4b929b7a24cc646cebe3d4d03e2734f97935"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/plugins/platforms/qoffscreen.dll",
+      "bytes": 113976,
+      "sha256": "426266e8ba0ea07c416616ad9973702fe126d4559cb2ee11e1c9bdbae85ba755"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/plugins/platforms/qwindows.dll",
+      "bytes": 1006904,
+      "sha256": "54d736de022f707e9f7f555e4c9f9e993253cd5b0ee2364e6a9458c180828c42"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/plugins/styles/qmodernwindowsstyle.dll",
+      "bytes": 230712,
+      "sha256": "9af96b09ebaf7ff13e22c70bf69b9c3f226f069375d1a9f9efd63e944e43f5fb"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/plugins/tls/qcertonlybackend.dll",
+      "bytes": 103736,
+      "sha256": "45b9f59593a1567f7d6725ddfa53f667f8f26b7795b1e2d0e1080a4025bafc02"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/plugins/tls/qopensslbackend.dll",
+      "bytes": 319288,
+      "sha256": "c7222880a7defe7a5c84f5871cdc7e34df22f3de6646026683042fab5c22b561"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/plugins/tls/qschannelbackend.dll",
+      "bytes": 263992,
+      "sha256": "d09487a64be0e1d4545a8230e7fe05d163375610adf175407a6742944f16deb9"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/pyside6.abi3.dll",
+      "bytes": 248632,
+      "sha256": "d4072be872b31f3748de5e6c28cb2976dafbf063d3ccfa38e5dabda29babcdaf"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/Qt6Core.dll",
+      "bytes": 10480440,
+      "sha256": "65fe6224b6c47a15b058738031d31dce9928c4d7a58e1b8db6434f6f5cddd702"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/Qt6Gui.dll",
+      "bytes": 9589560,
+      "sha256": "cd071161ad325ff2de92b0e33d71334ef20712544796949623ce92dfb3957e90"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/Qt6Network.dll",
+      "bytes": 1771320,
+      "sha256": "dfd0dd852274a5fe9b3c7d2dd9fffe7e2117d28c10fc862174d6675d42395177"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/Qt6OpenGL.dll",
+      "bytes": 1977656,
+      "sha256": "b31d20dc5ab28731d43ac5312c46c8fe1c39ea3e9614c46e6419b4debc87c1eb"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/Qt6OpenGLWidgets.dll",
+      "bytes": 64824,
+      "sha256": "2bf39d881bc9f489652805c5f983262b4ecfbaadccebe2e8a8a5d0ba4ca4decd"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/Qt6Pdf.dll",
+      "bytes": 4611384,
+      "sha256": "cf8ae19cf5f98db4a3ae332fbe6bd00bc4cdf5ca5779f88b2071cf8180610106"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/Qt6Qml.dll",
+      "bytes": 5380920,
+      "sha256": "5dd60d8e2048557bc1b8a57f6bb44986f45d693c3b0930d1341b07089478f09d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/Qt6QmlMeta.dll",
+      "bytes": 160056,
+      "sha256": "1ae5a50e8defa2b60518a2261a2472ecf4d3e3ca965780339953d658844d4aa0"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/Qt6QmlModels.dll",
+      "bytes": 997176,
+      "sha256": "1ec0d115747d65a994798064618ffd9e3e9efa1548297e64e08c49c9a98f0feb"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/Qt6QmlWorkerScript.dll",
+      "bytes": 80696,
+      "sha256": "3a764b6c2bc8cb21f009485e7410e6d29b9edd5e0addbed8fb89292c0ab64c97"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/Qt6Quick.dll",
+      "bytes": 6593336,
+      "sha256": "33bddb006a99c82ce3bb677fd2535dfb651d4b2fb12aa13eadde6dc442bf7f0d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/Qt6Svg.dll",
+      "bytes": 642360,
+      "sha256": "a7352e8062d02e2108e37db4050fb3315d3c03c7d36acdc24b98b9a6c129c1de"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/Qt6Test.dll",
+      "bytes": 382776,
+      "sha256": "5ccfb189024654b3c01e30b69bf640524ad0b2d1a000af197b81d36440ee1489"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/Qt6VirtualKeyboard.dll",
+      "bytes": 443192,
+      "sha256": "e8db083111dc264c80c81920c882ed1c2c28043edffa988894e0a82723b2aa4b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/Qt6Widgets.dll",
+      "bytes": 6594360,
+      "sha256": "5a9f37dedd3dc5bcc1a4bb8ea919c49fc62df751a1450accc34379eb6710eab6"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/QtCore.pyd",
+      "bytes": 3330360,
+      "sha256": "be52341a5df1f76ecca2fb1e94eb429dfa46f0b659ed6536f25119b565b21ea8"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/QtGui.pyd",
+      "bytes": 3896632,
+      "sha256": "f0549716b10a8b4fbd5c6c041f36af215223809f919f4c4722d44cc199d5c593"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/QtNetwork.pyd",
+      "bytes": 1007416,
+      "sha256": "3953a86c9545ad8fa1cf1dec27085dd357838464cd6e2131c9963caad6234b67"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/QtOpenGL.pyd",
+      "bytes": 8713016,
+      "sha256": "0e166f207602e2de6153a05ebe04762d1396428ab0734947d9ebd6f871bbedf5"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/QtOpenGLWidgets.pyd",
+      "bytes": 122168,
+      "sha256": "cd6a86d70ccda279d24656f20cc9ab232a22c732bac1b4751ff2f6dde400ed57"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/QtSvg.pyd",
+      "bytes": 115512,
+      "sha256": "f91b36b0584118dfc80a743d7d33e7efdf9c5d5cc70f169e154d1a888cc7e8ce"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/QtTest.pyd",
+      "bytes": 184632,
+      "sha256": "43c4f4d788da1c68874683853abeed5bf40f7600cc48f4c5d46c17bf3f05ccbe"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/QtWidgets.pyd",
+      "bytes": 4856120,
+      "sha256": "85cb6c2181b4b09887a7d8507dd950844d1b8f74a9c4002c7b71169f75bf6fda"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_ar.qm",
+      "bytes": 160017,
+      "sha256": "e03fe68d83201543698fd7fe267dd5dfc5bfd195147e74ff2f19ac3491401263"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_bg.qm",
+      "bytes": 165337,
+      "sha256": "e448ac9e3f16c29eb27af3012efe21052daa78fabfb34cd6dff2f69ee3bd3cdb"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_ca.qm",
+      "bytes": 209899,
+      "sha256": "005b0aa0c9a5b930dfdd870661958a8069bbec862d75f98bce20bf7401bea13d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_cs.qm",
+      "bytes": 174701,
+      "sha256": "03028b42df5479270371e4c3bdc7df2f56cbbe6dda956a2864ac6f6415861fe8"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_da.qm",
+      "bytes": 181387,
+      "sha256": "7d1e5ca3310b54d104c19bf2abd402b38e584e87039a70e153c4a9af74b25c22"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_de.qm",
+      "bytes": 223282,
+      "sha256": "ed828a83dfaa51944f166c842155b48ab3bd7cb2c46dcd96269eb5d48af4f63f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_en.qm",
+      "bytes": 33,
+      "sha256": "494ac9a2b2cb2fdeced353f4a9f898ed8dcf616e9bc667438c62681e3f7f79cf"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_es.qm",
+      "bytes": 165170,
+      "sha256": "4ffda56ba3bb5414ab0482d1dde64a6f226e3488f6b7f3f11a150e01f53fa4c8"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_fa.qm",
+      "bytes": 148156,
+      "sha256": "f78e59b5bdd586181a999034ba418868ed17fe9c05707fb65e523f70e92253d2"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_fi.qm",
+      "bytes": 179941,
+      "sha256": "e47fe13713e184d07fa4495dde0c589b0e8f562e91574a3558a9363443a4fa72"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_fr.qm",
+      "bytes": 159463,
+      "sha256": "314243a55c32679ad473fdfe48dc7d66e973ad0fc8bf2164480c58dddb50c1a7"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_gd.qm",
+      "bytes": 189580,
+      "sha256": "63b439dd44139aa3aed54c2ebe03fa9bc77f22c14ed8fba8eff2608445bb233d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_he.qm",
+      "bytes": 138690,
+      "sha256": "e1ebca16afe8994356f81ca007fbdb9ddf865842010fe908923d873b687cad3f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_hr.qm",
+      "bytes": 149711,
+      "sha256": "bb9eec9a9a652c1340dc75eb2e749be50df00f885b3d6900dfc76799c45b244d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_hu.qm",
+      "bytes": 205885,
+      "sha256": "98463295539d769c8645a0b7fb95ad38454cfd0b14f36af485513f036ddbbbc6"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_it.qm",
+      "bytes": 161166,
+      "sha256": "7808ed542a7833c4bd94ec8bdfbbca00bb4f2fe15979b9121ce3249323687300"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_ja.qm",
+      "bytes": 129913,
+      "sha256": "2b9581c69b975f59be505b127cd3c19d403ef3d12e0e8386fb97238223e9c1df"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_ka.qm",
+      "bytes": 201105,
+      "sha256": "e55e4b72fa620bebee5297ca59dfe2f49894a1e544f2b7485b1cfd8829289d6f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_ko.qm",
+      "bytes": 156799,
+      "sha256": "0179ed1b136e1cb3f583351eaa2c545ba3d83a6ee3f82c32505926a1a5f5f183"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_lg.qm",
+      "bytes": 315764,
+      "sha256": "31c0cc4ce13b1d74fe0c19ed0b47638fb31e20c93ee08092533e884007aebfb5"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_lv.qm",
+      "bytes": 153608,
+      "sha256": "846e047573ae40c83671c3ba7f73e27efc24b98c82701da0df9973e574178bb2"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_nl.qm",
+      "bytes": 202861,
+      "sha256": "f61513bcdbb6ad800585f9437a95d018aab17fa12ee414aa31462ff279d8240e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_nn.qm",
+      "bytes": 196411,
+      "sha256": "f9f2fb7c60e7fcb38bbd3c1314ef122145594265e20b0659ff00004baab13ac7"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_pl.qm",
+      "bytes": 162962,
+      "sha256": "3cf6b5c14d5eb0cf81e9af2066e66b3aa579a6b9b3c323ed670761f6254a8c54"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_pt_BR.qm",
+      "bytes": 290955,
+      "sha256": "3475d61604b938d459949801a906dbd34a8ca824ade94120015d676e208da859"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_ru.qm",
+      "bytes": 203767,
+      "sha256": "3da6605668f9178d11a838c4515478084dcfb4f9cf22f99d7a92b492db9c224b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_sk.qm",
+      "bytes": 125763,
+      "sha256": "d586ae2c314074cf398417fdecb40709d5478dfeb0a67c2fe60d509ee9b59ed7"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_sv.qm",
+      "bytes": 249963,
+      "sha256": "5a2178dd2c03cc4516697f1fb0049649c9ed53f5cde6b937786733dae06aeda8"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_tr.qm",
+      "bytes": 248720,
+      "sha256": "353fdfd7165659a49212e7a25bf91c0a71588e52c836f7496640f26782414634"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_uk.qm",
+      "bytes": 158274,
+      "sha256": "51b8ff55b37dc5907d637a8ddda12fbe816852b0244c74eb4f0fb84867a786e0"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_zh_CN.qm",
+      "bytes": 147222,
+      "sha256": "0481a9b92a6f0578400e960a7d5ee70217a6a450eaf7f98b7d32b8dbd0d58616"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qtbase_zh_TW.qm",
+      "bytes": 126185,
+      "sha256": "21012b2b427f8d09d31ce9cae582ca27955b478ca3dc2ec18a3068d808638c6a"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_ar.qm",
+      "bytes": 104,
+      "sha256": "b11333c520ccd8e375cde20985df402d586a1a95e0796313bbeb9f717d4db22e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_bg.qm",
+      "bytes": 91,
+      "sha256": "1e22ee126ec9f76031d880285a907b3a0c4510392319ff700dcdee964abbb1ad"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_ca.qm",
+      "bytes": 91,
+      "sha256": "17ab2623c7f6e8def44b3dbcb517544185817d65f1298ddb10ef71136f232bdc"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_cs.qm",
+      "bytes": 95,
+      "sha256": "c585918fb1d4821a054ea40bdcf279f275ca76c88a5793f433dac6a611ac7e8f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_da.qm",
+      "bytes": 91,
+      "sha256": "f6773c672acb73fdef6e092060d69d1e5dfee840012bac912d1e92de28714386"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_de.qm",
+      "bytes": 91,
+      "sha256": "0401c316aa3b50a172eb44a4ff1ec384924073beec7c928ef888ec48e4612688"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_en.qm",
+      "bytes": 33,
+      "sha256": "494ac9a2b2cb2fdeced353f4a9f898ed8dcf616e9bc667438c62681e3f7f79cf"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_es.qm",
+      "bytes": 91,
+      "sha256": "648ed4519bc45d7a4779479a7626ea16cf9aa23e93a0b178546cc47bea0591ab"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_fa.qm",
+      "bytes": 84,
+      "sha256": "3f4c989c6b2990d80cc6299408214b31698923b52f154483b3371875de91f88e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_fi.qm",
+      "bytes": 91,
+      "sha256": "342d01c7eeb234e431d0506821c4cd03c0433115d8d63fee3357be2331858879"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_fr.qm",
+      "bytes": 91,
+      "sha256": "c896a38892a92346b033793d56440993236b23e47e06f3974afdb0552f628387"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_gd.qm",
+      "bytes": 70,
+      "sha256": "49df855a004a17950338af3146466f6df4d5852410bd0b58ea80e0d0203a9d24"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_gl.qm",
+      "bytes": 323590,
+      "sha256": "204a01ac7deb6b5bae193afecbd1e50d18c73bf7d94badeb2bbfdf6123c4ed93"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_he.qm",
+      "bytes": 57,
+      "sha256": "36f01fff2f25e116d4b7af78097b7e49520fd5b7fb6fb120e40be228c05c045f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_ar.qm",
+      "bytes": 8743,
+      "sha256": "222088c9752d1cc3bab985ef2dc77e5ae78578dce18a61ec15b39f02e588163d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_bg.qm",
+      "bytes": 10599,
+      "sha256": "cbcdd1e0bbae332d80ddb0a286056f17c824fa28d353d7fdf12fc97d9f6fe054"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_ca.qm",
+      "bytes": 7426,
+      "sha256": "8c98b5ee246e18397d0de7bd76b2891773a975553ec5dcdce42f8a696e5b34de"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_cs.qm",
+      "bytes": 15297,
+      "sha256": "4ac56fc63e400943bab13f1d4c418502138908e1d488c24aee6131d3d17552aa"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_da.qm",
+      "bytes": 4795,
+      "sha256": "6bb092552a398687119f6d52145f04bf8373977446d8f00c0dcbd56b96829f0f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_de.qm",
+      "bytes": 7569,
+      "sha256": "037bc99abf98571ae9375c2513536c15b571d66406c36c1de447b547ff539c07"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_en.qm",
+      "bytes": 33,
+      "sha256": "494ac9a2b2cb2fdeced353f4a9f898ed8dcf616e9bc667438c62681e3f7f79cf"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_es.qm",
+      "bytes": 10704,
+      "sha256": "fd16b279f8cf69077f75e94d90c9c07a2afff3948a579e3789f5ffb5e5f4202d"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_fr.qm",
+      "bytes": 3573,
+      "sha256": "875ee2dcdc64e3dea888d84048e382d3921a175f12847de2e6b1cb12ad9add50"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_gl.qm",
+      "bytes": 10891,
+      "sha256": "7399a248609974773f60866c87b78ea7dfbc4f750313d692f7886cd763883c9f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_hr.qm",
+      "bytes": 5170,
+      "sha256": "8c8cc3c5b1ab2b074f82937001b896603420ef75592b3b78172177360dd7ea61"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_hu.qm",
+      "bytes": 7255,
+      "sha256": "7be32e015119c969453abb6e8f3fb377963a69fafb10c27b796737b5eb283eaf"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_it.qm",
+      "bytes": 10612,
+      "sha256": "316fe8d0815e2b4b396895beb38ef1a40431915b5e054df80f4c0cd556f26e4b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_ja.qm",
+      "bytes": 7917,
+      "sha256": "ae603b2c0d434d40cde433ffcba65f9ee27978a9e19316007be7fe782a5b8b47"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_ka.qm",
+      "bytes": 7091,
+      "sha256": "159c74f94b384b5ee6afdf38b6cfc4806bc99ecf73be02d4a7021d4ceba7ec7e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_ko.qm",
+      "bytes": 5708,
+      "sha256": "f11c64694e8e34e1d2c46c1a1d15d6ba9f2db7b61de4fdf54eca5ab977c3e052"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_nl.qm",
+      "bytes": 5087,
+      "sha256": "44a8a0daf775d14352180052d13f623814d7bdf98e2c5c80144b7bf74214e3b0"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_nn.qm",
+      "bytes": 6934,
+      "sha256": "4c8a7213942078e4f72f5babd26c41b77ace70189714a58b5504a7d5ad0193dc"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_pl.qm",
+      "bytes": 9673,
+      "sha256": "cc6cb4d8c54086224672f2e49e623c8cb7c0c1cd65b8d5ecd42fc9ba3a6065bd"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_pt_BR.qm",
+      "bytes": 16030,
+      "sha256": "b4015c5d519b4fe93c00bf734d1742e4f0094d89862664d548eb64a46a2feae7"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_ru.qm",
+      "bytes": 7288,
+      "sha256": "557b644e6da5f1ec720ef93965617087e4d1f40b2494cc5aa524cf3796108de7"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_sk.qm",
+      "bytes": 10388,
+      "sha256": "f41e33e1d790bd0d3eb180f1f875bc191fe74773628f25c2cad95e1402e66867"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_sl.qm",
+      "bytes": 10363,
+      "sha256": "2ec955e662407ebcd8dcdae5aaa21e4108e0b5b0aee0e9db712c27072943535f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_sv.qm",
+      "bytes": 6934,
+      "sha256": "95bdb03dbaa6dbdfda46c249e9ccce9a353f71ddb8b112961e8b005b2c60b13c"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_tr.qm",
+      "bytes": 6723,
+      "sha256": "81da2f88cd624097581f2d29b10311796bcd9ab289e65883346d276110542d28"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_uk.qm",
+      "bytes": 9750,
+      "sha256": "497cfc473684692ee44d7a3795e8fb2270c57069fd9eb98a615dd29ab9be8a7c"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_zh_CN.qm",
+      "bytes": 5115,
+      "sha256": "e256d1f6034a5a5521c62f129f91731216e474f71e1d9caea3d3dcb11b670deb"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_help_zh_TW.qm",
+      "bytes": 5160,
+      "sha256": "40112812abb43853d678cc6d97729f21f21b3a7321c827fc9d18f6c936447d1e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_hr.qm",
+      "bytes": 102,
+      "sha256": "fc9e4146f33be3d09b234be01e56235d3037d8d82d64f0700b4d4a6e253a61a7"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_hu.qm",
+      "bytes": 84,
+      "sha256": "c2fa649f167cdb801d1cc0cb69c1d93594fd5bf8c0b7e79b969935da5c3e19aa"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_it.qm",
+      "bytes": 91,
+      "sha256": "9e7a18bc20ebeec54baaaf41c918a74534511271f796dffffd0f9b9ec31c68d3"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_ja.qm",
+      "bytes": 84,
+      "sha256": "0f5fe50452947d1ee9755249d860354bff6977279b4c496a5bc77e5b89dd745e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_ka.qm",
+      "bytes": 94,
+      "sha256": "00b67c6dfc255079b5b98a5640f82519c96b2520a028682fba4078b39d743eaa"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_ko.qm",
+      "bytes": 84,
+      "sha256": "1d254b535e1cb35cbcad8210b15b89f4488159826bf35b4504696263dd102fa3"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_lg.qm",
+      "bytes": 57,
+      "sha256": "6ba668501f4c040c66da1bdc022362da3c8cf663da6aa484cbdb599028da98ed"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_lt.qm",
+      "bytes": 165383,
+      "sha256": "47eb5f97467df769261421d54a5bea1131c9fb9b6388791d38bb6574335b64bf"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_lv.qm",
+      "bytes": 63,
+      "sha256": "addeca285282338294f24ca50d37d08a5f68d3785d0a94af86dd4ec8f2a3b449"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_nl.qm",
+      "bytes": 91,
+      "sha256": "39e870cbd25c0f97fa9b1828d5ea1ed9849857a2e26c5321b3f13c76be8f0548"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_nn.qm",
+      "bytes": 91,
+      "sha256": "4e544e23f75eafe1553dc896973db23b5795cd243786d5c653cc0f36a46ca74f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_pl.qm",
+      "bytes": 99,
+      "sha256": "e6890afa0caf0f6db0248e4c94f6016b8ec8bc266f1e0e9b8f01e8ea912cf968"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_pt_BR.qm",
+      "bytes": 106,
+      "sha256": "0e24c58e35271853f8cdfb3f0f7b0741b5a9a588e43cdec62ae85a3842771e0a"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_pt_PT.qm",
+      "bytes": 70334,
+      "sha256": "2c1e7bbf5168a64b43752dd4c547601c0bde6d610f8671fa3e3af38597e84783"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_ru.qm",
+      "bytes": 102,
+      "sha256": "1b388e2d6d1bd405603e794e498c6d7ec5f5a5ad819243546f6399181da36758"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_sk.qm",
+      "bytes": 95,
+      "sha256": "840c3b01c89df976fc1d2e5bfc6fc84b65666b8a3ceb4cbf5aa0c22af3d2a383"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_sl.qm",
+      "bytes": 228428,
+      "sha256": "c44e0313a9414cc0e490b65b0c036fa11bca959353b228886547bc2c8492034f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_sv.qm",
+      "bytes": 91,
+      "sha256": "daaae448e0814b469ac3d7a91096fde15491600a6b8bc6c01508425fb5e8b3ec"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_tr.qm",
+      "bytes": 84,
+      "sha256": "59e8a0c411be3b0802a68561b090f182099d6b75c4fe46f398e55f11528e11b9"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_uk.qm",
+      "bytes": 102,
+      "sha256": "053ec1f677c4dba48c6a97eb28f4fc78c1511324d1843d7f4cec2c7c00a66145"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_zh_CN.qm",
+      "bytes": 99,
+      "sha256": "c0e29d32c9540a7e78643b74214e633c56f6ab11f018e516629f2c11b1fb09fc"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/translations/qt_zh_TW.qm",
+      "bytes": 99,
+      "sha256": "24e226954491689549a1a1990db3b8cb78888008d8163b2fd2442b772b6d1b5f"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/VCRUNTIME140.dll",
+      "bytes": 116024,
+      "sha256": "c6e841078cd352299a58925991e2552f7251b046253ba895b3ad50cd5cd32ec6"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/PySide6/VCRUNTIME140_1.dll",
+      "bytes": 41272,
+      "sha256": "b322e382ea249b50009f14a9a71ad16729eb6e4b58a8d3b3be6ac66ea6342a22"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/python3.dll",
+      "bytes": 66376,
+      "sha256": "b315d9553d61e5c4b024ec681c934ca3744d54b344629c19e00bb07e64373eaa"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/python310.dll",
+      "bytes": 4917576,
+      "sha256": "459af11741f27ecd7069fd16d75b48ea79189bd57884f1794d04ff8eb2cc779c"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/select.pyd",
+      "bytes": 31048,
+      "sha256": "47669481ae0bc2cba32dde8ead290a0b9e599218cf5a68a54ecb5fe9ed9392ac"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/shiboken6/MSVCP140.dll",
+      "bytes": 549176,
+      "sha256": "005f2324c7ff79bbe9a44992b0708abb4c871bd24bcc7a34aca5eab4439c1f4a"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/shiboken6/Shiboken.pyd",
+      "bytes": 33080,
+      "sha256": "0e2c5318c5ac60a016a12230bbb1f6a9d990c45cbf4a7c4af24aefb5ab7dc40a"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/shiboken6/shiboken6.abi3.dll",
+      "bytes": 384824,
+      "sha256": "47f4f9b44c95037565dd14f4be04f350f20c53c05483b750e0be867c39a7441e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/shiboken6/VCRUNTIME140.dll",
+      "bytes": 116024,
+      "sha256": "8d9c679c825c5fff298d66c41af30f35c289fc101868dfc9635547bada0daba6"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/shiboken6/VCRUNTIME140_1.dll",
+      "bytes": 41272,
+      "sha256": "e4d7ea5f4f4ff6d0c208e693853617cdef0ad71cfe5dd5c3ae16c8a6b64c18ea"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/ucrtbase.dll",
+      "bytes": 1123808,
+      "sha256": "fbed69a52fdcf571dd37fe4cc63cb86ed3732b5b998807f14968788027c00754"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/unicodedata.pyd",
+      "bytes": 1123144,
+      "sha256": "ec479f5c6831964ac12449607f75c1dfaf72c96dc49eed407e22ef9c13919941"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/VCRUNTIME140.dll",
+      "bytes": 124496,
+      "sha256": "0205071c36c17f1efbd70178c852cb7d49985c484202752b8704b7ac6b184e60"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/VCRUNTIME140_1.dll",
+      "bytes": 49744,
+      "sha256": "963e45edd064545962e216c12d68071ced94dc8e11862a18f07f14eb2690a57c"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/zlib.dll",
+      "bytes": 102728,
+      "sha256": "a2e123cc624634d08200b4e5ee6a2828d2df88fd9573b5b5fdd9da336f5738a6"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/_asyncio.pyd",
+      "bytes": 67400,
+      "sha256": "0221540636f19caa26c5a38e1643fdd9806e5835e2fb7ddab63cb9f5ee83a2af"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/_bz2.pyd",
+      "bytes": 36168,
+      "sha256": "fe39f08575d96292d6abff98dc5241afc997428f773e3673790f58fd88a8213b"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/_ctypes.pyd",
+      "bytes": 133960,
+      "sha256": "6cf4f73fad4685de12b460e0f720fa9e102460f4eb0ffca3196d1fcd638f1bf2"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/_decimal.pyd",
+      "bytes": 305992,
+      "sha256": "6a8b675d271cda46f4b882d11cb066705bea158504428c80ae09a1c0efe0f988"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/_elementtree.pyd",
+      "bytes": 74568,
+      "sha256": "71ad0ca7c857510145e80428a93f3c18f651f8fe7a210d1663d0f4ab4f606f39"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/_hashlib.pyd",
+      "bytes": 61256,
+      "sha256": "b6dab84d48eb52ae2b661a32a4c2640b6c43db7e7b47f191a321a88b5b893d5e"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/_lzma.pyd",
+      "bytes": 49480,
+      "sha256": "34a551e69bd5934964adb50d47fedae1a9b0aa06e677f1d2a53f645474112dea"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/_multiprocessing.pyd",
+      "bytes": 35656,
+      "sha256": "59af0101bcbfd7dbd2bfd36ab0678196fc019469b9c8878914b818fe0812d2dd"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/_overlapped.pyd",
+      "bytes": 53064,
+      "sha256": "420ec0ffadc0235e8cb292fa14ccb2e5d1a72bf634ac914aa477540231f200ed"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/_queue.pyd",
+      "bytes": 32072,
+      "sha256": "4a0600b3a9db68a172aabbcc9b80ee1ec71f1a6b9e15d85709fcc25bd425c103"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/_socket.pyd",
+      "bytes": 81224,
+      "sha256": "522d29add93e7e582ba31a2bd77abf19cba3d2f1d1d083f74380525bbcbcef83"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/_ssl.pyd",
+      "bytes": 182600,
+      "sha256": "906e5a0fbce52727f60cff33891eb01f1c414e1ba6f5fdab78ab91be58563a34"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor/_internal/_uuid.pyd",
+      "bytes": 25928,
+      "sha256": "a2fdd3044eba5e46fd10b9a739a0cb5e57656bfe7a58e2121b0f9025a46905ad"
+    },
+    {
+      "path": "dist_capture_interval_20260917/RockSensor_capture_interval_20260917.zip",
+      "bytes": 92135276,
+      "sha256": "cd3a28355c30ad9e43374a506b585dfb4562e0595ce7c9079e531f0b5c9b4dbf"
+    },
+    {
+      "path": "main.py",
+      "bytes": 88,
+      "sha256": "5feecd7f7d059f855b33bfa13ad8ebdb13def124a213bed6e230d2ba15c27de1"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1647,
+      "sha256": "be77e366f2d92d64e0166c14755ae4a93ea6d76dd22bcca7fc584764b044f564"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 55,
+      "sha256": "96c99d93d3c0d06f99032b8ba38a992b9b6bad30ee762020291039a644642e95"
+    },
+    {
+      "path": "RockSensor.spec",
+      "bytes": 1134,
+      "sha256": "ffb374da474d1e29a4fae415a80945acd3531672e6681f0e76bdb72878aa9464"
+    },
+    {
+      "path": "RockSensorDebug.spec",
+      "bytes": 986,
+      "sha256": "109648f91446baa1bb3f2c6fca7d99ab65a978035d44b65537757d0dd4757422"
+    },
+    {
+      "path": "run_app.bat",
+      "bytes": 88,
+      "sha256": "4e3a621157602ddd3ab09250c2d07edad176e31a7f498c4a24b7cb5707f46eb9"
+    },
+    {
+      "path": "tests/test_data_store.py",
+      "bytes": 2422,
+      "sha256": "54e07fdf8914f8917710846450482f08c83566b2562a8260ff2ca712b7dac654"
+    },
+    {
+      "path": "tests/test_plot_window.py",
+      "bytes": 1168,
+      "sha256": "4c281918e69d3ca4021782f6e3f48a164e5a8d5d55da8118bf4ecbc7e95c3714"
+    },
+    {
+      "path": "tests/test_protocol.py",
+      "bytes": 3655,
+      "sha256": "011cda95a10f5440609b88953c66fa7a685229596865e6629be7ef3c3653c98a"
+    },
+    {
+      "path": "tests/__pycache__/test_data_store.cpython-313.pyc",
+      "bytes": 3264,
+      "sha256": "cdf0d01e8980a14576aeb004f92b10e6df88f5e55eef957c810de6a3d4c3be9c"
+    },
+    {
+      "path": "tests/__pycache__/test_plot_window.cpython-313.pyc",
+      "bytes": 2580,
+      "sha256": "206c0347972ebc4d70259d8376642342be071adc0a19c06f732937d76783c460"
+    },
+    {
+      "path": "tests/__pycache__/test_protocol.cpython-313.pyc",
+      "bytes": 5544,
+      "sha256": "0c164cf5e6142472848a9be805112fa75b2cc1c3ff4b881ac1cbb1e83385e6b2"
+    },
+    {
+      "path": "upper_pc/app.py",
+      "bytes": 1220,
+      "sha256": "e963350717419b57f9f9cefa02ad549fd6f96a77b1cf7d74f0b6ff179736264d"
+    },
+    {
+      "path": "upper_pc/capture_page.py",
+      "bytes": 14178,
+      "sha256": "8780f03a6e2b62d1a7a7216c2fe2079a3c141176ca2823dc079644bf56c2e435"
+    },
+    {
+      "path": "upper_pc/data_store.py",
+      "bytes": 7489,
+      "sha256": "e5a3152046ff358db1d6c941eba6dbfcb8afbf4824d5b24be2664448e8976047"
+    },
+    {
+      "path": "upper_pc/download_page.py",
+      "bytes": 13506,
+      "sha256": "04c1167b36891aecea00fffe262501b2353c80305b6d8940a4e3b9d0be79158b"
+    },
+    {
+      "path": "upper_pc/main_window.py",
+      "bytes": 10878,
+      "sha256": "a232f61ce8f0c6c121a554c33f277164c122fc66b6f7c23887d8372f160f6e31"
+    },
+    {
+      "path": "upper_pc/playback_page.py",
+      "bytes": 11324,
+      "sha256": "93c8a9b8de31bd4c20d0b667ce9321602f1502c2de2a8b866b7cc7c869fa2919"
+    },
+    {
+      "path": "upper_pc/plot_window.py",
+      "bytes": 2047,
+      "sha256": "cd6e93e91ff65a0bfe3d8ba388634b40e4babc4f46beee051cc66ce6020bfbb2"
+    },
+    {
+      "path": "upper_pc/protocol.py",
+      "bytes": 8818,
+      "sha256": "b968a1bde32ec892422bfee6d30d4e8c0dc31cdc3739b975263c745e33f4de6b"
+    },
+    {
+      "path": "upper_pc/serial_worker.py",
+      "bytes": 3681,
+      "sha256": "ae5011f90f166a24f334f5a7c9f3ef70051dd8a96cfb6be8e35f94ce8a025103"
+    },
+    {
+      "path": "upper_pc/waveform_buffer.py",
+      "bytes": 1377,
+      "sha256": "b41c9cbb34f2784b05cf3d49edddb42bd743b13cd3910c33a79014195a78dbeb"
+    },
+    {
+      "path": "upper_pc/__init__.py",
+      "bytes": 74,
+      "sha256": "e2a5163c996c0a3fec86e90594d5f616e4db21d3cb99c50ef82553659fceda22"
+    },
+    {
+      "path": "upper_pc/__pycache__/app.cpython-313.pyc",
+      "bytes": 2107,
+      "sha256": "83e6a97fd32a9677046fcfa2ec3a3f15bf28ca0c4a871fccfa84aef8b67a3673"
+    },
+    {
+      "path": "upper_pc/__pycache__/app.cpython-314.pyc",
+      "bytes": 2470,
+      "sha256": "eb9259a66e4295caeb3ebd13d79570ebb8368a13a08e261d63437f42f76ac6ae"
+    },
+    {
+      "path": "upper_pc/__pycache__/capture_page.cpython-313.pyc",
+      "bytes": 19464,
+      "sha256": "f8a81105ea8f8b825eb70d726a76a9511a424cff55fdaa6672ea8f599acc99ca"
+    },
+    {
+      "path": "upper_pc/__pycache__/data_store.cpython-313.pyc",
+      "bytes": 12100,
+      "sha256": "5eb22f5d7231071b58e2c7a389640f08c9c5ccf338c9457bd2bc3b5a29698a4b"
+    },
+    {
+      "path": "upper_pc/__pycache__/download_page.cpython-313.pyc",
+      "bytes": 22250,
+      "sha256": "afb6f1bea1ea2793b3315e2b9eb1fea181c0489a9f24dc699b86f72d4233f410"
+    },
+    {
+      "path": "upper_pc/__pycache__/main_window.cpython-313.pyc",
+      "bytes": 14946,
+      "sha256": "7383156803cca875f2093208776e873dc6a1430be12a03aa12106c3e6108e757"
+    },
+    {
+      "path": "upper_pc/__pycache__/playback_page.cpython-313.pyc",
+      "bytes": 18187,
+      "sha256": "5356e3e699109fef5cae0f0693c27314563eecbb2eb1144644b5c685b1ebac80"
+    },
+    {
+      "path": "upper_pc/__pycache__/plot_window.cpython-313.pyc",
+      "bytes": 2442,
+      "sha256": "d2e125beebbaf7f8ab44bd5899f5ae90b1b2791f9fb487041cb0efbb9c8639cd"
+    },
+    {
+      "path": "upper_pc/__pycache__/protocol.cpython-313.pyc",
+      "bytes": 11862,
+      "sha256": "3f096c537b672e7659735f736f18cf66aaa5a40b4faf3588d07325ee5198e8b2"
+    },
+    {
+      "path": "upper_pc/__pycache__/serial_worker.cpython-313.pyc",
+      "bytes": 6810,
+      "sha256": "636e1710d1f3d5e2afa20d1a1feef52f4350e35b24f9952200ca0e8690e560f8"
+    },
+    {
+      "path": "upper_pc/__pycache__/waveform_buffer.cpython-313.pyc",
+      "bytes": 2848,
+      "sha256": "edd903c49c133cb6f4178bb06fbc25ba114e4e7f648a271eab3bd1bb9afa6f54"
+    },
+    {
+      "path": "upper_pc/__pycache__/__init__.cpython-310.pyc",
+      "bytes": 213,
+      "sha256": "242845dd9c8379ac918b2a7ead17e47607e2f9fbf0ebb222bcbb6ae7911d1532"
+    },
+    {
+      "path": "upper_pc/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 231,
+      "sha256": "0a6bb0073c4a0fc413145ff269b098e9055cfdf8a6d67def5fef2ec751a1948c"
+    },
+    {
+      "path": "upper_pc/__pycache__/__init__.cpython-314.pyc",
+      "bytes": 222,
+      "sha256": "3ddf7fcd12a02afc259fd344f89e652ff40f805b125855ae145b25a5b0d5efc2"
+    }
+  ]
+}
