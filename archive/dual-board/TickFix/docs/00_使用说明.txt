@@ -1,0 +1,43 @@
+﻿02  同一信号源下的双板采集、时差验证和温压显示
+完成第 01 包的触发检查后，请将 V2 和 V3 都切换为本包固件。
+
+一、烧录与上位机
+  V2 从板    release\RockSensor_V2_Dual_TickFix_Flash.out
+  V3 主板    release\RockSensor_V3_Dual_TickFix_Flash.out
+  电脑       release\RockSensor_Dual\RockSensor_Dual.exe
+完整解压后再启动上位机。保留 exe 同目录的 _internal 文件夹及 temperature_config.json。
+本包沿用原发布版默认配置。如有自行标定的温度配置，请先留存并核对。
+先烧 V2 再烧 V3，使用对应 TMS320F28335 / C28xx 的 Load Program。若停在 main，点 Resume ▶。
+先保留原程序。换接调试器前退出调试并断电，确认两板供电正常后再操作。无需清空 NAND。
+固定 SYNC 线和共地保持原状。沿用已验证的板间 U31 通信，电脑通过 V3 的 U23 连接。
+
+二、先检查通信和温压
+以 115200、8N1 连接 V3。启动结束后，V3 空闲时约每秒更新一次电池电压和温度。
+点击“查询双板”或发送大写 STAT。检查 S=IDLE、DUAL LINK=00000000、V2_STATE=00000000。
+上位机显示的是 V3 的温压。查询命令本身不会触发采样。
+若出现 READY_15H 后无应答，参阅 source\先读我.md 的故障表。该文档中的单独更新 V3
+方案适用于从旧双板采集版升级。从第 01 包切换过来时，V2 也必须换成本包的采集固件。
+
+三、同源验证
+信号发生器在外部手动设置。确认输入量程、负载、参考地和通道后，让两板采集同一信号。
+可先用 1 kHz 正弦小信号。先检查两板原始波形是否削顶或明显偏置，再比较时差。
+先前 1 Vpp 记录中 V2 出现过负端削顶，建议先看原始码值，不要直接沿用该幅度作验收。
+在“双板同步与回放”开始采集，运行数秒后点停止，等待 DUAL DONE 和 ACK STOP DONE。
+再查询双板，比较 RUN 与 RUN2、SAVED 与 SAVED2。每段 1000 点时，末段 E3、E2 应各为
+000003E9（十进制 1001）。这些信息用来核对段配对，精确时差还需看波形。
+下载最近一批，在八通道回放中选两板对应输入，填入实际频率并导出时差表。保留原始 CSV。
+比较多段的时差变化，并换频率复测。共用 SYNC 可以协调启动，两板各自的 CLK 仍可能有频差。
+详细操作和判据见 release\双板烧录与同源测试.md。
+
+四、源码与版本
+固件和完整源码取自 RockSensor_Dual_20261214_TickFix.zip。source 是其内部源码包的展开内容。
+  DSP 工程    source\RockSensor_DSP
+  上位机源码  source\RockSensor_PC
+  重新构建    source\build_flash.ps1（输出到 source\release，原始烧录文件保留在本包 release）
+修复内容为 DSP 毫秒计时，针对 READY_15H 后 STAT 无响应、实时温压停止更新的问题。
+PC 可执行程序、依赖和温度配置来自 RockSensor_Dual_20261214_Transfer.zip 的发布包。
+已比对两版 PC 目录下的 31 个源文件及配置等文件，内容逐一相同。358 个上位机发布文件
+均与原发布清单一致。未引入原发布包的旧版 .out。
+用 TI C2000 CGT 22.6.2.LTS 在临时目录重新构建，核对了两份 .out 的程序段地址和内容，
+并用 check_tick.py 确认两份发布固件都包含修复后的计时循环。
+本次整理未烧写板卡或运行实体信号源实验。SHA256SUMS.txt 记录本包的文件摘要。

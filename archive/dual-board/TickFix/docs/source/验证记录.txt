@@ -1,0 +1,110 @@
+﻿RockSensor 双板固件 TickFix · 2026-12-14
+工具链 TI C2000 CGT 22.6.2.LTS，COFF，Flash 启动，board_time.c 保留 -O2。
+原始传输包中发布版两份 .out 的散列与 SHA256SUMS.txt 一致。
+使用传输包源码重编原版，V3、V2 的 codestart、.TI.ramfunc、.cinit、.text、.econst 的地址和数据分别与发布版一致。
+两份修复版的启动入口为 0x0033FFF6，角色符号和 RAM 关键路径检查通过。修复前后 .TI.ramfunc 字节一致。
+check_tick.py 在两份旧版上均检出循环不读时钟，两个修复版通过。
+31 项上位机离线单元测试通过，包括 test_protocol、test_telemetry.TelemetryTests、test_temperature。未启动图形界面或接入真实串口。
+本次只做固件构建和离线验证，尚未进行烧录、双板实测或同步精度测试。
+
+V3
+原版 SHA256  ed150ca1c727e0c86352e36c920a1d53e3b0d1778e7746d4195f385f831f77f6
+修复版 SHA256  a428f3eb9042c0f7ada8d2ae23e220e1a60b1de516ed53d7b819e74764e9a189
+
+原版  Delay_nMS
+0033b702   88a9   MOVZ         AR6, AL
+0033b703   b600   MOVB         XAR7, #0x00
+0033b704        $C$L1:
+0033b704   0ea6   MOVU         ACC, AR6
+0033b705   0fa7   CMPL         ACC, XAR7
+0033b706   66fe   SB           -2, HI
+0033b707   0006   LRETR
+
+修复版  Delay_nMS
+0033b6c2   88a9   MOVZ         AR6, AL
+0033b6c3   761f   MOVW         DP, #0x374
+0033b6c4   0374
+0033b6c5   c524   MOVL         XAR7, @0x24
+0033b6c6        $C$L1:
+0033b6c6   a324   MOVL         P, @0x24
+0033b6c7   0ea6   MOVU         ACC, AR6
+0033b6c8   565d   SUBUL        P, XAR7
+0033b6c9   00a7
+0033b6ca   0fab   CMPL         ACC, P
+0033b6cb   66fb   SB           -5, HI
+0033b6cc   0006   LRETR
+
+修复版  cpu_timer0_isr
+0000816f   761b   ASP          
+00008170   fff0   PUSH         RB
+00008171   e200   MOV32        *SP++, STF
+00008172   00bd
+00008173   e630   SETFLG       RNDF32=1,RNDF64=1
+00008174   0600
+00008175   2942   CLRC         OVM|PAGE0
+00008176   5616   CLRC         AMODE
+00008177   0201   MOVB         ACC, #1
+00008178   761f   MOVW         DP, #0x374
+00008179   0374
+0000817a   5601   ADDL         @0x24, ACC
+0000817b   0024
+0000817c   761f   MOVW         DP, #0x33
+0000817d   0033
+0000817e   56bf   MOVB         @0x21, #0x01, UNC
+0000817f   0121
+00008180   e280   MOV32        STF, *--SP
+00008181   00be
+00008182   fff1   POP          RB
+00008183   7617   NASP         
+00008184   7602   IRET
+
+V2
+原版 SHA256  a4644242a5392cdfe6ab505e8a13b7cdec0b5d55e3b87a52589bc655ab3b7359
+修复版 SHA256  216da3dac9b0b6020220387b60d60b1511980f716f3c947ce80f7fa80b95496c
+
+原版  Delay_nMS
+0033b3da   88a9   MOVZ         AR6, AL
+0033b3db   b600   MOVB         XAR7, #0x00
+0033b3dc        $C$L1:
+0033b3dc   0ea6   MOVU         ACC, AR6
+0033b3dd   0fa7   CMPL         ACC, XAR7
+0033b3de   66fe   SB           -2, HI
+0033b3df   0006   LRETR
+
+修复版  Delay_nMS
+0033b39a   88a9   MOVZ         AR6, AL
+0033b39b   761f   MOVW         DP, #0x312
+0033b39c   0312
+0033b39d   c524   MOVL         XAR7, @0x24
+0033b39e        $C$L1:
+0033b39e   a324   MOVL         P, @0x24
+0033b39f   0ea6   MOVU         ACC, AR6
+0033b3a0   565d   SUBUL        P, XAR7
+0033b3a1   00a7
+0033b3a2   0fab   CMPL         ACC, P
+0033b3a3   66fb   SB           -5, HI
+0033b3a4   0006   LRETR
+
+修复版  cpu_timer0_isr
+00008145   761b   ASP          
+00008146   fff0   PUSH         RB
+00008147   e200   MOV32        *SP++, STF
+00008148   00bd
+00008149   e630   SETFLG       RNDF32=1,RNDF64=1
+0000814a   0600
+0000814b   2942   CLRC         OVM|PAGE0
+0000814c   5616   CLRC         AMODE
+0000814d   0201   MOVB         ACC, #1
+0000814e   761f   MOVW         DP, #0x312
+0000814f   0312
+00008150   5601   ADDL         @0x24, ACC
+00008151   0024
+00008152   761f   MOVW         DP, #0x33
+00008153   0033
+00008154   56bf   MOVB         @0x21, #0x01, UNC
+00008155   0121
+00008156   e280   MOV32        STF, *--SP
+00008157   00be
+00008158   fff1   POP          RB
+00008159   7617   NASP         
+0000815a   7602   IRET
