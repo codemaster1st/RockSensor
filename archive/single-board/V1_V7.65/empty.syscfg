@@ -1,0 +1,121 @@
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "F2833x" --part "F2833x_176PGF" --package "F2833x_176PGF"
+ * @v2CliArgs --device "TMS320F28335" --package "176PGF"
+ * @versions {"tool":"1.24.0+4110"}
+ */
+
+/**
+ * These are the peripherals and settings in this configuration
+ */
+const GPIO1              = scripting.addPeripheral("GPIO");
+GPIO1["0"].$assign       = "GPIO81";
+GPIO1.$name              = "nRE_DE1";
+const GPIO2              = scripting.addPeripheral("GPIO");
+GPIO2["0"].$assign       = "GPIO80";
+GPIO2.$name              = "nRE_DE2";
+const GPIO3              = scripting.addPeripheral("GPIO");
+GPIO3["0"].$assign       = "GPIO47";
+GPIO3.$name              = "nRE_DE3";
+const GPIO4              = scripting.addPeripheral("GPIO");
+GPIO4["0"].$assign       = "GPIO57";
+GPIO4.$name              = "ADS1278_nSync";
+const GPIO5              = scripting.addPeripheral("GPIO");
+GPIO5["0"].$assign       = "GPIO34";
+GPIO5.$name              = "NAND_nBUSY";
+const GPIO6              = scripting.addPeripheral("GPIO");
+GPIO6["0"].$assign       = "GPIO10";
+GPIO6.$name              = "LED_D4";
+const GPIO7              = scripting.addPeripheral("GPIO");
+GPIO7["0"].$assign       = "GPIO11";
+GPIO7.$name              = "LED_D5";
+const GPIO8              = scripting.addPeripheral("GPIO");
+GPIO8["0"].$assign       = "GPIO50";
+GPIO8.$name              = "ADS1278_nRDY";
+const SCI1               = scripting.addPeripheral("SCI");
+SCI1.$name               = "SCIA_RS485";
+SCI1.$assign             = "SCIA";
+SCI1["SCIRXD@"].$assign  = "GPIO36";
+SCI1["SCITXD@"].$assign  = "GPIO29";
+const SCI2               = scripting.addPeripheral("SCI");
+SCI2.$name               = "SCIB_RS485";
+SCI2.$assign             = "SCIB";
+SCI2["SCIRXD@"].$assign  = "GPIO19";
+SCI2["SCITXD@"].$assign  = "GPIO18";
+const SCI3               = scripting.addPeripheral("SCI");
+SCI3.$name               = "SCIC_RS485";
+SCI3.$assign             = "SCIC";
+SCI3["SCIRXD@"].$assign  = "GPIO62";
+SCI3["SCITXD@"].$assign  = "GPIO63";
+const SPI1               = scripting.addPeripheral("SPI");
+SPI1.$name               = "SPI_ADS1278";
+SPI1.$assign             = "SPIA";
+SPI1["SPISIMO@"].$assign = "GPIO54";
+SPI1["SPICLK@"].$assign  = "GPIO56";
+SPI1["SPISTE@"].$used    = false;
+SPI1["SPISOMI@"].$assign = "GPIO55";
+SPI1["SPISOMI@"].$used   = true;
+const XINTF1             = scripting.addPeripheral("XINTF");
+XINTF1.$name             = "NAND";
+XINTF1.$assign           = "XINTF";
+XINTF1.XD0.$assign       = "GPIO79";
+XINTF1.XD1.$assign       = "GPIO78";
+XINTF1.XD2.$assign       = "GPIO77";
+XINTF1.XD3.$assign       = "GPIO76";
+XINTF1.XD4.$assign       = "GPIO75";
+XINTF1.XD5.$assign       = "GPIO74";
+XINTF1.XD6.$assign       = "GPIO73";
+XINTF1.XD7.$assign       = "GPIO72";
+XINTF1.XD8.$assign       = "GPIO71";
+XINTF1.XD9.$assign       = "GPIO70";
+XINTF1.XD10.$assign      = "GPIO69";
+XINTF1.XD11.$assign      = "GPIO68";
+XINTF1.XD12.$assign      = "GPIO67";
+XINTF1.XD13.$assign      = "GPIO66";
+XINTF1.XD14.$assign      = "GPIO65";
+XINTF1.XD15.$assign      = "GPIO64";
+XINTF1.XD16.$used        = false;
+XINTF1.XD17.$used        = false;
+XINTF1.XD18.$used        = false;
+XINTF1.XD19.$used        = false;
+XINTF1.XD20.$used        = false;
+XINTF1.XD21.$used        = false;
+XINTF1.XD22.$used        = false;
+XINTF1.XD23.$used        = false;
+XINTF1.XD24.$used        = false;
+XINTF1.XD25.$used        = false;
+XINTF1.XD26.$used        = false;
+XINTF1.XD27.$used        = false;
+XINTF1.XD28.$used        = false;
+XINTF1.XD29.$used        = false;
+XINTF1.XD30.$used        = false;
+XINTF1.XD31.$used        = false;
+XINTF1.XA0_XWE1.$used    = false;
+XINTF1.XA1.$used         = false;
+XINTF1.XA2.$used         = false;
+XINTF1.XA3.$used         = false;
+XINTF1.XA4.$used         = false;
+XINTF1.XA5.$used         = false;
+XINTF1.XA6.$used         = false;
+XINTF1.XA7.$used         = false;
+XINTF1.XA8.$used         = false;
+XINTF1.XA9.$used         = false;
+XINTF1.XA10.$used        = false;
+XINTF1.XA11.$used        = false;
+XINTF1.XA12.$used        = false;
+XINTF1.XA13.$used        = false;
+XINTF1.XA14.$used        = false;
+XINTF1.XA15.$used        = false;
+XINTF1.XA16.$used        = false;
+XINTF1.XA17.$assign      = "GPIO31";
+XINTF1.XA18.$assign      = "GPIO30";
+XINTF1.XA19.$used        = false;
+XINTF1.XREADY.$used      = false;
+XINTF1.XZCS0.$used       = false;
+XINTF1.XZCS6.$used       = false;
+XINTF1.XZCS7.$assign     = "GPIO37";
+XINTF1.XWE0.$assign      = "GPIO38";
+XINTF1.XR_W.$used        = false;
+XINTF1.XHOLD.$used       = false;
+XINTF1.XHOLDA.$used      = false;

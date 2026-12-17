@@ -1,0 +1,22 @@
+{
+  "folders": [
+    {
+      "path": ""
+    }
+  ],
+  "settings": {},
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Example_2833xSpi_FFDLB_int",
+        "type": "ccs-debug",
+        "request": "launch",
+        "projectInfo": {
+          "name": "Example_2833xSpi_FFDLB_int",
+          "resourceId": "/Example_2833xSpi_FFDLB_int"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "TMS320F28335.ccxml",
+            "type": "ccs-debug",
+            "request": "launch",
+            "targetConfig": "${workspaceFolder}\\targetConfigs\\TMS320F28335.ccxml"
+        },
+        {
+            "name": "Example_2833xSpi_FFDLB_int",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "Example_2833xSpi_FFDLB_int",
+                "resourceId": "/Example_2833xSpi_FFDLB_int"
+            },
+            "connections": [
+                {
+                    "name": "Texas Instruments XDS2xx USB Debug Probe",
+                    "cores": [
+                        {
+                            "name": "C28xx",
+                            "debuggerSettings": {
+                                "data": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\" ?>\n<PropertyValues/>\n"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "28335-200.ccxml",
+            "type": "ccs-debug",
+            "request": "launch",
+            "targetConfig": "${targetConfigFolder}\\28335-200.ccxml"
+        },
+        {
+            "name": "28335-100V3.ccxml",
+            "type": "ccs-debug",
+            "request": "launch",
+            "targetConfig": "${targetConfigFolder}\\28335-100V3.ccxml"
+        }
+    ]
+}
